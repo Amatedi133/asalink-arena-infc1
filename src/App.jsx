@@ -1,76 +1,91 @@
-import { useState } from "react";
-import Dashboard from "./components/Dashboard";
-import TambahSoal from "./components/TambahSoal";
+import React, { useState } from 'react';
+import TambahSoal from './components/TambahSoal';
+import './App.css';
 
-const SOAL_AWAL = [
-  {
-    id: 1,
-    pertanyaan: "Apa kepanjangan dari HTML?",
-    pilihanA: "Hyper Text Markup Language",
-    pilihanB: "High Transfer Machine Language",
-    pilihanC: "Hyperlink and Text Management List",
-    pilihanD: "Home Tool Markup Language",
-    kunci: "A",
-  },
-  {
-    id: 2,
-    pertanyaan: "Hook React mana yang digunakan untuk menyimpan state komponen?",
-    pilihanA: "useEffect",
-    pilihanB: "useState",
-    pilihanC: "useRef",
-    pilihanD: "useMemo",
-    kunci: "B",
-  },
-];
-
-export default function App() {
-  const [halaman, setHalaman] = useState("dashboard");
-  const [daftarSoal, setDaftarSoal] = useState(SOAL_AWAL);
-
-  function tambahSoalBaru(soalBaru) {
-    setDaftarSoal((prev) => [
-      ...prev,
-      {
-        ...soalBaru,
-        id: Date.now(),
+function App() {
+  const [halaman, setHalaman] = useState('tambah-soal');
+  const [daftarSoal, setDaftarSoal] = useState([
+    {
+      id: 1,
+      pertanyaan: 'Apa kepanjangan dari HTML?',
+      opsi: {
+        A: 'Hyper Text Markup Language',
+        B: 'High Tech Modern Language',
+        C: 'Hyperlink and Text Management Language',
+        D: 'Home Tool Markup Language',
       },
-    ]);
-    setHalaman("dashboard");
-  }
+      jawabanBenar: 'A',
+    },
+    {
+      id: 2,
+      pertanyaan: 'Perintah Git untuk mengunggah commit lokal ke remote adalah...',
+      opsi: {
+        A: 'git pull',
+        B: 'git clone',
+        C: 'git push',
+        D: 'git fetch',
+      },
+      jawabanBenar: 'C',
+    },
+  ]);
+
+  const handleTambahSoal = (soalBaru) => {
+    setDaftarSoal((prev) => [...prev, soalBaru]);
+  };
 
   return (
-    <div style={{ maxWidth: "800px", margin: "32px auto", padding: "0 16px", fontFamily: "sans-serif" }}>
-      <header style={{ marginBottom: "24px", borderBottom: "1px solid #ddd", paddingBottom: "12px" }}>
-        <h1 style={{ margin: "0 0 12px 0" }}>ASALink Arena</h1>
-        <nav style={{ display: "flex", gap: "8px" }}>
-          <button
-            onClick={() => setHalaman("dashboard")}
-            style={{ fontWeight: halaman === "dashboard" ? "bold" : "normal" }}
-          >
-            Dashboard
-          </button>
-          <button
-            onClick={() => setHalaman("tambah-soal")}
-            style={{ fontWeight: halaman === "tambah-soal" ? "bold" : "normal" }}
-          >
-            Tambah Soal
-          </button>
-        </nav>
-      </header>
+    <div className="app-wrapper">
+      <div className="app-container">
+        <header className="app-header">
+          <h1 className="app-title">Asalink Arena - Manajemen Soal</h1>
+          <nav className="nav-tabs">
+            <button
+              type="button"
+              onClick={() => setHalaman('tambah-soal')}
+              className={`nav-btn ${halaman === 'tambah-soal' ? 'active' : ''}`}
+            >
+              Tambah Soal
+            </button>
+            <button
+              type="button"
+              onClick={() => setHalaman('daftar-soal')}
+              className={`nav-btn ${halaman === 'daftar-soal' ? 'active' : ''}`}
+            >
+              Daftar Soal ({daftarSoal.length})
+            </button>
+          </nav>
+        </header>
 
-      <main>
-        {halaman === "dashboard" ? (
-          <Dashboard
-            daftarSoal={daftarSoal}
-            keTambahSoal={() => setHalaman("tambah-soal")}
-          />
+        {halaman === 'tambah-soal' ? (
+          <TambahSoal onTambahSoal={handleTambahSoal} />
         ) : (
-          <TambahSoal
-            onTambahSoal={tambahSoalBaru}
-            keDashboard={() => setHalaman("dashboard")}
-          />
+          <section className="card-box">
+            <h2 className="section-title">Daftar Soal Tersimpan</h2>
+            {daftarSoal.length === 0 ? (
+              <p className="empty-text">Belum ada soal yang ditambahkan.</p>
+            ) : (
+              <div className="soal-list">
+                {daftarSoal.map((item, index) => (
+                  <article key={item.id} className="soal-item">
+                    <p className="soal-pertanyaan">
+                      {index + 1}. {item.pertanyaan}
+                    </p>
+                    <ul className="soal-opsi">
+                      <li>A: {item.opsi.A}</li>
+                      <li>B: {item.opsi.B}</li>
+                      {item.opsi.C && <li>C: {item.opsi.C}</li>}
+                      {item.opsi.D && <li>D: {item.opsi.D}</li>}
+                    </ul>
+                    <p className="soal-kunci">Kunci Jawaban: {item.jawabanBenar}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }
+
+export default App;
