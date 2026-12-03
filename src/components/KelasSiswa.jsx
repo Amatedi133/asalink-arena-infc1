@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+
+const STORAGE_KELAS_KEY = "asalink_arena_kelas_list";
 
 const DATA_KELAS_AWAL = [
   {
@@ -28,9 +30,26 @@ const DATA_KELAS_AWAL = [
 ];
 
 export default function KelasSiswa({ onKembali = () => {} }) {
-  const [daftarKelas, setDaftarKelas] = useState(DATA_KELAS_AWAL);
+  const [daftarKelas, setDaftarKelas] = useState(() => {
+    try {
+      const tersimpan = localStorage.getItem(STORAGE_KELAS_KEY);
+      if (tersimpan) {
+        const parsed = JSON.parse(tersimpan);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // Gunakan data kelas awal jika storage tidak valid
+    }
+    return DATA_KELAS_AWAL;
+  });
+
   const [namaKelas, setNamaKelas] = useState("");
+  const [waliKelas, setWaliKelas] = useState("");
   const [jumlahSiswa, setJumlahSiswa] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KELAS_KEY, JSON.stringify(daftarKelas));
+  }, [daftarKelas]);
 
   const handleTambahKelas = (e) => {
     e.preventDefault();
@@ -39,7 +58,7 @@ export default function KelasSiswa({ onKembali = () => {} }) {
     const kelasBaru = {
       id: `kls-${Date.now()}`,
       namaKelas: namaKelas.trim(),
-      waliKelas: "Admin Arena",
+      waliKelas: waliKelas.trim() || "Admin Arena",
       jumlahSiswa: Number(jumlahSiswa) > 0 ? Number(jumlahSiswa) : 25,
       rataRataSkor: 80,
       status: "Aktif",
@@ -47,7 +66,13 @@ export default function KelasSiswa({ onKembali = () => {} }) {
 
     setDaftarKelas((prev) => [kelasBaru, ...prev]);
     setNamaKelas("");
+    setWaliKelas("");
     setJumlahSiswa("");
+  };
+
+  const handleResetKelas = () => {
+    setDaftarKelas(DATA_KELAS_AWAL);
+    localStorage.setItem(STORAGE_KELAS_KEY, JSON.stringify(DATA_KELAS_AWAL));
   };
 
   return (
@@ -77,20 +102,36 @@ export default function KelasSiswa({ onKembali = () => {} }) {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onKembali}
-          style={{
-            padding: "8px 14px",
-            cursor: "pointer",
-            backgroundColor: "#ffffff",
-            color: "#111827",
-            border: "1px solid #cbd5e1",
-            borderRadius: "6px",
-          }}
-        >
-          Kembali ke Dashboard
-        </button>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+          <button
+            type="button"
+            onClick={handleResetKelas}
+            style={{
+              padding: "8px 14px",
+              cursor: "pointer",
+              backgroundColor: "#f8fafc",
+              color: "#111827",
+              border: "1px solid #cbd5e1",
+              borderRadius: "6px",
+            }}
+          >
+            Reset Data Kelas
+          </button>
+          <button
+            type="button"
+            onClick={onKembali}
+            style={{
+              padding: "8px 14px",
+              cursor: "pointer",
+              backgroundColor: "#ffffff",
+              color: "#111827",
+              border: "1px solid #cbd5e1",
+              borderRadius: "6px",
+            }}
+          >
+            Kembali ke Dashboard
+          </button>
+        </div>
       </div>
 
       <form
@@ -108,7 +149,21 @@ export default function KelasSiswa({ onKembali = () => {} }) {
           value={namaKelas}
           onChange={(e) => setNamaKelas(e.target.value)}
           style={{
-            flex: "1 1 200px",
+            flex: "1 1 190px",
+            padding: "8px 12px",
+            border: "1px solid #cbd5e1",
+            borderRadius: "6px",
+            color: "#111827",
+            backgroundColor: "#ffffff",
+          }}
+        />
+        <input
+          type="text"
+          placeholder="Wali kelas / penanggung jawab"
+          value={waliKelas}
+          onChange={(e) => setWaliKelas(e.target.value)}
+          style={{
+            flex: "1 1 190px",
             padding: "8px 12px",
             border: "1px solid #cbd5e1",
             borderRadius: "6px",
@@ -123,7 +178,7 @@ export default function KelasSiswa({ onKembali = () => {} }) {
           value={jumlahSiswa}
           onChange={(e) => setJumlahSiswa(e.target.value)}
           style={{
-            width: "150px",
+            width: "145px",
             padding: "8px 12px",
             border: "1px solid #cbd5e1",
             borderRadius: "6px",
@@ -158,7 +213,7 @@ export default function KelasSiswa({ onKembali = () => {} }) {
           <thead>
             <tr style={{ textAlign: "left", borderBottom: "1px solid #e5e7eb" }}>
               <th style={{ padding: "8px" }}>Kelas</th>
-              <th style={{ padding: "8px" }}>Penanggung Jawab</th>
+              <th style={{ padding: "8px" }}>Wali Kelas</th>
               <th style={{ padding: "8px" }}>Jumlah Siswa</th>
               <th style={{ padding: "8px" }}>Rata-Rata Skor</th>
               <th style={{ padding: "8px" }}>Status</th>

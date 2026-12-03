@@ -1,16 +1,17 @@
-import { useState, useEffect } from "react";
-import "./App.css";
+﻿import React, { useEffect, useState } from "react";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
-import TambahSoal from "./components/TambahSoal";
 import BankSoal from "./components/BankSoal";
-import KelasSiswa from "./components/KelasSiswa";
+import TambahSoal from "./components/TambahSoal";
+import SesiGame from "./components/SesiGame";
 import PreviewKuis from "./components/PreviewKuis";
+import KelasSiswa from "./components/KelasSiswa";
+import LaporanPengaturan from "./components/LaporanPengaturan";
 
-const STORAGE_SOAL_KEY = "asalink_arena_soal_list";
-const STORAGE_USER_KEY = "asalink_arena_user";
+const STORAGE_KEY_SOAL = "asalink_arena_soal_list";
+const STORAGE_KEY_USER = "asalink_arena_user";
 
-const SOAL_AWAL = [
+const DEFAULT_SOAL = [
   {
     id: 1,
     pertanyaan: "Apa kepanjangan dari HTML dalam pengembangan web?",
@@ -24,7 +25,7 @@ const SOAL_AWAL = [
   },
   {
     id: 2,
-    pertanyaan: "Perintah Git untuk mengirim commit lokal ke repository remote adalah...",
+    pertanyaan: "Perintah Git mana yang digunakan untuk mengunggah commit ke remote?",
     opsi: {
       A: "git pull",
       B: "git push",
@@ -37,168 +38,236 @@ const SOAL_AWAL = [
 
 export default function App() {
   const [user, setUser] = useState(() => {
-    return localStorage.getItem(STORAGE_USER_KEY) || "";
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_USER);
+      return saved ? JSON.parse(saved) : { nama: "Admin", role: "admin" };
+    } catch {
+      return { nama: "Admin", role: "admin" };
+    }
   });
-
-  const [halaman, setHalaman] = useState("dashboard");
 
   const [soalList, setSoalList] = useState(() => {
     try {
-      const tersimpan = localStorage.getItem(STORAGE_SOAL_KEY);
-      if (tersimpan) {
-        const parsed = JSON.parse(tersimpan);
+      const saved = localStorage.getItem(STORAGE_KEY_SOAL);
+      if (saved) {
+        const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
     } catch {
-      // Gunakan data awal jika data tersimpan tidak valid
+      // Gunakan default
     }
-    return SOAL_AWAL;
+    return DEFAULT_SOAL;
   });
 
+  const [activePage, setActivePage] = useState("sesi-game");
+
   useEffect(() => {
-    localStorage.setItem(STORAGE_SOAL_KEY, JSON.stringify(soalList));
+    if (user) {
+      localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(STORAGE_KEY_USER);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY_SOAL, JSON.stringify(soalList));
   }, [soalList]);
 
-  const handleLogin = (username) => {
-    setUser(username);
-    localStorage.setItem(STORAGE_USER_KEY, username);
-    setHalaman("dashboard");
-  };
-
-  const handleLogout = () => {
-    setUser("");
-    localStorage.removeItem(STORAGE_USER_KEY);
-  };
-
   const handleTambahSoal = (soalBaru) => {
-    const itemBaru = {
+    const item = {
+      ...soalBaru,
       id: Date.now(),
-      pertanyaan: soalBaru.pertanyaan || soalBaru.soal || "",
-      opsi: soalBaru.opsi || {
-        A: soalBaru.opsiA || soalBaru.a || "",
-        B: soalBaru.opsiB || soalBaru.b || "",
-        C: soalBaru.opsiC || soalBaru.c || "",
-        D: soalBaru.opsiD || soalBaru.d || "",
-      },
-      jawabanBenar: (
-        soalBaru.jawabanBenar ||
-        soalBaru.kunci ||
-        soalBaru.jawaban ||
-        "A"
-      ).toUpperCase(),
     };
-    setSoalList((prev) => [...prev, itemBaru]);
-    setHalaman("daftar-soal");
+    setSoalList((prev) => [item, ...prev]);
+    setActivePage("bank-soal");
   };
 
   const handleHapusSoal = (id) => {
     setSoalList((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const handleLogout = () => {
+    setUser(null);
+  };
+
   if (!user) {
-    return <Login onLoginSuccess={handleLogin} />;
+    return <Login onLogin={(dataUser) => setUser(dataUser)} />;
   }
 
+  const menuItems = [
+    { id: "beranda", label: "Beranda" },
+    { id: "bank-soal", label: "Bank soal", badge: soalList.length },
+    { id: "sesi-game", label: "Sesi game" },
+    { id: "kelas-siswa", label: "Kelas & siswa" },
+    { id: "laporan", label: "Laporan" },
+    { id: "tambah-soal", label: "Tambah soal" },
+  ];
+
   return (
-    <div className="app-container">
-      <header className="app-header">
-        <div className="brand">
-          <span className="brand-badge">AA</span>
-          <div>
-            <h1 className="app-title">Asalink Arena - Manajemen Soal</h1>
-            <small className="brand-sub">Login sebagai: {user}</small>
+    <div
+      style={{
+        display: "flex",
+        minHeight: "100vh",
+        backgroundColor: "#f8fafc",
+        color: "#0f172a",
+        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+      }}
+    >
+      <aside
+        style={{
+          width: "240px",
+          backgroundColor: "#ffffff",
+          borderRight: "1px solid #e2e8f0",
+          padding: "20px 14px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          flexShrink: 0,
+        }}
+      >
+        <div>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              padding: "6px 8px 18px",
+              borderBottom: "1px solid #f1f5f9",
+              marginBottom: "14px",
+            }}
+          >
+            <div
+              style={{
+                width: "36px",
+                height: "36px",
+                borderRadius: "10px",
+                backgroundColor: "#e0e7ff",
+                color: "#2563eb",
+                fontWeight: 800,
+                fontSize: "13px",
+                display: "grid",
+                placeItems: "center",
+              }}
+            >
+              AA
+            </div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: "14px", letterSpacing: "0.02em" }}>
+                ASALINK
+              </div>
+              <div style={{ fontSize: "11px", color: "#64748b" }}>
+                {user.nama || "Admin"} · {user.role || "admin"}
+              </div>
+            </div>
           </div>
+
+          <nav style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+            {menuItems.map((item) => {
+              const isActive =
+                activePage === item.id ||
+                (item.id === "sesi-game" && activePage === "preview-kuis");
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActivePage(item.id)}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "10px 12px",
+                    borderRadius: "10px",
+                    border: "none",
+                    backgroundColor: isActive ? "#eff6ff" : "transparent",
+                    color: isActive ? "#2563eb" : "#334155",
+                    fontWeight: isActive ? 700 : 500,
+                    fontSize: "13px",
+                    cursor: "pointer",
+                    textAlign: "left",
+                  }}
+                >
+                  <span>{item.label}</span>
+                  {typeof item.badge === "number" && (
+                    <span
+                      style={{
+                        backgroundColor: isActive ? "#dbeafe" : "#f1f5f9",
+                        color: isActive ? "#1d4ed8" : "#475569",
+                        padding: "2px 8px",
+                        borderRadius: "999px",
+                        fontSize: "11px",
+                        fontWeight: 700,
+                      }}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
-        <nav className="nav-tabs">
-          <button
-            type="button"
-            className={`nav-btn ${halaman === "dashboard" ? "active" : ""}`}
-            onClick={() => setHalaman("dashboard")}
-          >
-            Dashboard
-          </button>
+        <button
+          type="button"
+          onClick={handleLogout}
+          style={{
+            width: "100%",
+            padding: "10px 12px",
+            borderRadius: "10px",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#0f172a",
+            fontWeight: 600,
+            fontSize: "13px",
+            cursor: "pointer",
+          }}
+        >
+          Keluar
+        </button>
+      </aside>
 
-          <button
-            type="button"
-            className={`nav-btn ${halaman === "tambah-soal" ? "active" : ""}`}
-            onClick={() => setHalaman("tambah-soal")}
-          >
-            Tambah Soal
-          </button>
-
-          <button
-            type="button"
-            className={`nav-btn ${halaman === "daftar-soal" ? "active" : ""}`}
-            onClick={() => setHalaman("daftar-soal")}
-          >
-            Daftar Soal ({soalList.length})
-          </button>
-
-          <button
-            type="button"
-            className={`nav-btn ${halaman === "kelas-siswa" ? "active" : ""}`}
-            onClick={() => setHalaman("kelas-siswa")}
-          >
-            Kelas & Siswa
-          </button>
-
-          <button
-            type="button"
-            className={`nav-btn ${halaman === "preview-kuis" ? "active" : ""}`}
-            onClick={() => setHalaman("preview-kuis")}
-          >
-            Preview Kuis
-          </button>
-
-          <button
-            type="button"
-            className="nav-btn btn-logout"
-            onClick={handleLogout}
-          >
-            Keluar
-          </button>
-        </nav>
-      </header>
-
-      <main className="app-main">
-        {halaman === "dashboard" && (
+      <main style={{ flex: 1, padding: "24px", overflowX: "auto" }}>
+        {activePage === "beranda" && (
           <Dashboard
-            questions={soalList}
             soalList={soalList}
-            jumlahSoal={soalList.length}
-            onNavigate={setHalaman}
-            onPindahHalaman={setHalaman}
+            onNavigate={(target) => setActivePage(target)}
           />
         )}
 
-        {halaman === "tambah-soal" && (
-          <TambahSoal
-            onTambahSoal={handleTambahSoal}
-            onSimpanSoal={handleTambahSoal}
-            onBatal={() => setHalaman("dashboard")}
-          />
-        )}
-
-        {halaman === "daftar-soal" && (
+        {activePage === "bank-soal" && (
           <BankSoal
             soalList={soalList}
             onHapusSoal={handleHapusSoal}
-            onTambahSoalClick={() => setHalaman("tambah-soal")}
-            onPreviewClick={() => setHalaman("preview-kuis")}
+            onTambahSoalClick={() => setActivePage("tambah-soal")}
+            onPreviewClick={() => setActivePage("preview-kuis")}
           />
         )}
 
-        {halaman === "kelas-siswa" && (
-          <KelasSiswa onKembali={() => setHalaman("dashboard")} />
+        {activePage === "tambah-soal" && (
+          <TambahSoal
+            onTambahSoal={handleTambahSoal}
+            onBatal={() => setActivePage("bank-soal")}
+          />
         )}
 
-        {halaman === "preview-kuis" && (
+        {activePage === "sesi-game" && (
+          <SesiGame
+            onBukaSmartboard={() => setActivePage("preview-kuis")}
+            onLihatLaporan={() => setActivePage("laporan")}
+          />
+        )}
+
+        {activePage === "preview-kuis" && (
           <PreviewKuis
             soalList={soalList}
-            onKembali={() => setHalaman("dashboard")}
+            onKembali={() => setActivePage("sesi-game")}
           />
         )}
+
+        {activePage === "kelas-siswa" && <KelasSiswa />}
+
+        {activePage === "laporan" && <LaporanPengaturan />}
       </main>
     </div>
   );

@@ -1,27 +1,72 @@
 import React, { useEffect, useState } from "react";
 
+const STORAGE_SESI_KEY = "asalink_arena_sesi_list";
+
 const INITIAL_SESSIONS = [
   {
     id: "sesi-1",
-    judul: "Kuis Latihan Dasar Informatika",
-    kelas: "X IPA 1",
-    jumlahSoal: 10,
-    durasi: "15 Menit",
+    judul: "Bab 3 - Barisan dan Deret",
+    kelas: "XI IPA 2",
+    jumlahSoal: 24,
+    durasi: "20 Menit",
     status: "Siap Dimainkan",
   },
   {
     id: "sesi-2",
-    judul: "Evaluasi Logika & Algoritma",
-    kelas: "X IPA 2",
-    jumlahSoal: 8,
-    durasi: "20 Menit",
+    judul: "Bab 2 - Fungsi & Logika",
+    kelas: "X IPA 1",
+    jumlahSoal: 18,
+    durasi: "15 Menit",
     status: "Draft",
+  },
+];
+
+const GAME_MODES = [
+  {
+    kode: "SC",
+    bg: "#ffedd5",
+    color: "#c2410c",
+    nama: "Speed Clash",
+    deskripsi: "Adu cepat menjawab benar. Cocok untuk pemanasan.",
+    targetHalaman: "preview-kuis",
+  },
+  {
+    kode: "TG",
+    bg: "#e0e7ff",
+    color: "#3730a3",
+    nama: "Territory Grid",
+    deskripsi: "Tim merebut petak. Petak sulit bernilai lebih tinggi.",
+    targetHalaman: "preview-kuis",
+  },
+];
+
+const NOTIFIKASI_LIST = [
+  {
+    id: "n1",
+    judul: "Sesi selesai",
+    sub: "Speed Clash - XI IPA 2",
+    bg: "#dcfce7",
+    color: "#15803d",
+  },
+  {
+    id: "n2",
+    judul: "6 soal perlu review",
+    sub: "Hasil impor bank soal terbaru",
+    bg: "#fef3c7",
+    color: "#b45309",
+  },
+  {
+    id: "n3",
+    judul: "Smartboard terhubung",
+    sub: "Ruang XI IPA 2",
+    bg: "#e0f2fe",
+    color: "#0369a1",
   },
 ];
 
 function readQuestionsFromStorage() {
   try {
-    const possibleKeys = [
+    const keys = [
       "asalink_arena_soal_list",
       "asalink_questions",
       "questions",
@@ -29,33 +74,11 @@ function readQuestionsFromStorage() {
       "soalList",
       "bankSoal",
     ];
-
-    for (const key of possibleKeys) {
-      const raw = localStorage.getItem(key);
+    for (const k of keys) {
+      const raw = localStorage.getItem(k);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) return parsed;
-      }
-    }
-
-    for (let i = 0; i < localStorage.length; i += 1) {
-      const key = localStorage.key(i);
-      if (!key) continue;
-      const raw = localStorage.getItem(key);
-      if (!raw) continue;
-      const parsed = JSON.parse(raw);
-      if (
-        Array.isArray(parsed) &&
-        parsed.length > 0 &&
-        typeof parsed[0] === "object" &&
-        parsed[0] !== null &&
-        ("pertanyaan" in parsed[0] ||
-          "soal" in parsed[0] ||
-          "question" in parsed[0] ||
-          "opsi" in parsed[0] ||
-          "pilihan" in parsed[0])
-      ) {
-        return parsed;
       }
     }
   } catch {
@@ -73,334 +96,339 @@ export default function Dashboard({
   onNavigate,
   onPindahHalaman,
 }) {
-  const [selectedTab, setSelectedTab] = useState("ringkasan");
-  const [storageQuestions, setStorageQuestions] = useState([]);
-  const [sessions, setSessions] = useState(INITIAL_SESSIONS);
-  const [judulSesi, setJudulSesi] = useState("");
-  const [kelasSesi, setKelasSesi] = useState("X IPA 1");
-  const [durasiSesi, setDurasiSesi] = useState("15 Menit");
-
   const navigate = onNavigate || onPindahHalaman || (() => {});
+  const [storageQuestions, setStorageQuestions] = useState([]);
+  const [sessions, setSessions] = useState(() => {
+    try {
+      const tersimpan = localStorage.getItem(STORAGE_SESI_KEY);
+      if (tersimpan) {
+        const parsed = JSON.parse(tersimpan);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // Gunakan data awal jika rusak
+    }
+    return INITIAL_SESSIONS;
+  });
+
+  const [judulSesi, setJudulSesi] = useState("");
+  const [kelasSesi, setKelasSesi] = useState("XI IPA 2");
+  const [durasiSesi, setDurasiSesi] = useState("15 Menit");
+  const [ajakanStatus, setAjakanStatus] = useState({});
 
   useEffect(() => {
-    const syncStorage = () => {
-      setStorageQuestions(readQuestionsFromStorage());
-    };
+    const syncStorage = () => setStorageQuestions(readQuestionsFromStorage());
     syncStorage();
     window.addEventListener("storage", syncStorage);
     return () => window.removeEventListener("storage", syncStorage);
   }, []);
 
-  const propQuestions =
+  useEffect(() => {
+    localStorage.setItem(STORAGE_SESI_KEY, JSON.stringify(sessions));
+  }, [sessions]);
+
+  const activeQuestions =
     soalList.length > 0
       ? soalList
       : questions.length > 0
       ? questions
       : daftarSoal.length > 0
       ? daftarSoal
-      : soal;
-
-  const activeQuestions =
-    propQuestions.length > 0 ? propQuestions : storageQuestions;
+      : soal.length > 0
+      ? soal
+      : storageQuestions;
 
   const totalSoal =
     typeof jumlahSoal === "number" ? jumlahSoal : activeQuestions.length;
 
-  const totalKuisSiap = sessions.filter(
-    (item) => item.status === "Siap Dimainkan"
-  ).length;
+  const siapCount = sessions.filter((s) => s.status === "Siap Dimainkan").length;
 
-  const handleAddSession = (e) => {
+  const handleCreateSession = (e) => {
     e.preventDefault();
     if (!judulSesi.trim()) return;
-
     const baru = {
       id: `sesi-${Date.now()}`,
       judul: judulSesi.trim(),
-      kelas: kelasSesi.trim() || "Umum",
-      jumlahSoal: totalSoal > 0 ? totalSoal : 5,
+      kelas: kelasSesi.trim() || "XI IPA 1",
+      jumlahSoal: totalSoal > 0 ? totalSoal : 10,
       durasi: durasiSesi.trim() || "15 Menit",
       status: "Siap Dimainkan",
     };
-
     setSessions((prev) => [baru, ...prev]);
     setJudulSesi("");
-  };
-
-  const toggleStatus = (id) => {
-    setSessions((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? {
-              ...item,
-              status:
-                item.status === "Siap Dimainkan" ? "Draft" : "Siap Dimainkan",
-            }
-          : item
-      )
-    );
   };
 
   return (
     <div
       style={{
-        padding: "24px",
-        maxWidth: "1120px",
-        margin: "0 auto",
-        color: "#111827",
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1.75fr) minmax(270px, 1fr)",
+        gap: "20px",
+        alignItems: "start",
+        color: "#0f172a",
       }}
     >
-      {/* Header & Aksi Cepat */}
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "12px",
-          marginBottom: "20px",
-        }}
-      >
-        <div>
-          <h2 style={{ margin: 0, color: "#111827" }}>Dashboard Asalink Arena</h2>
-          <p style={{ margin: "4px 0 0", color: "#4b5563" }}>
-            Ringkasan bank soal, sesi kuis, dan akses cepat pengelolaan arena.
-          </p>
-        </div>
+      {/* Kolom Utama Kiri */}
+      <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        {/* Hero Arena Kelas */}
+        <div
+          style={{
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
+            borderRadius: "16px",
+            padding: "24px",
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "20px",
+          }}
+        >
+          <div style={{ maxWidth: "360px" }}>
+            <h2
+              style={{
+                margin: "0 0 12px",
+                fontSize: "30px",
+                lineHeight: 1.15,
+                color: "#0f172a",
+                fontWeight: 700,
+              }}
+            >
+              Ubah bab jadi arena kelas
+            </h2>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+              <button
+                type="button"
+                onClick={() => navigate("preview-kuis")}
+                style={{
+                  backgroundColor: "#2563eb",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "10px",
+                  padding: "10px 18px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Buat sesi game →
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("tambah-soal")}
+                style={{
+                  backgroundColor: "#f8fafc",
+                  color: "#0f172a",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: "10px",
+                  padding: "10px 14px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                + Tambah soal
+              </button>
+            </div>
+          </div>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-          <button
-            type="button"
-            onClick={() => navigate("tambah-soal")}
+          {/* Grid Ilustrasi Kotak A / B / C / D */}
+          <div
             style={{
-              padding: "8px 14px",
-              cursor: "pointer",
-              backgroundColor: "#2563eb",
-              color: "#ffffff",
-              border: "none",
-              borderRadius: "6px",
-              fontWeight: 600,
+              display: "grid",
+              gridTemplateColumns: "repeat(4, 46px)",
+              gap: "8px",
+              backgroundColor: "#f8fafc",
+              padding: "14px",
+              borderRadius: "14px",
+              border: "1px solid #e2e8f0",
             }}
           >
-            + Tambah Soal
-          </button>
-          <button
-            type="button"
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#e2e8f0", display: "grid", placeItems: "center", fontWeight: 700, color: "#0f172a" }}>A</div>
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#fde68a", display: "grid", placeItems: "center", fontWeight: 700, color: "#92400e" }}>B</div>
+
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#e2e8f0" }} />
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#3b82f6", color: "#ffffff", display: "grid", placeItems: "center", fontWeight: 700 }}>★</div>
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
+
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#99f6e4", display: "grid", placeItems: "center", fontWeight: 700, color: "#0f766e" }}>C</div>
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#fbcfe8", display: "grid", placeItems: "center", fontWeight: 700, color: "#9d174d" }}>D</div>
+          </div>
+        </div>
+
+        {/* 3 Kartu Metrik */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+            gap: "12px",
+          }}
+        >
+          <div
             onClick={() => navigate("daftar-soal")}
             style={{
-              padding: "8px 14px",
-              cursor: "pointer",
               backgroundColor: "#ffffff",
-              color: "#111827",
-              border: "1px solid #cbd5e1",
-              borderRadius: "6px",
+              border: "1px solid #e2e8f0",
+              borderRadius: "14px",
+              padding: "16px",
+              cursor: "pointer",
             }}
           >
-            Lihat Daftar Soal
-          </button>
-          <button
-            type="button"
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontWeight: 700, fontSize: "15px" }}>Total soal</span>
+              <span style={{ backgroundColor: "#ffedd5", color: "#c2410c", padding: "4px 8px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}>≡</span>
+            </div>
+            <div style={{ fontSize: "24px", fontWeight: 800, marginTop: "10px" }}>
+              {totalSoal} soal
+            </div>
+            <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>
+              Bank soal aktif Asalink Arena
+            </div>
+          </div>
+
+          <div
             onClick={() => navigate("kelas-siswa")}
             style={{
-              padding: "8px 14px",
-              cursor: "pointer",
               backgroundColor: "#ffffff",
-              color: "#111827",
-              border: "1px solid #cbd5e1",
-              borderRadius: "6px",
-            }}
-          >
-            Kelas & Siswa
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("preview-kuis")}
-            style={{
-              padding: "8px 14px",
+              border: "1px solid #e2e8f0",
+              borderRadius: "14px",
+              padding: "16px",
               cursor: "pointer",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontWeight: 700, fontSize: "15px" }}>Sesi siap</span>
+              <span style={{ backgroundColor: "#dcfce7", color: "#15803d", padding: "4px 8px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}>✓</span>
+            </div>
+            <div style={{ fontSize: "24px", fontWeight: 800, marginTop: "10px" }}>
+              {siapCount} dari {sessions.length}
+            </div>
+            <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>
+              Siap dimainkan di kelas
+            </div>
+          </div>
+
+          <div
+            onClick={() => navigate("laporan")}
+            style={{
               backgroundColor: "#ffffff",
-              color: "#111827",
-              border: "1px solid #cbd5e1",
-              borderRadius: "6px",
+              border: "1px solid #e2e8f0",
+              borderRadius: "14px",
+              padding: "16px",
+              cursor: "pointer",
             }}
           >
-            Preview Kuis
-          </button>
-        </div>
-      </div>
-
-      {/* Kartu Statistik */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-          gap: "14px",
-          marginBottom: "22px",
-        }}
-      >
-        <div
-          style={{
-            backgroundColor: "#ffffff",
-            border: "1px solid #e5e7eb",
-            borderRadius: "8px",
-            padding: "16px",
-          }}
-        >
-          <div style={{ fontSize: "13px", color: "#4b5563" }}>
-            Total Soal Tersimpan
-          </div>
-          <div
-            style={{
-              fontSize: "26px",
-              fontWeight: "bold",
-              marginTop: "6px",
-              color: "#111827",
-            }}
-          >
-            {totalSoal} Soal
-          </div>
-          <div style={{ fontSize: "12px", color: "#6b7280", marginTop: "4px" }}>
-            Kapasitas Opsi (A – D)
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontWeight: 700, fontSize: "15px" }}>Evaluasi kelas</span>
+              <span style={{ backgroundColor: "#e0e7ff", color: "#3730a3", padding: "4px 8px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}>★</span>
+            </div>
+            <div style={{ fontSize: "24px", fontWeight: 800, marginTop: "10px" }}>
+              84%
+            </div>
+            <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>
+              Rata-rata ketuntasan kuis
+            </div>
           </div>
         </div>
 
-        <div
-          style={{
-            backgroundColor: "#ffffff",
-            border: "1px solid #e5e7eb",
-            borderRadius: "8px",
-            padding: "16px",
-          }}
-        >
-          <div style={{ fontSize: "13px", color: "#4b5563" }}>Sesi Kuis Siap</div>
-          <div
-            style={{
-              fontSize: "26px",
-              fontWeight: "bold",
-              marginTop: "6px",
-              color: "#111827",
-            }}
-          >
-            {totalKuisSiap} Sesi
-          </div>
-          <div style={{ fontSize: "12px", color: "#6b7280", marginTop: "4px" }}>
-            Dari {sessions.length} sesi terdaftar
-          </div>
+        {/* Kartu Mode Game (Speed Clash & Territory Grid) */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          {GAME_MODES.map((mode) => (
+            <div
+              key={mode.kode}
+              style={{
+                backgroundColor: "#ffffff",
+                border: "1px solid #e2e8f0",
+                borderRadius: "14px",
+                padding: "14px 18px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "12px",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                <div
+                  style={{
+                    width: "44px",
+                    height: "44px",
+                    borderRadius: "12px",
+                    backgroundColor: mode.bg,
+                    color: mode.color,
+                    fontWeight: 800,
+                    display: "grid",
+                    placeItems: "center",
+                  }}
+                >
+                  {mode.kode}
+                </div>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: "15px" }}>{mode.nama}</div>
+                  <div style={{ fontSize: "13px", color: "#64748b" }}>{mode.deskripsi}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate(mode.targetHalaman)}
+                style={{
+                  backgroundColor: "#f8fafc",
+                  color: "#0f172a",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: "8px",
+                  padding: "6px 14px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Pakai
+              </button>
+            </div>
+          ))}
         </div>
 
+        {/* Kelola Sesi Game Cepat */}
         <div
           style={{
             backgroundColor: "#ffffff",
-            border: "1px solid #e5e7eb",
-            borderRadius: "8px",
-            padding: "16px",
+            border: "1px solid #e2e8f0",
+            borderRadius: "14px",
+            padding: "18px",
           }}
         >
-          <div style={{ fontSize: "13px", color: "#4b5563" }}>Mode Pratayang</div>
-          <div
-            style={{
-              fontSize: "20px",
-              fontWeight: "bold",
-              marginTop: "8px",
-              color: "#111827",
-            }}
-          >
-            Preview Kuis Aktif
-          </div>
-          <div style={{ fontSize: "12px", color: "#6b7280", marginTop: "6px" }}>
-            Uji tampilan soal sebelum dibagikan
-          </div>
-        </div>
-      </div>
-
-      {/* Navigasi Tab */}
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "8px",
-          marginBottom: "14px",
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => setSelectedTab("ringkasan")}
-          style={{
-            padding: "6px 12px",
-            cursor: "pointer",
-            backgroundColor: selectedTab === "ringkasan" ? "#1e293b" : "#ffffff",
-            color: selectedTab === "ringkasan" ? "#ffffff" : "#111827",
-            border: "1px solid #cbd5e1",
-            borderRadius: "6px",
-            fontWeight: selectedTab === "ringkasan" ? "bold" : "normal",
-          }}
-        >
-          Ringkasan & Sesi Kuis
-        </button>
-        <button
-          type="button"
-          onClick={() => setSelectedTab("catatan")}
-          style={{
-            padding: "6px 12px",
-            cursor: "pointer",
-            backgroundColor: selectedTab === "catatan" ? "#1e293b" : "#ffffff",
-            color: selectedTab === "catatan" ? "#ffffff" : "#111827",
-            border: "1px solid #cbd5e1",
-            borderRadius: "6px",
-            fontWeight: selectedTab === "catatan" ? "bold" : "normal",
-          }}
-        >
-          Alur Admin & Anggota Tim
-        </button>
-      </div>
-
-      {selectedTab === "ringkasan" ? (
-        <div
-          style={{
-            backgroundColor: "#ffffff",
-            border: "1px solid #e5e7eb",
-            borderRadius: "8px",
-            padding: "16px",
-          }}
-        >
-          <h3 style={{ marginTop: 0, color: "#111827" }}>
-            Buat Sesi Kuis Cepat
-          </h3>
+          <h3 style={{ margin: "0 0 12px", fontSize: "16px" }}>Buat & Kelola Sesi Game</h3>
           <form
-            onSubmit={handleAddSession}
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "8px",
-              marginBottom: "18px",
-            }}
+            onSubmit={handleCreateSession}
+            style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "14px" }}
           >
             <input
               type="text"
-              placeholder="Judul sesi kuis..."
+              placeholder="Judul sesi baru..."
               value={judulSesi}
               onChange={(e) => setJudulSesi(e.target.value)}
               style={{
-                flex: "1 1 220px",
-                padding: "8px 10px",
+                flex: "1 1 200px",
+                padding: "8px 12px",
+                borderRadius: "8px",
                 border: "1px solid #cbd5e1",
-                borderRadius: "6px",
-                color: "#111827",
                 backgroundColor: "#ffffff",
+                color: "#0f172a",
               }}
             />
             <input
               type="text"
-              placeholder="Kelas (mis. X IPA 1)"
+              placeholder="Kelas"
               value={kelasSesi}
               onChange={(e) => setKelasSesi(e.target.value)}
               style={{
-                width: "130px",
-                padding: "8px 10px",
+                width: "120px",
+                padding: "8px 12px",
+                borderRadius: "8px",
                 border: "1px solid #cbd5e1",
-                borderRadius: "6px",
-                color: "#111827",
                 backgroundColor: "#ffffff",
+                color: "#0f172a",
               }}
             />
             <input
@@ -410,123 +438,228 @@ export default function Dashboard({
               onChange={(e) => setDurasiSesi(e.target.value)}
               style={{
                 width: "120px",
-                padding: "8px 10px",
+                padding: "8px 12px",
+                borderRadius: "8px",
                 border: "1px solid #cbd5e1",
-                borderRadius: "6px",
-                color: "#111827",
                 backgroundColor: "#ffffff",
+                color: "#0f172a",
               }}
             />
             <button
               type="submit"
               style={{
-                padding: "8px 14px",
-                cursor: "pointer",
-                backgroundColor: "#0f766e",
+                backgroundColor: "#2563eb",
                 color: "#ffffff",
                 border: "none",
-                borderRadius: "6px",
+                borderRadius: "8px",
+                padding: "8px 14px",
                 fontWeight: 600,
+                cursor: "pointer",
               }}
             >
               + Tambah Sesi
             </button>
           </form>
 
-          <h3 style={{ marginTop: 0, color: "#111827" }}>Daftar Sesi Kuis</h3>
-          <div style={{ overflowX: "auto" }}>
-            <table
-              style={{
-                width: "100%",
-                borderCollapse: "collapse",
-                color: "#111827",
-              }}
-            >
-              <thead>
-                <tr style={{ textAlign: "left", borderBottom: "1px solid #e5e7eb" }}>
-                  <th style={{ padding: "8px" }}>Judul Kuis</th>
-                  <th style={{ padding: "8px" }}>Kelas</th>
-                  <th style={{ padding: "8px" }}>Jumlah Soal</th>
-                  <th style={{ padding: "8px" }}>Durasi</th>
-                  <th style={{ padding: "8px" }}>Status</th>
-                  <th style={{ padding: "8px" }}>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {sessions.map((item) => (
-                  <tr key={item.id} style={{ borderBottom: "1px solid #f3f4f6" }}>
-                    <td style={{ padding: "8px" }}>{item.judul}</td>
-                    <td style={{ padding: "8px" }}>{item.kelas}</td>
-                    <td style={{ padding: "8px" }}>{item.jumlahSoal} Soal</td>
-                    <td style={{ padding: "8px" }}>{item.durasi}</td>
-                    <td style={{ padding: "8px" }}>{item.status}</td>
-                    <td
-                      style={{
-                        padding: "8px",
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "6px",
-                      }}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleStatus(item.id)}
-                        style={{
-                          padding: "4px 10px",
-                          cursor: "pointer",
-                          backgroundColor: "#f8fafc",
-                          color: "#111827",
-                          border: "1px solid #cbd5e1",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        Ubah Status
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => navigate("preview-kuis")}
-                        style={{
-                          padding: "4px 10px",
-                          cursor: "pointer",
-                          backgroundColor: "#ffffff",
-                          color: "#111827",
-                          border: "1px solid #cbd5e1",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        Buka Preview
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            {sessions.map((s) => (
+              <div
+                key={s.id}
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "10px 12px",
+                  borderRadius: "10px",
+                  backgroundColor: "#f8fafc",
+                  border: "1px solid #e2e8f0",
+                  fontSize: "14px",
+                }}
+              >
+                <div>
+                  <strong>{s.judul}</strong> · <span style={{ color: "#475569" }}>{s.kelas}</span> ·{" "}
+                  <span style={{ color: "#64748b" }}>{s.jumlahSoal} soal · {s.durasi}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSessions((prev) =>
+                      prev.map((item) =>
+                        item.id === s.id
+                          ? {
+                              ...item,
+                              status:
+                                item.status === "Siap Dimainkan"
+                                  ? "Draft"
+                                  : "Siap Dimainkan",
+                            }
+                          : item
+                      )
+                    )
+                  }
+                  style={{
+                    backgroundColor: "#ffffff",
+                    color: "#0f172a",
+                    border: "1px solid #cbd5e1",
+                    borderRadius: "6px",
+                    padding: "4px 10px",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  {s.status}
+                </button>
+              </div>
+            ))}
           </div>
         </div>
-      ) : (
+      </div>
+
+      {/* Panel Kanan: Notifikasi, Tips Hari Ini, Ajakan Berbagi Soal */}
+      <aside style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
         <div
           style={{
             backgroundColor: "#ffffff",
-            border: "1px solid #e5e7eb",
-            borderRadius: "8px",
+            border: "1px solid #e2e8f0",
+            borderRadius: "14px",
             padding: "16px",
           }}
         >
-          <h3 style={{ marginTop: 0, color: "#111827" }}>
-            Alur Kerja Admin & Anggota Tim
-          </h3>
-          <p style={{ margin: "0 0 8px", color: "#111827" }}>
-            Struktur dashboard utama diatur oleh admin agar konsisten, lalu
-            anggota tim cukup menjalankan <code>git pull origin main</code>{" "}
-            untuk mengambil kode terbaru.
-          </p>
-          <p style={{ margin: 0, color: "#4b5563" }}>
-            Komponen terpisah seperti <code>BankSoal.jsx</code> dan{" "}
-            <code>KelasSiswa.jsx</code> memudahkan pembagian tugas tanpa
-            menumpuk kode di satu file.
-          </p>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+            <strong style={{ fontSize: "15px" }}>Notifikasi</strong>
+            <span style={{ color: "#2563eb", fontSize: "12px", fontWeight: 600 }}>•</span>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            {NOTIFIKASI_LIST.map((n) => (
+              <div key={n.id} style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                <div
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "8px",
+                    backgroundColor: n.bg,
+                    color: n.color,
+                    display: "grid",
+                    placeItems: "center",
+                    fontWeight: 700,
+                    fontSize: "13px",
+                    flexShrink: 0,
+                  }}
+                >
+                  !
+                </div>
+                <div>
+                  <div style={{ fontSize: "13px", fontWeight: 700 }}>{n.judul}</div>
+                  <div style={{ fontSize: "12px", color: "#64748b" }}>{n.sub}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      )}
+
+        <div
+          style={{
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
+            borderRadius: "14px",
+            padding: "16px",
+          }}
+        >
+          <strong style={{ fontSize: "15px", display: "block", marginBottom: "10px" }}>
+            Tips hari ini
+          </strong>
+          <div
+            style={{
+              backgroundColor: "#fffbeb",
+              border: "1px solid #fde68a",
+              borderRadius: "12px",
+              padding: "12px",
+            }}
+          >
+            <div style={{ fontWeight: 700, fontSize: "13px", marginBottom: "4px" }}>
+              Campur tingkat soal
+            </div>
+            <p style={{ margin: 0, fontSize: "12px", color: "#475569", lineHeight: 1.5 }}>
+              Sisipkan soal analisis di sela soal konsep agar siswa tidak hanya adu cepat menebak.
+            </p>
+          </div>
+        </div>
+
+        <div
+          style={{
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
+            borderRadius: "14px",
+            padding: "16px",
+          }}
+        >
+          <strong style={{ fontSize: "15px", display: "block", marginBottom: "10px" }}>
+            Ajakan berbagi soal
+          </strong>
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            {[
+              { id: "tim1", badge: "TM", nama: "[Tim Konten]", detail: "Membagikan paket soal kuis baru" },
+              { id: "tim2", badge: "EV", nama: "[Tim Evaluasi]", detail: "Menyusun bank soal latihan kelas" },
+            ].map((item) => (
+              <div
+                key={item.id}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "10px",
+                  borderRadius: "10px",
+                  backgroundColor: "#f8fafc",
+                }}
+              >
+                <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                  <span
+                    style={{
+                      width: "30px",
+                      height: "30px",
+                      borderRadius: "8px",
+                      backgroundColor: "#e0e7ff",
+                      color: "#3730a3",
+                      fontWeight: 700,
+                      fontSize: "11px",
+                      display: "grid",
+                      placeItems: "center",
+                    }}
+                  >
+                    {item.badge}
+                  </span>
+                  <div>
+                    <div style={{ fontSize: "12px", fontWeight: 700 }}>{item.nama}</div>
+                    <div style={{ fontSize: "11px", color: "#64748b" }}>{item.detail}</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setAjakanStatus((prev) => ({ ...prev, [item.id]: true }))
+                  }
+                  style={{
+                    backgroundColor: ajakanStatus[item.id] ? "#16a34a" : "#2563eb",
+                    color: "#ffffff",
+                    border: "none",
+                    borderRadius: "6px",
+                    padding: "5px 10px",
+                    fontSize: "11px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  {ajakanStatus[item.id] ? "Diterima" : "Terima"}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </aside>
     </div>
   );
 }
