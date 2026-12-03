@@ -47,7 +47,7 @@ const Login = ({ onLoginSuccess }) => {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="admin123"
+            placeholder=""
           />
         </div>
 

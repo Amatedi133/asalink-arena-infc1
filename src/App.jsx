@@ -3,6 +3,8 @@ import "./App.css";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
 import TambahSoal from "./components/TambahSoal";
+import BankSoal from "./components/BankSoal";
+import KelasSiswa from "./components/KelasSiswa";
 import PreviewKuis from "./components/PreviewKuis";
 
 const STORAGE_SOAL_KEY = "asalink_arena_soal_list";
@@ -94,7 +96,7 @@ export default function App() {
   };
 
   if (!user) {
-    return <Login onLogin={handleLogin} />;
+    return <Login onLoginSuccess={handleLogin} />;
   }
 
   return (
@@ -135,6 +137,14 @@ export default function App() {
 
           <button
             type="button"
+            className={`nav-btn ${halaman === "kelas-siswa" ? "active" : ""}`}
+            onClick={() => setHalaman("kelas-siswa")}
+          >
+            Kelas & Siswa
+          </button>
+
+          <button
+            type="button"
             className={`nav-btn ${halaman === "preview-kuis" ? "active" : ""}`}
             onClick={() => setHalaman("preview-kuis")}
           >
@@ -154,10 +164,11 @@ export default function App() {
       <main className="app-main">
         {halaman === "dashboard" && (
           <Dashboard
+            questions={soalList}
             soalList={soalList}
-            totalSoal={soalList.length}
-            onTambahSoal={() => setHalaman("tambah-soal")}
-            onLihatSoal={() => setHalaman("daftar-soal")}
+            jumlahSoal={soalList.length}
+            onNavigate={setHalaman}
+            onPindahHalaman={setHalaman}
           />
         )}
 
@@ -170,82 +181,16 @@ export default function App() {
         )}
 
         {halaman === "daftar-soal" && (
-          <section className="card" style={{ padding: "20px" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginBottom: "16px",
-              }}
-            >
-              <h2 style={{ margin: 0 }}>
-                Daftar Soal Tersimpan ({soalList.length})
-              </h2>
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => setHalaman("tambah-soal")}
-              >
-                + Tambah Soal Baru
-              </button>
-            </div>
+          <BankSoal
+            soalList={soalList}
+            onHapusSoal={handleHapusSoal}
+            onTambahSoalClick={() => setHalaman("tambah-soal")}
+            onPreviewClick={() => setHalaman("preview-kuis")}
+          />
+        )}
 
-            {soalList.length === 0 ? (
-              <p>Belum ada soal tersimpan.</p>
-            ) : (
-              <div
-                style={{ display: "flex", flexDirection: "column", gap: "12px" }}
-              >
-                {soalList.map((item, idx) => (
-                  <div
-                    key={item.id ?? idx}
-                    style={{
-                      border: "1px solid #cbd5e1",
-                      borderRadius: "10px",
-                      padding: "14px",
-                      background: "#f8fafc",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        gap: "12px",
-                      }}
-                    >
-                      <strong>
-                        {idx + 1}. {item.pertanyaan}
-                      </strong>
-                      <button
-                        type="button"
-                        onClick={() => handleHapusSoal(item.id)}
-                        style={{
-                          background: "#ef4444",
-                          color: "#fff",
-                          border: "none",
-                          borderRadius: "6px",
-                          padding: "4px 10px",
-                          cursor: "pointer",
-                        }}
-                      >
-                        Hapus
-                      </button>
-                    </div>
-                    <ul style={{ margin: "8px 0", paddingLeft: "20px" }}>
-                      <li>A. {item.opsi?.A}</li>
-                      <li>B. {item.opsi?.B}</li>
-                      <li>C. {item.opsi?.C}</li>
-                      <li>D. {item.opsi?.D}</li>
-                    </ul>
-                    <small style={{ color: "#1d4ed8", fontWeight: 600 }}>
-                      Jawaban Benar: {item.jawabanBenar}
-                    </small>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
+        {halaman === "kelas-siswa" && (
+          <KelasSiswa onKembali={() => setHalaman("dashboard")} />
         )}
 
         {halaman === "preview-kuis" && (
