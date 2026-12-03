@@ -1,225 +1,1065 @@
-import React, { useState } from "react";
+﻿import React, { useEffect, useMemo, useState } from "react";
 
-const RIWAYAT_LAPORAN_AWAL = [
-  {
-    id: "lap-1",
-    judulKuis: "Kuis Latihan Dasar Informatika",
-    kelas: "X IPA 1",
-    peserta: "32 / 32 Siswa",
-    rataRata: 86,
-    nilaiTertinggi: 100,
-    tanggal: "02 Des 2026",
+const STORAGE_PENGATURAN_KEY = "asalink_arena_pengaturan_v1";
+
+const DEFAULT_PENGATURAN = {
+  namaLengkap: "Rizky Pratama",
+  email: "guru@sekolah.sch.id",
+  mapel: "Matematika",
+  sekolah: "SMA Negeri 1 Palembang",
+  smartboards: [
+    {
+      id: "sb-1",
+      nama: "Smartboard ruang XI IPA 2",
+      status: "Aktif sekarang · terhubung 07.31",
+      aktif: true,
+    },
+    {
+      id: "sb-2",
+      nama: "Smartboard laboratorium",
+      status: "Terakhir dipakai Jumat 28 Nov",
+      aktif: true,
+    },
+  ],
+  durasiDefault: "30 detik",
+  modeDefault: "Latihan (semua main sampai akhir)",
+  tampilkanPembahasan: true,
+  efekSuaraSmartboard: true,
+  acakOpsiJawaban: true,
+  keluarOtomatis: "30 menit tidak aktif",
+  pengingatSesi: true,
+  ringkasanMingguan: false,
+};
+
+const DATA_LAPORAN = {
+  "XI IPA 2": {
+    sesiDimainkan: 12,
+    rataSkor: 71,
+    partisipasi: "94% (30/32 siswa)",
+    hotsAkurasi: "44%",
+    bloom: [
+      { level: "C1", persen: 88, warna: "#2563eb" },
+      { level: "C2", persen: 79, warna: "#2563eb" },
+      { level: "C3", persen: 64, warna: "#2563eb" },
+      { level: "C4", persen: 48, warna: "#f97316" },
+      { level: "C5", persen: 35, warna: "#f97316" },
+    ],
+    soalSulit: [
+      {
+        soal: "Tabungan naik Rp5.000 per minggu dari Rp20.000. Kapan mencapai Rp100.000?",
+        bloom: "C4",
+        benar: "31%",
+        pengecoh: "Jawaban 20 minggu (lupa nilai awal)",
+      },
+      {
+        soal: "Model mana yang cocok untuk pertumbuhan bakteri: aritmetika atau geometri?",
+        bloom: "C5",
+        benar: "35%",
+        pengecoh: "Aritmetika",
+      },
+    ],
   },
-  {
-    id: "lap-2",
-    judulKuis: "Evaluasi Logika & Algoritma",
-    kelas: "X IPA 2",
-    peserta: "29 / 30 Siswa",
-    rataRata: 81,
-    nilaiTertinggi: 95,
-    tanggal: "03 Des 2026",
+  "XI IPA 1": {
+    sesiDimainkan: 10,
+    rataSkor: 74,
+    partisipasi: "90% (27/30 siswa)",
+    hotsAkurasi: "49%",
+    bloom: [
+      { level: "C1", persen: 90, warna: "#2563eb" },
+      { level: "C2", persen: 81, warna: "#2563eb" },
+      { level: "C3", persen: 68, warna: "#2563eb" },
+      { level: "C4", persen: 52, warna: "#f97316" },
+      { level: "C5", persen: 45, warna: "#f97316" },
+    ],
+    soalSulit: [
+      {
+        soal: "Jika suku ke-3 barisan aritmetika 11 dan suku ke-7 adalah 23, tentukan suku ke-15.",
+        bloom: "C4",
+        benar: "38%",
+        pengecoh: "Jawaban 41 (salah menghitung beda)",
+      },
+    ],
   },
-];
+};
 
-export default function LaporanPengaturan({
-  soalList = [],
-  onKembali = () => {},
-  onResetSoal = () => {},
-}) {
-  const [namaArena, setNamaArena] = useState("Asalink Arena");
-  const [durasiDefault, setDurasiDefault] = useState("15 Menit");
-  const [acakSoal, setAcakSoal] = useState(true);
-  const [tampilkanPembahasan, setTampilkanPembahasan] = useState(true);
-  const [pesanSimpan, setPesanSimpan] = useState("");
-
-  const handleSimpanPengaturan = (e) => {
-    e.preventDefault();
-    setPesanSimpan("Pengaturan arena berhasil disimpan.");
-    setTimeout(() => setPesanSimpan(""), 3000);
-  };
-
+function ToggleSwitch({ checked, onChange, label }) {
   return (
-    <section
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={() => onChange(!checked)}
       style={{
-        backgroundColor: "#ffffff",
-        color: "#111827",
-        border: "1px solid #e5e7eb",
-        borderRadius: "10px",
-        padding: "20px",
+        width: "44px",
+        height: "24px",
+        borderRadius: "999px",
+        border: "none",
+        backgroundColor: checked ? "#2563eb" : "#cbd5e1",
+        position: "relative",
+        cursor: "pointer",
+        transition: "background-color 0.2s ease",
+        flexShrink: 0,
       }}
     >
+      <span
+        style={{
+          position: "absolute",
+          top: "2px",
+          left: checked ? "22px" : "2px",
+          width: "20px",
+          height: "20px",
+          borderRadius: "999px",
+          backgroundColor: "#ffffff",
+          transition: "left 0.2s ease",
+        }}
+      />
+    </button>
+  );
+}
+
+export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const [settings, setSettings] = useState(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_PENGATURAN_KEY);
+      if (raw) {
+        return { ...DEFAULT_PENGATURAN, ...JSON.parse(raw) };
+      }
+    } catch {
+      // Gunakan default
+    }
+    return DEFAULT_PENGATURAN;
+  });
+
+  const [toast, setToast] = useState("");
+  const [showHubungkanForm, setShowHubungkanForm] = useState(false);
+  const [namaSmartboardBaru, setNamaSmartboardBaru] = useState("");
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [passwordBaru, setPasswordBaru] = useState("");
+  const [kelasLaporan, setKelasLaporan] = useState("XI IPA 2");
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_PENGATURAN_KEY, JSON.stringify(settings));
+  }, [settings]);
+
+  const inisialProfil = useMemo(() => {
+    const clean = (settings.namaLengkap || "RZ").trim();
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+    }
+    return clean.slice(0, 2).toUpperCase() || "RZ";
+  }, [settings.namaLengkap]);
+
+  const handleSimpanProfil = (e) => {
+    e.preventDefault();
+    setToast("Profil guru berhasil disimpan.");
+  };
+
+  const handleHubungkanSmartboard = (e) => {
+    e.preventDefault();
+    const judul = namaSmartboardBaru.trim();
+    if (!judul) return;
+    const itemBaru = {
+      id: `sb-${Date.now()}`,
+      nama: judul,
+      status: "Aktif sekarang · baru terhubung",
+      aktif: true,
+    };
+    setSettings((prev) => ({
+      ...prev,
+      smartboards: [itemBaru, ...prev.smartboards],
+    }));
+    setNamaSmartboardBaru("");
+    setShowHubungkanForm(false);
+    setToast(`"${judul}" berhasil dihubungkan.`);
+  };
+
+  const handlePutuskanSmartboard = (id) => {
+    setSettings((prev) => ({
+      ...prev,
+      smartboards: prev.smartboards.filter((item) => item.id !== id),
+    }));
+    setToast("Koneksi smartboard diputuskan.");
+  };
+
+  const handleGantiPassword = (e) => {
+    e.preventDefault();
+    if (passwordBaru.trim().length < 6) return;
+    setPasswordBaru("");
+    setShowPasswordModal(false);
+    setToast("Kata sandi berhasil diperbarui.");
+  };
+
+  const laporanAktif = DATA_LAPORAN[kelasLaporan] || DATA_LAPORAN["XI IPA 2"];
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a" }}>
+      {/* Bar Tab Pengaturan / Laporan */}
       <div
         style={{
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "space-between",
           alignItems: "center",
-          gap: "12px",
-          marginBottom: "20px",
+          gap: "10px",
         }}
       >
-        <div>
-          <h2 style={{ margin: 0, color: "#111827" }}>Laporan & Pengaturan</h2>
-          <p style={{ margin: "4px 0 0", color: "#4b5563", fontSize: "14px" }}>
-            Rekap hasil sesi kuis dan konfigurasi dasar Asalink Arena.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={onKembali}
-          style={{
-            padding: "8px 14px",
-            cursor: "pointer",
-            backgroundColor: "#ffffff",
-            color: "#111827",
-            border: "1px solid #cbd5e1",
-            borderRadius: "6px",
-          }}
-        >
-          Kembali ke Dashboard
-        </button>
-      </div>
-
-      {/* Ringkasan Laporan Hasil */}
-      <div style={{ marginBottom: "24px" }}>
-        <h3 style={{ marginTop: 0, color: "#111827" }}>Rekap Hasil Sesi Kuis</h3>
-        <div style={{ overflowX: "auto" }}>
-          <table
+        <div style={{ display: "inline-flex", gap: "8px" }}>
+          <button
+            type="button"
+            onClick={() => setActiveTab("pengaturan")}
             style={{
-              width: "100%",
-              borderCollapse: "collapse",
-              color: "#111827",
+              backgroundColor: activeTab === "pengaturan" ? "#2563eb" : "#ffffff",
+              color: activeTab === "pengaturan" ? "#ffffff" : "#334155",
+              border: activeTab === "pengaturan" ? "none" : "1px solid #cbd5e1",
+              borderRadius: "8px",
+              padding: "8px 14px",
+              fontSize: "12px",
+              fontWeight: 700,
+              cursor: "pointer",
             }}
           >
-            <thead>
-              <tr style={{ textAlign: "left", borderBottom: "1px solid #e5e7eb" }}>
-                <th style={{ padding: "8px" }}>Judul Kuis</th>
-                <th style={{ padding: "8px" }}>Kelas</th>
-                <th style={{ padding: "8px" }}>Partisipasi</th>
-                <th style={{ padding: "8px" }}>Rata-Rata</th>
-                <th style={{ padding: "8px" }}>Tertinggi</th>
-                <th style={{ padding: "8px" }}>Tanggal</th>
-              </tr>
-            </thead>
-            <tbody>
-              {RIWAYAT_LAPORAN_AWAL.map((item) => (
-                <tr key={item.id} style={{ borderBottom: "1px solid #f3f4f6" }}>
-                  <td style={{ padding: "8px", fontWeight: 600 }}>{item.judulKuis}</td>
-                  <td style={{ padding: "8px" }}>{item.kelas}</td>
-                  <td style={{ padding: "8px" }}>{item.peserta}</td>
-                  <td style={{ padding: "8px" }}>{item.rataRata}</td>
-                  <td style={{ padding: "8px" }}>{item.nilaiTertinggi}</td>
-                  <td style={{ padding: "8px" }}>{item.tanggal}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            Pengaturan
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("laporan")}
+            style={{
+              backgroundColor: activeTab === "laporan" ? "#2563eb" : "#ffffff",
+              color: activeTab === "laporan" ? "#ffffff" : "#334155",
+              border: activeTab === "laporan" ? "none" : "1px solid #cbd5e1",
+              borderRadius: "8px",
+              padding: "8px 14px",
+              fontSize: "12px",
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            Laporan
+          </button>
         </div>
-      </div>
 
-      <hr style={{ border: "none", borderTop: "1px solid #e5e7eb", margin: "20px 0" }} />
-
-      {/* Form Pengaturan Arena */}
-      <div>
-        <h3 style={{ marginTop: 0, color: "#111827" }}>Pengaturan Umum Arena</h3>
-        <form
-          onSubmit={handleSimpanPengaturan}
-          style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "520px" }}
-        >
-          <div>
-            <label style={{ display: "block", fontSize: "14px", marginBottom: "4px", color: "#374151" }}>
-              Nama Ruang / Arena
-            </label>
-            <input
-              type="text"
-              value={namaArena}
-              onChange={(e) => setNamaArena(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "8px 10px",
-                border: "1px solid #cbd5e1",
-                borderRadius: "6px",
-                color: "#111827",
-                backgroundColor: "#ffffff",
-              }}
-            />
-          </div>
-
-          <div>
-            <label style={{ display: "block", fontSize: "14px", marginBottom: "4px", color: "#374151" }}>
-              Durasi Default Kuis
-            </label>
-            <input
-              type="text"
-              value={durasiDefault}
-              onChange={(e) => setDurasiDefault(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "8px 10px",
-                border: "1px solid #cbd5e1",
-                borderRadius: "6px",
-                color: "#111827",
-                backgroundColor: "#ffffff",
-              }}
-            />
-          </div>
-
-          <label style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={acakSoal}
-              onChange={(e) => setAcakSoal(e.target.checked)}
-            />
-            <span>Acak urutan soal saat kuis dimulai</span>
-          </label>
-
-          <label style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={tampilkanPembahasan}
-              onChange={(e) => setTampilkanPembahasan(e.target.checked)}
-            />
-            <span>Tampilkan kunci jawaban di akhir sesi</span>
-          </label>
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "6px" }}>
-            <button
-              type="submit"
-              style={{
-                padding: "8px 14px",
-                cursor: "pointer",
-                backgroundColor: "#2563eb",
-                color: "#ffffff",
-                border: "none",
-                borderRadius: "6px",
-                fontWeight: 600,
-              }}
-            >
-              Simpan Pengaturan
-            </button>
-
+        {toast && (
+          <div
+            style={{
+              backgroundColor: "#eff6ff",
+              border: "1px solid #bfdbfe",
+              color: "#1e40af",
+              borderRadius: "8px",
+              padding: "7px 12px",
+              fontSize: "12px",
+              fontWeight: 600,
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+            }}
+          >
+            <span>{toast}</span>
             <button
               type="button"
-              onClick={onResetSoal}
+              onClick={() => setToast("")}
               style={{
-                padding: "8px 14px",
+                background: "none",
+                border: "none",
+                color: "#1e40af",
+                fontWeight: 700,
                 cursor: "pointer",
-                backgroundColor: "#fef2f2",
-                color: "#b91c1c",
-                border: "1px solid #fecaca",
-                borderRadius: "6px",
+                fontSize: "12px",
               }}
             >
-              Reset ke Soal Default ({soalList.length} Soal)
+              Tutup
             </button>
           </div>
-
-          {pesanSimpan && (
-            <small style={{ color: "#15803d", fontWeight: 600 }}>{pesanSimpan}</small>
-          )}
-        </form>
+        )}
       </div>
-    </section>
+
+      {activeTab === "pengaturan" ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+          <div>
+            <h2 style={{ margin: 0, fontSize: "28px", fontWeight: 700, color: "#0f172a" }}>
+              Pengaturan
+            </h2>
+          </div>
+
+          {/* 1. Profil guru */}
+          <form
+            onSubmit={handleSimpanProfil}
+            style={{
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "22px 24px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px",
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+              Profil guru
+            </h3>
+
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <div
+                style={{
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "10px",
+                  backgroundColor: "#14b8a6",
+                  color: "#ffffff",
+                  fontWeight: 800,
+                  fontSize: "14px",
+                  display: "grid",
+                  placeItems: "center",
+                }}
+              >
+                {inisialProfil}
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setToast("Foto profil diperbarui berdasarkan inisial nama guru.")
+                }
+                style={{
+                  backgroundColor: "#ffffff",
+                  color: "#334155",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: "8px",
+                  padding: "7px 12px",
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Ganti foto
+              </button>
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                gap: "14px",
+              }}
+            >
+              <div>
+                <label
+                  style={{
+                    display: "block",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#334155",
+                    marginBottom: "6px",
+                  }}
+                >
+                  Nama lengkap
+                </label>
+                <input
+                  type="text"
+                  value={settings.namaLengkap}
+                  onChange={(e) =>
+                    setSettings((prev) => ({ ...prev, namaLengkap: e.target.value }))
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "9px 12px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    fontSize: "13px",
+                  }}
+                />
+              </div>
+
+              <div>
+                <label
+                  style={{
+                    display: "block",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#334155",
+                    marginBottom: "6px",
+                  }}
+                >
+                  Email
+                </label>
+                <input
+                  type="email"
+                  value={settings.email}
+                  onChange={(e) =>
+                    setSettings((prev) => ({ ...prev, email: e.target.value }))
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "9px 12px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    fontSize: "13px",
+                  }}
+                />
+              </div>
+
+              <div>
+                <label
+                  style={{
+                    display: "block",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#334155",
+                    marginBottom: "6px",
+                  }}
+                >
+                  Mapel utama
+                </label>
+                <select
+                  value={settings.mapel}
+                  onChange={(e) =>
+                    setSettings((prev) => ({ ...prev, mapel: e.target.value }))
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "9px 12px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    fontSize: "13px",
+                    backgroundColor: "#ffffff",
+                  }}
+                >
+                  <option value="Matematika">Matematika</option>
+                  <option value="Informatika">Informatika</option>
+                  <option value="Fisika">Fisika</option>
+                  <option value="Biologi">Biologi</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  style={{
+                    display: "block",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#334155",
+                    marginBottom: "6px",
+                  }}
+                >
+                  Sekolah
+                </label>
+                <input
+                  type="text"
+                  value={settings.sekolah}
+                  onChange={(e) =>
+                    setSettings((prev) => ({ ...prev, sekolah: e.target.value }))
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "9px 12px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    fontSize: "13px",
+                  }}
+                />
+              </div>
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "flex-end" }}>
+              <button
+                type="submit"
+                style={{
+                  backgroundColor: "#2563eb",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: "9px 16px",
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                Simpan profil
+              </button>
+            </div>
+          </form>
+
+          {/* 2. Smartboard terhubung */}
+          <section
+            style={{
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "22px 24px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "12px",
+              }}
+            >
+              <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+                Smartboard terhubung
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowHubungkanForm((prev) => !prev)}
+                style={{
+                  backgroundColor: "#10b981",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: "8px 14px",
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                Hubungkan smartboard
+              </button>
+            </div>
+
+            {showHubungkanForm && (
+              <form
+                onSubmit={handleHubungkanSmartboard}
+                style={{
+                  display: "flex",
+                  gap: "8px",
+                  backgroundColor: "#f8fafc",
+                  padding: "12px",
+                  borderRadius: "10px",
+                  border: "1px solid #e2e8f0",
+                }}
+              >
+                <input
+                  type="text"
+                  placeholder="Nama smartboard, misal: Smartboard ruang XI IPA 1"
+                  value={namaSmartboardBaru}
+                  onChange={(e) => setNamaSmartboardBaru(e.target.value)}
+                  style={{
+                    flex: 1,
+                    padding: "8px 12px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    fontSize: "13px",
+                  }}
+                />
+                <button
+                  type="submit"
+                  style={{
+                    backgroundColor: "#2563eb",
+                    color: "#ffffff",
+                    border: "none",
+                    borderRadius: "8px",
+                    padding: "8px 14px",
+                    fontSize: "12px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  Sambungkan
+                </button>
+              </form>
+            )}
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              {settings.smartboards.map((sb) => (
+                <div
+                  key={sb.id}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: "12px",
+                    padding: "12px 14px",
+                    borderRadius: "12px",
+                    border: "1px solid #f1f5f9",
+                    backgroundColor: "#f8fafc",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                    <div
+                      style={{
+                        width: "34px",
+                        height: "34px",
+                        borderRadius: "8px",
+                        backgroundColor: "#e0e7ff",
+                        color: "#2563eb",
+                        display: "grid",
+                        placeItems: "center",
+                        fontWeight: 700,
+                        fontSize: "13px",
+                      }}
+                    >
+                      SB
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: "13px", color: "#0f172a" }}>
+                        {sb.nama}
+                      </div>
+                      <div style={{ fontSize: "11px", color: "#64748b", marginTop: "2px" }}>
+                        {sb.status}
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handlePutuskanSmartboard(sb.id)}
+                    style={{
+                      backgroundColor: "#fff1f2",
+                      color: "#e11d48",
+                      border: "1px solid #fecdd3",
+                      borderRadius: "8px",
+                      padding: "6px 12px",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Putuskan
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 3. Preferensi game */}
+          <section
+            style={{
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "22px 24px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px",
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+              Preferensi game
+            </h3>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                gap: "14px",
+              }}
+            >
+              <div>
+                <label
+                  style={{
+                    display: "block",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#334155",
+                    marginBottom: "6px",
+                  }}
+                >
+                  Durasi default per soal
+                </label>
+                <select
+                  value={settings.durasiDefault}
+                  onChange={(e) =>
+                    setSettings((prev) => ({ ...prev, durasiDefault: e.target.value }))
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "9px 12px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    fontSize: "13px",
+                    backgroundColor: "#ffffff",
+                  }}
+                >
+                  <option value="15 detik">15 detik</option>
+                  <option value="30 detik">30 detik</option>
+                  <option value="45 detik">45 detik</option>
+                  <option value="60 detik">60 detik</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  style={{
+                    display: "block",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#334155",
+                    marginBottom: "6px",
+                  }}
+                >
+                  Mode default
+                </label>
+                <select
+                  value={settings.modeDefault}
+                  onChange={(e) =>
+                    setSettings((prev) => ({ ...prev, modeDefault: e.target.value }))
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "9px 12px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    fontSize: "13px",
+                    backgroundColor: "#ffffff",
+                  }}
+                >
+                  <option value="Latihan (semua main sampai akhir)">
+                    Latihan (semua main sampai akhir)
+                  </option>
+                  <option value="Rebut Sawah (beregu di smartboard)">
+                    Rebut Sawah (beregu di smartboard)
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginTop: "4px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: "13px" }}>Tampilkan pembahasan</div>
+                  <div style={{ fontSize: "11px", color: "#64748b" }}>
+                    Pembahasan muncul di HP siswa setelah jawaban dibuka
+                  </div>
+                </div>
+                <ToggleSwitch
+                  checked={settings.tampilkanPembahasan}
+                  label="Tampilkan pembahasan"
+                  onChange={(val) =>
+                    setSettings((prev) => ({ ...prev, tampilkanPembahasan: val }))
+                  }
+                />
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: "13px" }}>Efek suara di smartboard</div>
+                  <div style={{ fontSize: "11px", color: "#64748b" }}>
+                    Bunyi saat timer habis dan saat petak direbut
+                  </div>
+                </div>
+                <ToggleSwitch
+                  checked={settings.efekSuaraSmartboard}
+                  label="Efek suara di smartboard"
+                  onChange={(val) =>
+                    setSettings((prev) => ({ ...prev, efekSuaraSmartboard: val }))
+                  }
+                />
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: "13px" }}>Acak urutan opsi jawaban</div>
+                  <div style={{ fontSize: "11px", color: "#64748b" }}>
+                    Mengurangi siswa saling menyontek pilihan huruf
+                  </div>
+                </div>
+                <ToggleSwitch
+                  checked={settings.acakOpsiJawaban}
+                  label="Acak urutan opsi jawaban"
+                  onChange={(val) =>
+                    setSettings((prev) => ({ ...prev, acakOpsiJawaban: val }))
+                  }
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* 4. Keamanan dan notifikasi */}
+          <section
+            style={{
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "22px 24px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px",
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+              Keamanan dan notifikasi
+            </h3>
+
+            <div>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  color: "#334155",
+                  marginBottom: "6px",
+                }}
+              >
+                Keluar otomatis di smartboard
+              </label>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
+                <select
+                  value={settings.keluarOtomatis}
+                  onChange={(e) =>
+                    setSettings((prev) => ({ ...prev, keluarOtomatis: e.target.value }))
+                  }
+                  style={{
+                    minWidth: "240px",
+                    padding: "9px 12px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    fontSize: "13px",
+                    backgroundColor: "#ffffff",
+                  }}
+                >
+                  <option value="15 menit tidak aktif">15 menit tidak aktif</option>
+                  <option value="30 menit tidak aktif">30 menit tidak aktif</option>
+                  <option value="60 menit tidak aktif">60 menit tidak aktif</option>
+                </select>
+
+                <button
+                  type="button"
+                  onClick={() => setShowPasswordModal(true)}
+                  style={{
+                    backgroundColor: "#ffffff",
+                    color: "#334155",
+                    border: "1px solid #cbd5e1",
+                    borderRadius: "8px",
+                    padding: "9px 14px",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Ganti kata sandi
+                </button>
+              </div>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: "13px" }}>
+                    Pengingat sebelum sesi terjadwal
+                  </div>
+                  <div style={{ fontSize: "11px", color: "#64748b" }}>
+                    Notifikasi 10 menit sebelum sesi dimulai
+                  </div>
+                </div>
+                <ToggleSwitch
+                  checked={settings.pengingatSesi}
+                  label="Pengingat sebelum sesi terjadwal"
+                  onChange={(val) =>
+                    setSettings((prev) => ({ ...prev, pengingatSesi: val }))
+                  }
+                />
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: "13px" }}>
+                    Ringkasan mingguan lewat email
+                  </div>
+                </div>
+                <ToggleSwitch
+                  checked={settings.ringkasanMingguan}
+                  label="Ringkasan mingguan lewat email"
+                  onChange={(val) =>
+                    setSettings((prev) => ({ ...prev, ringkasanMingguan: val }))
+                  }
+                />
+              </div>
+            </div>
+          </section>
+        </div>
+      ) : (
+        <section
+          style={{
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
+            borderRadius: "16px",
+            padding: "22px 24px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "16px",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+            <div>
+              <h2 style={{ margin: 0, fontSize: "24px", fontWeight: 700 }}>Laporan</h2>
+              <p style={{ margin: "4px 0 0", fontSize: "12px", color: "#64748b" }}>
+                Capaian kelas per level Bloom (C1-C5)
+              </p>
+            </div>
+            <select
+              value={kelasLaporan}
+              onChange={(e) => setKelasLaporan(e.target.value)}
+              style={{
+                padding: "8px 12px",
+                borderRadius: "8px",
+                border: "1px solid #cbd5e1",
+                fontSize: "13px",
+                backgroundColor: "#ffffff",
+              }}
+            >
+              <option value="XI IPA 2">XI IPA 2</option>
+              <option value="XI IPA 1">XI IPA 1</option>
+            </select>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+              gap: "12px",
+            }}
+          >
+            <div style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "14px" }}>
+              <div style={{ fontSize: "11px", color: "#64748b" }}>Sesi dimainkan</div>
+              <div style={{ fontSize: "22px", fontWeight: 800, marginTop: "4px" }}>
+                {laporanAktif.sesiDimainkan}
+              </div>
+            </div>
+            <div style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "14px" }}>
+              <div style={{ fontSize: "11px", color: "#64748b" }}>Rata-rata skor</div>
+              <div style={{ fontSize: "22px", fontWeight: 800, marginTop: "4px" }}>
+                {laporanAktif.rataSkor}
+              </div>
+            </div>
+            <div style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "14px" }}>
+              <div style={{ fontSize: "11px", color: "#64748b" }}>Partisipasi</div>
+              <div style={{ fontSize: "22px", fontWeight: 800, marginTop: "4px" }}>
+                {laporanAktif.partisipasi}
+              </div>
+            </div>
+            <div style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "14px" }}>
+              <div style={{ fontSize: "11px", color: "#64748b" }}>Akurasi soal HOTS</div>
+              <div style={{ fontSize: "22px", fontWeight: 800, marginTop: "4px" }}>
+                {laporanAktif.hotsAkurasi}
+              </div>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(5, 1fr)",
+              gap: "10px",
+              alignItems: "end",
+              height: "170px",
+              padding: "12px",
+              border: "1px solid #e2e8f0",
+              borderRadius: "12px",
+            }}
+          >
+            {laporanAktif.bloom.map((b) => (
+              <div
+                key={b.level}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  height: "100%",
+                  justifyContent: "flex-end",
+                  gap: "6px",
+                }}
+              >
+                <span style={{ fontSize: "12px", fontWeight: 700 }}>{b.persen}%</span>
+                <div
+                  style={{
+                    width: "100%",
+                    maxWidth: "48px",
+                    height: `${Math.max(10, b.persen * 1.15)}px`,
+                    backgroundColor: b.warna,
+                    borderRadius: "6px 6px 0 0",
+                  }}
+                />
+                <span style={{ fontSize: "12px", fontWeight: 600, color: "#475569" }}>
+                  {b.level}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Modal Ganti Kata Sandi */}
+      {showPasswordModal && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            backgroundColor: "rgba(15, 23, 42, 0.45)",
+            display: "grid",
+            placeItems: "center",
+            padding: "16px",
+            zIndex: 50,
+          }}
+        >
+          <form
+            onSubmit={handleGantiPassword}
+            style={{
+              width: "100%",
+              maxWidth: "380px",
+              backgroundColor: "#ffffff",
+              borderRadius: "16px",
+              padding: "20px",
+              border: "1px solid #e2e8f0",
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700 }}>Ganti kata sandi</h3>
+            <input
+              type="password"
+              required
+              minLength={6}
+              placeholder="Kata sandi baru (minimal 6 karakter)"
+              value={passwordBaru}
+              onChange={(e) => setPasswordBaru(e.target.value)}
+              style={{
+                width: "100%",
+                padding: "9px 12px",
+                borderRadius: "8px",
+                border: "1px solid #cbd5e1",
+                fontSize: "13px",
+              }}
+            />
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}>
+              <button
+                type="button"
+                onClick={() => setShowPasswordModal(false)}
+                style={{
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: "8px",
+                  padding: "7px 12px",
+                  fontSize: "12px",
+                  cursor: "pointer",
+                }}
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                style={{
+                  backgroundColor: "#2563eb",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: "7px 14px",
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                Simpan sandi
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </div>
   );
 }
