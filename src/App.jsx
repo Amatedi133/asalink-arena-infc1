@@ -275,8 +275,7 @@ const [user, setUser] = useState(() => {
       </main>
 
             {sesiAktifSmartboard ? (
-        <SmartboardLaporanSesi
-          sesi={sesiAktifSmartboard}
+        <SmartboardLaporanSesi sesi={sesiAktifSmartboard} soalList={soalList} soalList={soalList}
           mode="smartboard"
           onKembali={() => setSesiAktifSmartboard(null)}
           onSesiDiperbarui={(updated) => setSesiAktifSmartboard(updated)}
@@ -293,6 +292,8 @@ const [user, setUser] = useState(() => {
   
   );
 }
+
+
 
 
 
