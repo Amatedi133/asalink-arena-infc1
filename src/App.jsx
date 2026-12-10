@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useState } from "react";
+﻿import SmartboardLaporanSesi from './components/SmartboardLaporanSesi';
+import React, { useEffect, useState } from "react";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
 import BankSoal from "./components/BankSoal";
@@ -37,7 +38,10 @@ const DEFAULT_SOAL = [
 ];
 
 export default function App() {
-  const [user, setUser] = useState(() => {
+  
+  const [sesiAktifSmartboard, setSesiAktifSmartboard] = React.useState(null);
+  const [sesiLaporanAktif, setSesiLaporanAktif] = React.useState(null);
+const [user, setUser] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_USER);
       return saved ? JSON.parse(saved) : { nama: "Admin", role: "admin" };
@@ -269,6 +273,29 @@ export default function App() {
 
         {activePage === "laporan" && <LaporanPengaturan />}
       </main>
-    </div>
+
+            {sesiAktifSmartboard ? (
+        <SmartboardLaporanSesi
+          sesi={sesiAktifSmartboard}
+          mode="smartboard"
+          onKembali={() => setSesiAktifSmartboard(null)}
+          onSesiDiperbarui={(updated) => setSesiAktifSmartboard(updated)}
+        />
+      ) : null}
+      {sesiLaporanAktif ? (
+        <SmartboardLaporanSesi
+          sesi={sesiLaporanAktif}
+          mode="laporan"
+        />
+      ) : null}
+      </div>
+  
+  
   );
 }
+
+
+
+
+
+

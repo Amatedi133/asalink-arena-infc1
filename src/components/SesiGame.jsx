@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+﻿import { sesiGameService } from '../services/edugameService';
+import React, { useEffect, useMemo, useState } from "react";
 
 const STORAGE_SESI_KEY = "asalink_arena_sesi_list";
 
@@ -147,7 +148,21 @@ export default function SesiGame({
     localStorage.setItem(STORAGE_SESI_KEY, JSON.stringify(sesiList));
   }, [sesiList]);
 
-  const counts = useMemo(() => {
+  
+  // paksaWarnaSesiGame: pastikan heading Sesi game / Buat sesi game tetap gelap tegas
+  React.useEffect(() => {
+    document.querySelectorAll("h1, h2, h3").forEach((el) => {
+      const t = (el.textContent || "").trim();
+      if (t === "Sesi game" || t === "Buat sesi game") {
+        el.style.setProperty("color", "#0f172a", "important");
+        el.style.setProperty("-webkit-text-fill-color", "#0f172a", "important");
+        el.style.setProperty("background", "none", "important");
+        el.style.setProperty("background-image", "none", "important");
+        el.style.setProperty("opacity", "1", "important");
+      }
+    });
+  });
+const counts = useMemo(() => {
     return {
       Semua: sesiList.length,
       Berlangsung: sesiList.filter((s) => s.status === "Berlangsung").length,
@@ -1087,3 +1102,5 @@ export default function SesiGame({
     </div>
   );
 }
+
+

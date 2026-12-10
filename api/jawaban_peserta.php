@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 // ==========================================
-// CRUD API TABEL JAWABAN PESERTA
+// CRUD API TABEL JAWABAN PESERTA + SINKRON POIN
 // ==========================================
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/helpers/response.php';
@@ -8,8 +8,27 @@ require_once __DIR__ . '/helpers/response.php';
 $method = $_SERVER['REQUEST_METHOD'];
 $input  = json_decode(file_get_contents("php://input"), true);
 
+function sinkronPoinPeserta(PDO $conn, int $sesiId, int $pesertaId): int {
+    $stmtSum = $conn->prepare("
+        SELECT COALESCE(SUM(poin_diperoleh), 0) AS total_poin
+        FROM jawaban_peserta
+        WHERE sesi_id = ? AND peserta_id = ?
+    ");
+    $stmtSum->execute([$sesiId, $pesertaId]);
+    $totalPoin = (int)($stmtSum->fetch()['total_poin'] ?? 0);
+
+    $stmtUpd = $conn->prepare("
+        UPDATE peserta_sesi
+        SET poin = ?
+        WHERE id = ? AND sesi_id = ?
+    ");
+    $stmtUpd->execute([$totalPoin, $pesertaId, $sesiId]);
+
+    return $totalPoin;
+}
+
 switch ($method) {
-    // READ (GET) - Semua jawaban, filter ?sesi_id= / ?peserta_id=, atau 1 jawaban (?id=)
+    // READ (GET)
     case 'GET':
         if (isset($_GET['id'])) {
             $stmt = $conn->prepare("SELECT * FROM jawaban_peserta WHERE id = ?");
@@ -19,6 +38,14 @@ switch ($method) {
             $data
                 ? sendResponse(true, "Detail jawaban ditemukan", $data)
                 : sendResponse(false, "Jawaban tidak ditemukan", null, 404);
+        } elseif (isset($_GET['sesi_id']) && isset($_GET['peserta_id'])) {
+            $stmt = $conn->prepare("
+                SELECT * FROM jawaban_peserta
+                WHERE sesi_id = ? AND peserta_id = ?
+                ORDER BY soal_id ASC, id DESC
+            ");
+            $stmt->execute([$_GET['sesi_id'], $_GET['peserta_id']]);
+            sendResponse(true, "Daftar jawaban peserta berhasil dimuat", $stmt->fetchAll());
         } elseif (isset($_GET['sesi_id'])) {
             $stmt = $conn->prepare("SELECT * FROM jawaban_peserta WHERE sesi_id = ? ORDER BY id DESC");
             $stmt->execute([$_GET['sesi_id']]);
@@ -33,19 +60,21 @@ switch ($method) {
         }
         break;
 
-    // CREATE (POST) - Simpan jawaban peserta & otomatis cek benar/salah bila opsi_id dikirim
+    // CREATE / UPSERT (POST)
     case 'POST':
         if (empty($input['sesi_id']) || empty($input['peserta_id']) || empty($input['soal_id'])) {
             sendResponse(false, "Field sesi_id, peserta_id, dan soal_id wajib diisi", null, 400);
         }
 
-        $opsi_id      = $input['opsi_id'] ?? null;
-        $jawaban_teks = $input['jawaban_teks'] ?? null;
-        $is_benar     = isset($input['is_benar']) ? ((int)$input['is_benar'] ? 1 : 0) : 0;
+        $sesi_id        = (int)$input['sesi_id'];
+        $peserta_id     = (int)$input['peserta_id'];
+        $soal_id        = (int)$input['soal_id'];
+        $opsi_id        = $input['opsi_id'] ?? null;
+        $jawaban_teks   = $input['jawaban_teks'] ?? null;
+        $is_benar       = isset($input['is_benar']) ? ((int)$input['is_benar'] ? 1 : 0) : 0;
         $poin_diperoleh = isset($input['poin_diperoleh']) ? (int)$input['poin_diperoleh'] : 0;
 
         try {
-            // Jika opsi_id dikirim dan is_benar belum dipaksa set, cek dari tabel opsi + poin dari tabel soal
             if (!empty($opsi_id) && !isset($input['is_benar'])) {
                 $stmtOpsi = $conn->prepare("SELECT is_benar FROM opsi WHERE id = ?");
                 $stmtOpsi->execute([$opsi_id]);
@@ -55,38 +84,53 @@ switch ($method) {
                     $is_benar = 1;
                     if (!isset($input['poin_diperoleh'])) {
                         $stmtSoal = $conn->prepare("SELECT poin FROM soal WHERE id = ?");
-                        $stmtSoal->execute([$input['soal_id']]);
+                        $stmtSoal->execute([$soal_id]);
                         $soalRow = $stmtSoal->fetch();
                         $poin_diperoleh = $soalRow ? (int)$soalRow['poin'] : 100;
                     }
                 }
             }
 
-            $stmt = $conn->prepare("
-                INSERT INTO jawaban_peserta (sesi_id, peserta_id, soal_id, opsi_id, jawaban_teks, is_benar, poin_diperoleh)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+            // Cek jika peserta sudah menjawab soal yang sama pada sesi ini -> update agar tidak dobel
+            $stmtCek = $conn->prepare("
+                SELECT id FROM jawaban_peserta
+                WHERE sesi_id = ? AND peserta_id = ? AND soal_id = ?
+                ORDER BY id DESC LIMIT 1
             ");
-            $stmt->execute([
-                $input['sesi_id'],
-                $input['peserta_id'],
-                $input['soal_id'],
-                $opsi_id,
-                $jawaban_teks,
-                $is_benar,
-                $poin_diperoleh
-            ]);
+            $stmtCek->execute([$sesi_id, $peserta_id, $soal_id]);
+            $existing = $stmtCek->fetch();
+
+            if ($existing) {
+                $stmtUpd = $conn->prepare("
+                    UPDATE jawaban_peserta
+                    SET opsi_id = ?, jawaban_teks = ?, is_benar = ?, poin_diperoleh = ?
+                    WHERE id = ?
+                ");
+                $stmtUpd->execute([$opsi_id, $jawaban_teks, $is_benar, $poin_diperoleh, $existing['id']]);
+                $savedId = (int)$existing['id'];
+            } else {
+                $stmtIns = $conn->prepare("
+                    INSERT INTO jawaban_peserta (sesi_id, peserta_id, soal_id, opsi_id, jawaban_teks, is_benar, poin_diperoleh)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                ");
+                $stmtIns->execute([$sesi_id, $peserta_id, $soal_id, $opsi_id, $jawaban_teks, $is_benar, $poin_diperoleh]);
+                $savedId = (int)$conn->lastInsertId();
+            }
+
+            $totalPoin = sinkronPoinPeserta($conn, $sesi_id, $peserta_id);
 
             sendResponse(true, "Jawaban peserta berhasil disimpan", [
-                "id"             => $conn->lastInsertId(),
+                "id"             => $savedId,
                 "is_benar"       => $is_benar,
-                "poin_diperoleh" => $poin_diperoleh
+                "poin_diperoleh" => $poin_diperoleh,
+                "total_poin"     => $totalPoin
             ], 201);
         } catch (PDOException $e) {
             sendResponse(false, "Gagal menyimpan jawaban: " . $e->getMessage(), null, 500);
         }
         break;
 
-    // UPDATE (PUT) - Koreksi / update status benar & poin jawaban by id
+    // UPDATE (PUT)
     case 'PUT':
         if (empty($_GET['id'])) {
             sendResponse(false, "Parameter ?id= wajib disertakan", null, 400);
@@ -110,29 +154,40 @@ switch ($method) {
                 SET jawaban_teks = ?, is_benar = ?, poin_diperoleh = ?
                 WHERE id = ?
             ");
-            $stmt->execute([
-                $jawaban_teks,
-                $is_benar,
-                $poin_diperoleh,
-                $_GET['id']
-            ]);
+            $stmt->execute([$jawaban_teks, $is_benar, $poin_diperoleh, $_GET['id']]);
 
-            sendResponse(true, "Jawaban peserta berhasil diperbarui");
+            $totalPoin = sinkronPoinPeserta($conn, (int)$existing['sesi_id'], (int)$existing['peserta_id']);
+
+            sendResponse(true, "Jawaban peserta berhasil diperbarui", [
+                "total_poin" => $totalPoin
+            ]);
         } catch (PDOException $e) {
             sendResponse(false, "Gagal memperbarui jawaban: " . $e->getMessage(), null, 500);
         }
         break;
 
-    // DELETE (DELETE) - Hapus jawaban by id
+    // DELETE (DELETE)
     case 'DELETE':
         if (empty($_GET['id'])) {
             sendResponse(false, "Parameter ?id= wajib disertakan", null, 400);
         }
 
         try {
+            $stmtCek = $conn->prepare("SELECT sesi_id, peserta_id FROM jawaban_peserta WHERE id = ?");
+            $stmtCek->execute([$_GET['id']]);
+            $existing = $stmtCek->fetch();
+
             $stmt = $conn->prepare("DELETE FROM jawaban_peserta WHERE id = ?");
             $stmt->execute([$_GET['id']]);
-            sendResponse(true, "Jawaban berhasil dihapus");
+
+            $totalPoin = 0;
+            if ($existing) {
+                $totalPoin = sinkronPoinPeserta($conn, (int)$existing['sesi_id'], (int)$existing['peserta_id']);
+            }
+
+            sendResponse(true, "Jawaban berhasil dihapus", [
+                "total_poin" => $totalPoin
+            ]);
         } catch (PDOException $e) {
             sendResponse(false, "Gagal menghapus jawaban: " . $e->getMessage(), null, 500);
         }
