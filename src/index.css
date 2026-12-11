@@ -109,3 +109,44 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+/* === ASALINK DASHBOARD CONTRAST FIX === */
+[class*="dashboard"],
+[class*="Dashboard"],
+section,
+article {
+  --text-dark: #0f172a;
+}
+
+h2 {
+  color: #0f172a !important;
+  opacity: 1 !important;
+}
+
+button {
+  opacity: 1 !important;
+}
+/* === ASALINK PREVIEW KUIS CONTRAST === */
+[class*="preview"] h1,
+[class*="preview"] h2,
+[class*="preview"] h3,
+[class*="preview"] p,
+[class*="preview"] label,
+[class*="preview"] span:not(input + span) {
+  opacity: 1 !important;
+}
+
+[class*="preview"] h1,
+[class*="preview"] h2,
+[class*="preview"] h3 {
+  color: #f8fafc !important;
+}
+
+[class*="preview"] label {
+  color: #e2e8f0 !important;
+}
+
+[class*="preview"] input {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  opacity: 1 !important;
+}

@@ -249,7 +249,7 @@ export default function Dashboard({
 
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#e2e8f0" }} />
-            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#3b82f6", color: "#ffffff", display: "grid", placeItems: "center", fontWeight: 700 }}>★</div>
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#3b82f6", color: "#0f172a", display: "grid", placeItems: "center", fontWeight: 700 }}>★</div>
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
 
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#99f6e4", display: "grid", placeItems: "center", fontWeight: 700, color: "#0f172a"}}>C</div>
@@ -449,7 +449,7 @@ export default function Dashboard({
               type="submit"
               style={{
                 backgroundColor: "#2563eb",
-                color: "#ffffff",
+                color: "#0f172a",
                 border: "none",
                 borderRadius: "8px",
                 padding: "8px 14px",
@@ -644,7 +644,7 @@ export default function Dashboard({
                   }
                   style={{
                     backgroundColor: ajakanStatus[item.id] ? "#16a34a" : "#2563eb",
-                    color: "#ffffff",
+                    color: "#0f172a",
                     border: "none",
                     borderRadius: "6px",
                     padding: "5px 10px",

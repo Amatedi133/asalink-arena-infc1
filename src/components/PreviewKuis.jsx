@@ -145,10 +145,10 @@ export default function SimulasiPreviewSoal({
         >
           Simulasi &amp; Preview Soal
         </h2>
-        <div style={{ fontSize: "15px", color: "#0f172a", marginBottom: "4px" }}>
+        <div style={{ fontSize: "15px", color: "#f8fafc", marginBottom: "4px" }}>
           Soal {indexAktif + 1} dari {daftarSoal.length}
         </div>
-        <div style={{ fontSize: "15px", color: "#0f172a"}}>
+        <div style={{ fontSize: "15px", color: "#f8fafc"}}>
           Terjawab: {jumlahTerjawab}/{daftarSoal.length}
         </div>
       </div>
@@ -228,7 +228,7 @@ export default function SimulasiPreviewSoal({
                 borderRadius: "10px",
                 border: dipilih ? "2px solid #2563eb" : "1px solid #475569",
                 backgroundColor: dipilih ? "#1d4ed8" : "#64748b",
-                color: "#0f172a",
+                color: "#f8fafc",
                 WebkitTextFillColor: "#ffffff",
                 fontWeight: 600,
                 fontSize: "14px",
@@ -260,7 +260,7 @@ export default function SimulasiPreviewSoal({
             borderRadius: "8px",
             border: "none",
             backgroundColor: indexAktif === 0 ? "#94a3b8" : "#334155",
-            color: "#0f172a",
+            color: "#f8fafc",
             WebkitTextFillColor: "#ffffff",
             fontWeight: 600,
             cursor: indexAktif === 0 ? "not-allowed" : "pointer",
@@ -300,7 +300,7 @@ export default function SimulasiPreviewSoal({
             borderRadius: "8px",
             border: "none",
             backgroundColor: menyimpan ? "#86efac" : "#16a34a",
-            color: "#0f172a",
+            color: "#f8fafc",
             WebkitTextFillColor: "#ffffff",
             fontWeight: 600,
             cursor: menyimpan ? "not-allowed" : "pointer",
