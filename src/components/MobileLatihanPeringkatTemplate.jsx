@@ -217,7 +217,7 @@ export default function MobileLatihanPeringkatTemplate({
                   fontSize: "12px",
                   fontWeight: 700,
                   backgroundColor: aktif ? "#2563eb" : "#334155",
-                  color: "#ffffff",
+                  color: "#0f172a",
                 }}
               >
                 {tab.label}
@@ -268,8 +268,8 @@ export default function MobileLatihanPeringkatTemplate({
         {screen === "latihan" && (
           <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "18px 16px 12px", gap: "12px", overflowY: "auto" }}>
             <div>
-              <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 800, color: "#0f172a" }}>Latihan</h2>
-              <p style={{ margin: "2px 0 0", fontSize: "11px", color: "#64748b" }}>
+              <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 800, color: "#0f172a"}}>Latihan</h2>
+              <p style={{ margin: "2px 0 0", fontSize: "11px", color: "#0f172a"}}>
                 Belajar mandiri tanpa batas waktu. Nilainya tidak masuk rapor.
               </p>
             </div>
@@ -288,7 +288,7 @@ export default function MobileLatihanPeringkatTemplate({
                       borderRadius: "999px",
                       border: isSel ? "none" : "1px solid #e2e8f0",
                       backgroundColor: isSel ? "#0f172a" : "#ffffff",
-                      color: isSel ? "#ffffff" : "#334155",
+                      color: "#0f172a",
                       fontSize: "11px",
                       fontWeight: 700,
                       cursor: "pointer",
@@ -305,7 +305,7 @@ export default function MobileLatihanPeringkatTemplate({
             <div
               style={{
                 background: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
-                color: "#ffffff",
+                color: "#0f172a",
                 borderRadius: "16px",
                 padding: "14px",
                 display: "flex",
@@ -347,7 +347,7 @@ export default function MobileLatihanPeringkatTemplate({
 
             {/* Daftar Semua Latihan */}
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <div style={{ fontSize: "12px", fontWeight: 800, color: "#0f172a" }}>Semua latihan</div>
+              <div style={{ fontSize: "12px", fontWeight: 800, color: "#0f172a"}}>Semua latihan</div>
               {daftarLatihanTersaring.map((item) => (
                 <div
                   key={item.id}
@@ -383,8 +383,8 @@ export default function MobileLatihanPeringkatTemplate({
                       {item.kode}
                     </div>
                     <div>
-                      <div style={{ fontSize: "12px", fontWeight: 700, color: "#0f172a" }}>{item.judul}</div>
-                      <div style={{ fontSize: "10px", color: "#64748b" }}>{item.meta}</div>
+                      <div style={{ fontSize: "12px", fontWeight: 700, color: "#0f172a"}}>{item.judul}</div>
+                      <div style={{ fontSize: "10px", color: "#0f172a"}}>{item.meta}</div>
                     </div>
                   </div>
                   <span
@@ -431,8 +431,8 @@ export default function MobileLatihanPeringkatTemplate({
                   &lt;
                 </button>
                 <div>
-                  <div style={{ fontSize: "13px", fontWeight: 800, color: "#0f172a" }}>{soalAktif.topik}</div>
-                  <div style={{ fontSize: "10px", color: "#64748b" }}>
+                  <div style={{ fontSize: "13px", fontWeight: 800, color: "#0f172a"}}>{soalAktif.topik}</div>
+                  <div style={{ fontSize: "10px", color: "#0f172a"}}>
                     Soal {soalAktif.nomor} dari {soalAktif.total} · {soalAktif.level}
                   </div>
                 </div>
@@ -503,7 +503,7 @@ export default function MobileLatihanPeringkatTemplate({
                           height: "24px",
                           borderRadius: "6px",
                           backgroundColor: terpilih ? "#2563eb" : "#f1f5f9",
-                          color: terpilih ? "#ffffff" : "#334155",
+                          color: "#0f172a",
                           fontSize: "11px",
                           fontWeight: 800,
                           display: "flex",
@@ -514,7 +514,7 @@ export default function MobileLatihanPeringkatTemplate({
                       >
                         {opt.kode}
                       </span>
-                      <span style={{ fontSize: "12.5px", fontWeight: 700, color: "#0f172a" }}>{opt.teks}</span>
+                      <span style={{ fontSize: "12.5px", fontWeight: 700, color: "#0f172a"}}>{opt.teks}</span>
                     </button>
                   );
                 })}
@@ -522,7 +522,7 @@ export default function MobileLatihanPeringkatTemplate({
 
               {/* Tingkat Keyakinan */}
               <div>
-                <div style={{ fontSize: "10.5px", color: "#64748b", marginBottom: "6px", textAlign: "center" }}>
+                <div style={{ fontSize: "10.5px", color: "#0f172a", marginBottom: "6px", textAlign: "center" }}>
                   Seberapa yakin dengan jawabanmu?
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
@@ -538,7 +538,7 @@ export default function MobileLatihanPeringkatTemplate({
                           borderRadius: "8px",
                           border: aktif ? "1.5px solid #2563eb" : "1px solid #e2e8f0",
                           backgroundColor: aktif ? "#eff6ff" : "#ffffff",
-                          color: aktif ? "#1d4ed8" : "#475569",
+                          color: "#0f172a",
                           fontSize: "11px",
                           fontWeight: 700,
                           cursor: "pointer",
@@ -651,7 +651,7 @@ export default function MobileLatihanPeringkatTemplate({
         {screen === "hasil_latihan" && (
           <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "16px", gap: "10px", overflowY: "auto" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <div style={{ fontSize: "15px", fontWeight: 800, color: "#0f172a" }}>Hasil latihan</div>
+              <div style={{ fontSize: "15px", fontWeight: 800, color: "#0f172a"}}>Hasil latihan</div>
               <button
                 type="button"
                 onClick={() => setScreen("latihan")}
@@ -661,7 +661,7 @@ export default function MobileLatihanPeringkatTemplate({
                   borderRadius: "8px",
                   border: "1px solid #e2e8f0",
                   backgroundColor: "#ffffff",
-                  color: "#475569",
+                  color: "#f8fafc",
                   fontWeight: 700,
                   cursor: "pointer",
                 }}
@@ -674,7 +674,7 @@ export default function MobileLatihanPeringkatTemplate({
             <div
               style={{
                 background: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
-                color: "#ffffff",
+                color: "#0f172a",
                 borderRadius: "16px",
                 padding: "14px",
                 display: "flex",
@@ -717,14 +717,14 @@ export default function MobileLatihanPeringkatTemplate({
                 gap: "8px",
               }}
             >
-              <div style={{ fontSize: "11.5px", fontWeight: 800, color: "#0f172a" }}>Per level berpikir</div>
+              <div style={{ fontSize: "11.5px", fontWeight: 800, color: "#0f172a"}}>Per level berpikir</div>
               {[
                 { label: "C1–C2", pct: 100, color: "#16a34a" },
                 { label: "C3", pct: 75, color: "#2563eb" },
                 { label: "C4", pct: 50, color: "#f97316" },
               ].map((row) => (
                 <div key={row.label} style={{ display: "grid", gridTemplateColumns: "48px 1fr 34px", alignItems: "center", gap: "8px" }}>
-                  <span style={{ fontSize: "10.5px", fontWeight: 700, color: "#475569" }}>{row.label}</span>
+                  <span style={{ fontSize: "10.5px", fontWeight: 700, color: "#0f172a"}}>{row.label}</span>
                   <div style={{ height: "6px", borderRadius: "999px", backgroundColor: "#f1f5f9", overflow: "hidden" }}>
                     <div style={{ width: `${row.pct}%`, height: "100%", backgroundColor: row.color, borderRadius: "999px" }} />
                   </div>
@@ -741,7 +741,7 @@ export default function MobileLatihanPeringkatTemplate({
                 borderRadius: "12px",
                 padding: "10px 12px",
                 fontSize: "10.5px",
-                color: "#7c2d12",
+                color: "#0f172a",
                 lineHeight: 1.4,
               }}
             >
@@ -796,7 +796,7 @@ export default function MobileLatihanPeringkatTemplate({
                     backgroundColor: "#f8fafc",
                     border: "1px solid #e2e8f0",
                     fontSize: "10.5px",
-                    color: "#334155",
+                    color: "#0f172a",
                   }}
                 >
                   <strong>Soal #{nomorTerpilihHasil}:</strong>{" "}
@@ -851,7 +851,7 @@ export default function MobileLatihanPeringkatTemplate({
                   borderRadius: "10px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#0f172a",
+                  color: "#f8fafc",
                   fontSize: "11.5px",
                   fontWeight: 700,
                   cursor: "pointer",
@@ -869,8 +869,8 @@ export default function MobileLatihanPeringkatTemplate({
         {screen === "peringkat" && (
           <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "16px 16px 10px", gap: "10px", overflowY: "auto" }}>
             <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-              <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 800, color: "#0f172a" }}>Peringkat</h2>
-              <span style={{ fontSize: "11px", fontWeight: 700, color: "#64748b" }}>XI IPA 2</span>
+              <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 800, color: "#0f172a"}}>Peringkat</h2>
+              <span style={{ fontSize: "11px", fontWeight: 700, color: "#0f172a"}}>XI IPA 2</span>
             </div>
 
             {/* Segmented Siswa / Tim */}
@@ -895,7 +895,7 @@ export default function MobileLatihanPeringkatTemplate({
                       borderRadius: "8px",
                       border: "none",
                       backgroundColor: aktif ? "#ffffff" : "transparent",
-                      color: aktif ? "#0f172a" : "#475569",
+                      color: "#0f172a",
                       fontSize: "11.5px",
                       fontWeight: 700,
                       cursor: "pointer",
@@ -921,7 +921,7 @@ export default function MobileLatihanPeringkatTemplate({
                       borderRadius: "999px",
                       border: aktif ? "none" : "1px solid #cbd5e1",
                       backgroundColor: aktif ? "#0f172a" : "#ffffff",
-                      color: aktif ? "#ffffff" : "#475569",
+                      color: "#0f172a",
                       fontSize: "10.5px",
                       fontWeight: 700,
                       cursor: "pointer",
@@ -943,7 +943,7 @@ export default function MobileLatihanPeringkatTemplate({
                     height: "36px",
                     borderRadius: "999px",
                     backgroundColor: "#dbeafe",
-                    color: "#1d4ed8",
+                    color: "#0f172a",
                     fontWeight: 800,
                     fontSize: "11.5px",
                     display: "flex",
@@ -954,14 +954,14 @@ export default function MobileLatihanPeringkatTemplate({
                   RA
                 </div>
                 <div style={{ fontSize: "10.5px", fontWeight: 700, color: "#0f172a", textAlign: "center" }}>{namaSiswa} (kamu)</div>
-                <div style={{ fontSize: "9.5px", color: "#64748b" }}>940 poin</div>
+                <div style={{ fontSize: "9.5px", color: "#0f172a"}}>940 poin</div>
                 <div
                   style={{
                     width: "100%",
                     height: "56px",
                     borderRadius: "10px 10px 0 0",
                     backgroundColor: "#e2e8f0",
-                    color: "#334155",
+                    color: "#0f172a",
                     fontWeight: 800,
                     fontSize: "15px",
                     display: "flex",
@@ -981,7 +981,7 @@ export default function MobileLatihanPeringkatTemplate({
                     height: "42px",
                     borderRadius: "999px",
                     backgroundColor: "#fef3c7",
-                    color: "#b45309",
+                    color: "#0f172a",
                     fontWeight: 800,
                     fontSize: "12.5px",
                     display: "flex",
@@ -991,15 +991,15 @@ export default function MobileLatihanPeringkatTemplate({
                 >
                   DS
                 </div>
-                <div style={{ fontSize: "11px", fontWeight: 800, color: "#0f172a" }}>Dimas</div>
-                <div style={{ fontSize: "10px", color: "#64748b" }}>1020 poin</div>
+                <div style={{ fontSize: "11px", fontWeight: 800, color: "#0f172a"}}>Dimas</div>
+                <div style={{ fontSize: "10px", color: "#0f172a"}}>1020 poin</div>
                 <div
                   style={{
                     width: "100%",
                     height: "74px",
                     borderRadius: "10px 10px 0 0",
                     backgroundColor: "#2563eb",
-                    color: "#ffffff",
+                    color: "#0f172a",
                     fontWeight: 800,
                     fontSize: "17px",
                     display: "flex",
@@ -1029,15 +1029,15 @@ export default function MobileLatihanPeringkatTemplate({
                 >
                   SP
                 </div>
-                <div style={{ fontSize: "10.5px", fontWeight: 700, color: "#0f172a" }}>Salsabila</div>
-                <div style={{ fontSize: "9.5px", color: "#64748b" }}>910 poin</div>
+                <div style={{ fontSize: "10.5px", fontWeight: 700, color: "#0f172a"}}>Salsabila</div>
+                <div style={{ fontSize: "9.5px", color: "#0f172a"}}>910 poin</div>
                 <div
                   style={{
                     width: "100%",
                     height: "46px",
                     borderRadius: "10px 10px 0 0",
                     backgroundColor: "#cbd5e1",
-                    color: "#334155",
+                    color: "#0f172a",
                     fontWeight: 800,
                     fontSize: "15px",
                     display: "flex",
@@ -1067,7 +1067,7 @@ export default function MobileLatihanPeringkatTemplate({
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ width: "14px", fontSize: "11px", fontWeight: 800, color: "#64748b" }}>{row.rank}</span>
+                    <span style={{ width: "14px", fontSize: "11px", fontWeight: 800, color: "#0f172a"}}>{row.rank}</span>
                     <span
                       style={{
                         width: "26px",
@@ -1084,11 +1084,11 @@ export default function MobileLatihanPeringkatTemplate({
                     >
                       {row.inisial}
                     </span>
-                    <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#0f172a" }}>{row.nama}</span>
+                    <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#0f172a"}}>{row.nama}</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                     <span style={{ fontSize: "9.5px", fontWeight: 700, color: row.deltaColor }}>{row.delta}</span>
-                    <span style={{ fontSize: "11.5px", fontWeight: 800, color: "#0f172a" }}>{row.poin}</span>
+                    <span style={{ fontSize: "11.5px", fontWeight: 800, color: "#0f172a"}}>{row.poin}</span>
                   </div>
                 </div>
               ))}
@@ -1098,7 +1098,7 @@ export default function MobileLatihanPeringkatTemplate({
             <div
               style={{
                 backgroundColor: "#0f172a",
-                color: "#ffffff",
+                color: "#0f172a",
                 borderRadius: "12px",
                 padding: "9px 12px",
                 display: "flex",
@@ -1142,7 +1142,7 @@ export default function MobileLatihanPeringkatTemplate({
                 style={{
                   border: "none",
                   backgroundColor: "transparent",
-                  color: aktif ? "#2563eb" : "#64748b",
+                  color: "#0f172a",
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",

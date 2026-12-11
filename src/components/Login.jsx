@@ -106,7 +106,7 @@ export default function Login({
       style={{
         minHeight: "100vh",
         backgroundColor: "#060a18",
-        color: "#f8fafc",
+        color: "#0f172a",
         fontFamily: "Inter, system-ui, -apple-system, sans-serif",
         padding: "28px 32px",
         boxSizing: "border-box",
@@ -130,7 +130,7 @@ export default function Login({
               height: "26px",
               borderRadius: "6px",
               backgroundColor: "#2563eb",
-              color: "#ffffff",
+              color: "#0f172a",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -140,7 +140,7 @@ export default function Login({
           >
             A
           </span>
-          <strong style={{ fontSize: "14px", fontWeight: 700, color: "#f8fafc" }}>
+          <strong style={{ fontSize: "14px", fontWeight: 700, color: "#0f172a"}}>
             ASALink Arena
           </strong>
         </div>
@@ -155,7 +155,7 @@ export default function Login({
             margin: "0 0 22px",
             fontSize: "24px",
             fontWeight: 700,
-            color: "#ffffff",
+            color: "#0f172a",
           }}
         >
           Masuk sebagai guru
@@ -223,7 +223,7 @@ export default function Login({
                   margin: "0 0 12px",
                   fontSize: "20px",
                   fontWeight: 700,
-                  color: "#ffffff",
+                  color: "#0f172a",
                 }}
               >
                 Pindai dari HP atau laptop
@@ -233,11 +233,11 @@ export default function Login({
                   margin: "0 0 18px",
                   fontSize: "12.5px",
                   lineHeight: 1.55,
-                  color: "#cbd5e1",
+                  color: "#0f172a",
                 }}
               >
                 Buka dashboard guru, pilih{" "}
-                <strong style={{ color: "#ffffff" }}>Hubungkan smartboard</strong>,
+                <strong style={{ color: "#0f172a"}}>Hubungkan smartboard</strong>,
                 lalu pindai kode ini. Kata sandi tidak perlu diketik di layar
                 kelas.
               </p>
@@ -259,7 +259,7 @@ export default function Login({
                     fontSize: "22px",
                     fontWeight: 800,
                     letterSpacing: "2px",
-                    color: "#ffffff",
+                    color: "#0f172a",
                     fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
                   }}
                 >
@@ -267,7 +267,7 @@ export default function Login({
                 </strong>
               </div>
 
-              <div style={{ fontSize: "11px", color: "#64748b" }}>
+              <div style={{ fontSize: "11px", color: "#0f172a"}}>
                 Kode berganti setiap 60 detik. (Pembaruan berikut: {detikTersisa}d)
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function Login({
                   margin: "0 0 18px",
                   fontSize: "17px",
                   fontWeight: 700,
-                  color: "#ffffff",
+                  color: "#0f172a",
                 }}
               >
                 Masuk dengan akun
@@ -403,7 +403,7 @@ export default function Login({
                     borderRadius: "8px",
                     border: "none",
                     backgroundColor: loading ? "#fdba74" : "#f97316",
-                    color: "#090d1e",
+                    color: "#ffffff",
                     fontWeight: 700,
                     fontSize: "13.5px",
                     cursor: loading ? "not-allowed" : "pointer",

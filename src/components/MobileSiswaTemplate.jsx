@@ -115,7 +115,7 @@ export default function MobileSiswaTemplate({
       style={{
         minHeight: "100vh",
         backgroundColor: "#060a18",
-        color: "#f8fafc",
+        color: "#0f172a",
         fontFamily: "Inter, system-ui, -apple-system, sans-serif",
         padding: "20px 24px",
         boxSizing: "border-box",
@@ -134,7 +134,7 @@ export default function MobileSiswaTemplate({
         }}
       >
         <div>
-          <div style={{ fontSize: "15px", fontWeight: 700, color: "#ffffff" }}>
+          <div style={{ fontSize: "15px", fontWeight: 700, color: "#0f172a"}}>
             Pemrograman Mobile — aplikasi siswa (Expo)
           </div>
           <div style={{ fontSize: "12px", color: "#94a3b8" }}>
@@ -155,7 +155,7 @@ export default function MobileSiswaTemplate({
                   borderRadius: "7px",
                   border: aktif ? "1px solid #60a5fa" : "1px solid #24315e",
                   backgroundColor: aktif ? "#1d4ed8" : "#121933",
-                  color: "#ffffff",
+                  color: "#0f172a",
                   fontSize: "11.5px",
                   fontWeight: 600,
                   cursor: "pointer",
@@ -198,7 +198,7 @@ export default function MobileSiswaTemplate({
             border: "6px solid #1e293b",
             boxShadow: "0 20px 50px rgba(0, 0, 0, 0.55)",
             backgroundColor: activeScreen === "home" ? "#f8fafc" : "#0b1128",
-            color: activeScreen === "home" ? "#0f172a" : "#f8fafc",
+            color: "#0f172a",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -212,7 +212,7 @@ export default function MobileSiswaTemplate({
               style={{
                 flex: 1,
                 background: "linear-gradient(180deg, #3b82f6 0%, #2563eb 100%)",
-                color: "#ffffff",
+                color: "#0f172a",
                 padding: "36px 24px 22px",
                 display: "flex",
                 flexDirection: "column",
@@ -243,7 +243,7 @@ export default function MobileSiswaTemplate({
                     style={{
                       borderRadius: "4px",
                       backgroundColor: "#1d4ed8",
-                      color: "#ffffff",
+                      color: "#0f172a",
                       fontSize: "11px",
                       fontWeight: 800,
                       display: "flex",
@@ -303,7 +303,7 @@ export default function MobileSiswaTemplate({
                         height: "30px",
                         borderRadius: "999px",
                         backgroundColor: "#dbeafe",
-                        color: "#1d4ed8",
+                        color: "#0f172a",
                         fontSize: "11px",
                         fontWeight: 800,
                         display: "inline-flex",
@@ -314,22 +314,22 @@ export default function MobileSiswaTemplate({
                       RA
                     </span>
                     <div>
-                      <div style={{ fontSize: "9.5px", color: "#64748b" }}>
+                      <div style={{ fontSize: "9.5px", color: "#0f172a"}}>
                         XI IPA 2 · SMAN 1 [Nama]
                       </div>
-                      <div style={{ fontSize: "14px", fontWeight: 800, color: "#0f172a" }}>
+                      <div style={{ fontSize: "14px", fontWeight: 800, color: "#0f172a"}}>
                         Hai, {namaTampil}
                       </div>
                     </div>
                   </div>
-                  <span style={{ fontSize: "13px", color: "#475569" }}>🔔</span>
+                  <span style={{ fontSize: "13px", color: "#0f172a"}}>🔔</span>
                 </div>
 
                 {/* KARTU SESI BERLANGSUNG */}
                 <div
                   style={{
                     backgroundColor: "#1e40af",
-                    color: "#ffffff",
+                    color: "#0f172a",
                     borderRadius: "14px",
                     padding: "13px 14px",
                   }}
@@ -387,10 +387,10 @@ export default function MobileSiswaTemplate({
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: "11px", fontWeight: 700, color: "#0f172a" }}>
+                    <div style={{ fontSize: "11px", fontWeight: 700, color: "#0f172a"}}>
                       Punya kode room?
                     </div>
-                    <div style={{ fontSize: "9.5px", color: "#64748b" }}>
+                    <div style={{ fontSize: "9.5px", color: "#0f172a"}}>
                       Ketik kode atau pindai QR di smartboard
                     </div>
                   </div>
@@ -407,8 +407,8 @@ export default function MobileSiswaTemplate({
                       padding: "8px",
                     }}
                   >
-                    <div style={{ fontSize: "8.5px", color: "#64748b" }}>Poin minggu ini</div>
-                    <div style={{ fontSize: "14px", fontWeight: 800, color: "#0f172a" }}>
+                    <div style={{ fontSize: "8.5px", color: "#0f172a"}}>Poin minggu ini</div>
+                    <div style={{ fontSize: "14px", fontWeight: 800, color: "#0f172a"}}>
                       {poinSiswa}
                     </div>
                     <div style={{ fontSize: "8.5px", color: "#16a34a", fontWeight: 700 }}>
@@ -424,11 +424,11 @@ export default function MobileSiswaTemplate({
                       padding: "8px",
                     }}
                   >
-                    <div style={{ fontSize: "8.5px", color: "#64748b" }}>Peringkat kelas</div>
+                    <div style={{ fontSize: "8.5px", color: "#0f172a"}}>Peringkat kelas</div>
                     <div style={{ fontSize: "14px", fontWeight: 800, color: "#1d4ed8" }}>
                       #2
                     </div>
-                    <div style={{ fontSize: "8.5px", color: "#64748b" }}>dari 32</div>
+                    <div style={{ fontSize: "8.5px", color: "#0f172a"}}>dari 32</div>
                   </div>
 
                   <div
@@ -439,8 +439,8 @@ export default function MobileSiswaTemplate({
                       padding: "8px",
                     }}
                   >
-                    <div style={{ fontSize: "8.5px", color: "#64748b" }}>Akurasi</div>
-                    <div style={{ fontSize: "14px", fontWeight: 800, color: "#0f172a" }}>
+                    <div style={{ fontSize: "8.5px", color: "#0f172a"}}>Akurasi</div>
+                    <div style={{ fontSize: "14px", fontWeight: 800, color: "#0f172a"}}>
                       78%
                     </div>
                     <div style={{ fontSize: "8.5px", color: "#ea580c", fontWeight: 600 }}>
@@ -480,7 +480,7 @@ export default function MobileSiswaTemplate({
                         <span
                           style={{
                             backgroundColor: "#dbeafe",
-                            color: "#1e40af",
+                            color: "#0f172a",
                             fontSize: "9px",
                             fontWeight: 700,
                             padding: "4px 6px",
@@ -491,7 +491,7 @@ export default function MobileSiswaTemplate({
                         </span>
                         <div>
                           <div style={{ fontSize: "11px", fontWeight: 700 }}>Barisan dan deret</div>
-                          <div style={{ fontSize: "9px", color: "#64748b" }}>
+                          <div style={{ fontSize: "9px", color: "#0f172a"}}>
                             Matematika · 10 soal · lanjutan 6/10
                           </div>
                         </div>
@@ -501,7 +501,7 @@ export default function MobileSiswaTemplate({
                         onClick={handleSoalBerikutnya}
                         style={{
                           backgroundColor: "#dbeafe",
-                          color: "#1d4ed8",
+                          color: "#0f172a",
                           border: "none",
                           borderRadius: "6px",
                           padding: "4px 8px",
@@ -529,7 +529,7 @@ export default function MobileSiswaTemplate({
                         <span
                           style={{
                             backgroundColor: "#dcfce7",
-                            color: "#15803d",
+                            color: "#0f172a",
                             fontSize: "9px",
                             fontWeight: 700,
                             padding: "4px 6px",
@@ -540,7 +540,7 @@ export default function MobileSiswaTemplate({
                         </span>
                         <div>
                           <div style={{ fontSize: "11px", fontWeight: 700 }}>Sistem gerak manusia</div>
-                          <div style={{ fontSize: "9px", color: "#64748b" }}>
+                          <div style={{ fontSize: "9px", color: "#0f172a"}}>
                             Biologi · 12 soal · baru
                           </div>
                         </div>
@@ -577,13 +577,13 @@ export default function MobileSiswaTemplate({
                   textAlign: "center",
                   fontSize: "9px",
                   fontWeight: 700,
-                  color: "#2563eb",
+                  color: "#0f172a",
                 }}
               >
                 <span>Beranda</span>
-                <span style={{ color: "#64748b" }}>Latihan</span>
-                <span style={{ color: "#64748b" }}>Peringkat</span>
-                <span style={{ color: "#64748b" }}>Profil</span>
+                <span style={{ color: "#0f172a"}}>Latihan</span>
+                <span style={{ color: "#0f172a"}}>Peringkat</span>
+                <span style={{ color: "#0f172a"}}>Profil</span>
               </div>
             </>
           )}
@@ -608,7 +608,7 @@ export default function MobileSiswaTemplate({
                     height: "34px",
                     borderRadius: "8px",
                     backgroundColor: "#4f46e5",
-                    color: "#ffffff",
+                    color: "#0f172a",
                     fontWeight: 800,
                     fontSize: "15px",
                     display: "inline-flex",
@@ -619,7 +619,7 @@ export default function MobileSiswaTemplate({
                 >
                   A
                 </div>
-                <div style={{ fontSize: "18px", fontWeight: 800, color: "#ffffff" }}>
+                <div style={{ fontSize: "18px", fontWeight: 800, color: "#0f172a"}}>
                   ASALink Arena
                 </div>
                 <div style={{ fontSize: "10.5px", color: "#94a3b8", marginTop: "4px" }}>
@@ -702,7 +702,7 @@ export default function MobileSiswaTemplate({
                   borderRadius: "10px",
                   border: "none",
                   backgroundColor: "#f97316",
-                  color: "#111827",
+                  color: "#ffffff",
                   fontSize: "12.5px",
                   fontWeight: 800,
                   cursor: "pointer",
@@ -753,7 +753,7 @@ export default function MobileSiswaTemplate({
                   padding: "16px 14px",
                 }}
               >
-                <div style={{ fontSize: "15px", fontWeight: 700, lineHeight: 1.38, color: "#ffffff" }}>
+                <div style={{ fontSize: "15px", fontWeight: 700, lineHeight: 1.38, color: "#0f172a"}}>
                   Jumlah 10 suku pertama deret 2 + 4 + 6 + ... adalah?
                 </div>
                 <div style={{ fontSize: "10px", color: "#94a3b8", marginTop: "6px" }}>
@@ -839,7 +839,7 @@ export default function MobileSiswaTemplate({
                   }}
                 >
                   <div style={{ fontSize: "9.5px", color: "#94a3b8" }}>Peringkat</div>
-                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#ffffff", marginTop: "3px" }}>
+                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#0f172a", marginTop: "3px" }}>
                     #2
                   </div>
                 </div>

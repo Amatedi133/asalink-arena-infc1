@@ -225,7 +225,7 @@ export default function HostViewSmartboard({
       style={{
         minHeight: "100vh",
         backgroundColor: "#060a18",
-        color: "#f8fafc",
+        color: "#0f172a",
         fontFamily: "Inter, system-ui, -apple-system, sans-serif",
         padding: "20px 28px",
         boxSizing: "border-box",
@@ -265,7 +265,7 @@ export default function HostViewSmartboard({
           >
             A
           </button>
-          <strong style={{ fontSize: "14px", fontWeight: 700, color: "#ffffff" }}>
+          <strong style={{ fontSize: "14px", fontWeight: 700, color: "#0f172a"}}>
             ASALink Arena
           </strong>
           <span style={{ fontSize: "12px", color: "#94a3b8" }}>
@@ -333,7 +333,7 @@ export default function HostViewSmartboard({
                 fontSize: "24px",
                 lineHeight: 1.38,
                 fontWeight: 700,
-                color: "#ffffff",
+                color: "#0f172a",
                 maxWidth: "620px",
               }}
             >
@@ -366,7 +366,7 @@ export default function HostViewSmartboard({
                     textAlign: "left",
                     border: isDipilih ? "3px solid #ffffff" : "none",
                     backgroundColor: item.bg,
-                    color: item.text,
+                    color: "#0f172a",
                     borderRadius: "10px",
                     padding: "13px 16px",
                     display: "flex",
@@ -506,7 +506,7 @@ export default function HostViewSmartboard({
                 >
                   <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
                     <span style={{ color: "#94a3b8", width: "12px" }}>{i + 1}</span>
-                    <span style={{ color: "#f8fafc", fontWeight: 600 }}>{pemain.nama}</span>
+                    <span style={{ color: "#0f172a", fontWeight: 600 }}>{pemain.nama}</span>
                   </div>
                   <span style={{ color: "#cbd5e1", fontWeight: 700 }}>{pemain.skor}</span>
                 </div>
@@ -530,7 +530,7 @@ export default function HostViewSmartboard({
                   : pilihanSoalIni
                   ? "#2563eb"
                   : "#111830",
-                color: pilihanSoalIni || terkirimSoalIni ? "#ffffff" : "#64748b",
+                color: "#ffffff",
                 fontSize: "11.5px",
                 fontWeight: 700,
                 cursor: !pilihanSoalIni || terkirimSoalIni ? "not-allowed" : "pointer",
@@ -580,7 +580,7 @@ export default function HostViewSmartboard({
                   borderRadius: "7px",
                   border: "none",
                   backgroundColor: "#f97316",
-                  color: "#111827",
+                  color: "#ffffff",
                   fontSize: "11.5px",
                   fontWeight: 700,
                   cursor: "pointer",

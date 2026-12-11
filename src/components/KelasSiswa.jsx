@@ -569,7 +569,7 @@ export default function KelasSiswa() {
     : 0;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a"}}>
       <section
         style={{
           backgroundcolor: "#0f172a",
@@ -579,10 +579,10 @@ export default function KelasSiswa() {
         }}
       >
         <div style={{ marginBottom: "22px" }}>
-          <h2 style={{ margin: 0, fontSize: "28px", fontWeight: 700, color: "#0f172a" }}>
+          <h2 style={{ margin: 0, fontSize: "28px", fontWeight: 700, color: "#0f172a"}}>
             Kelas &amp; siswa
           </h2>
-          <p style={{ margin: "6px 0 0", fontSize: "13px", color: "#64748b" }}>
+          <p style={{ margin: "6px 0 0", fontSize: "13px", color: "#0f172a"}}>
             Siswa bergabung ke kelas dengan kode kelas. Tim default dipakai otomatis di Rebut Sawah.
           </p>
         </div>
@@ -592,7 +592,7 @@ export default function KelasSiswa() {
             style={{
               backgroundColor: "#eff6ff",
               border: "1px solid #bfdbfe",
-              color: "#1e40af",
+              color: "#0f172a",
               borderRadius: "10px",
               padding: "10px 14px",
               fontSize: "12px",
@@ -610,7 +610,7 @@ export default function KelasSiswa() {
               style={{
                 background: "none",
                 border: "none",
-                color: "#0f172a",
+                color: "#f8fafc",
                 fontWeight: 700,
                 cursor: "pointer",
                 fontSize: "12px",
@@ -647,7 +647,7 @@ export default function KelasSiswa() {
                 onClick={bukaModalTambahKelas}
                 style={{
                   backgroundColor: "#dc2626",
-                  color: "#0f172a",
+                  color: "#ffffff",
                   border: "none",
                   borderRadius: "8px",
                   padding: "7px 12px",
@@ -692,16 +692,16 @@ export default function KelasSiswa() {
                         gap: "8px",
                       }}
                     >
-                      <span style={{ fontWeight: 700, fontSize: "14px", color: "#ffffff"}}>
+                      <span style={{ fontWeight: 700, fontSize: "14px", color: "#0f172a"}}>
                         {kls.nama}
                       </span>
-                      <span style={{ fontSize: "12px", color: "#ffffff", fontWeight: 500 }}>
+                      <span style={{ fontSize: "12px", color: "#0f172a", fontWeight: 500 }}>
                         {countDisplay} siswa
                       </span>
                     </div>
-                    <div style={{ marginTop: "6px", fontSize: "11px", color: "#ffffff"}}>
+                    <div style={{ marginTop: "6px", fontSize: "11px", color: "#0f172a"}}>
                       Kode bergabung:{" "}
-                      <strong style={{ color: "#ffffff", fontWeight: 700 }}>{kls.kode}</strong>
+                      <strong style={{ color: "#0f172a", fontWeight: 700 }}>{kls.kode}</strong>
                     </div>
                   </button>
                 );
@@ -730,13 +730,13 @@ export default function KelasSiswa() {
                 }}
               >
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "20px", fontWeight: 700, color: "#ffffff"}}>
+                  <h3 style={{ margin: 0, fontSize: "20px", fontWeight: 700, color: "#0f172a"}}>
                     {activeKelas.nama}
                   </h3>
-                  <p style={{ margin: "4px 0 0", fontSize: "12px", color: "#ffffff"}}>
+                  <p style={{ margin: "4px 0 0", fontSize: "12px", color: "#0f172a"}}>
                     {activeKelas.mapel || "Matematika"} ({activeKelas.tahunAjaran || "2026/2027"}) ·{" "}
                     {jumlahAnggotaKelas} siswa · kode bergabung{" "}
-                    <strong style={{ color: "#ffffff"}}>{activeKelas.kode}</strong> (ditampilkan{" "}
+                    <strong style={{ color: "#0f172a"}}>{activeKelas.kode}</strong> (ditampilkan{" "}
                     {activeKelas.siswa.length} siswa)
                   </p>
                 </div>
@@ -747,7 +747,7 @@ export default function KelasSiswa() {
                     onClick={bukaModalEditKelas}
                     style={{
                       backgroundcolor: "#0f172a",
-                      color: "#ffffff",
+                      color: "#0f172a",
                       border: "1px solid #cbd5e1",
                       borderRadius: "8px",
                       padding: "7px 12px",
@@ -763,7 +763,7 @@ export default function KelasSiswa() {
                     onClick={() => setShowCsvBox((prev) => !prev)}
                     style={{
                       backgroundcolor: "#0f172a",
-                      color: "#0f172a",
+                      color: "#f8fafc",
                       border: "1px solid #cbd5e1",
                       borderRadius: "8px",
                       padding: "7px 12px",
@@ -795,7 +795,7 @@ export default function KelasSiswa() {
                     onClick={bukaModalTambahSiswa}
                     style={{
                       backgroundColor: "#dc2626",
-                      color: "#0f172a",
+                      color: "#ffffff",
                       border: "none",
                       borderRadius: "8px",
                       padding: "7px 14px",
@@ -856,7 +856,7 @@ export default function KelasSiswa() {
                       type="submit"
                       style={{
                         backgroundColor: "#dc2626",
-                        color: "#0f172a",
+                        color: "#ffffff",
                         border: "none",
                         borderRadius: "6px",
                         padding: "6px 12px",
@@ -1136,7 +1136,7 @@ export default function KelasSiswa() {
                 type="submit"
                 style={{
                   backgroundColor: "#2563eb",
-                  color: "#0f172a",
+                  color: "#ffffff",
                   border: "none",
                   borderRadius: "8px",
                   padding: "8px 16px",
@@ -1288,7 +1288,7 @@ export default function KelasSiswa() {
                 type="submit"
                 style={{
                   backgroundColor: "#2563eb",
-                  color: "#0f172a",
+                  color: "#ffffff",
                   border: "none",
                   borderRadius: "8px",
                   padding: "8px 16px",

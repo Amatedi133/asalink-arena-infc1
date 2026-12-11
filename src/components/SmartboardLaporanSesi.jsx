@@ -249,7 +249,7 @@ export default function SmartboardLaporanSesi({
             <h3 style={{ margin: 0, fontSize: "20px", fontWeight: 700 }}>
               Laporan Hasil Sesi · {sesiAktif.nama || `Sesi #${sesiAktif.id}`}
             </h3>
-            <div style={{ fontSize: "13px", color: "#475569", marginTop: "4px" }}>
+            <div style={{ fontSize: "13px", color: "#0f172a", marginTop: "4px" }}>
               Kode Room: <strong>{sesiAktif.kode_room || "-"}</strong> · Template:{" "}
               <strong>{sesiAktif.template || "Speed Clash"}</strong> · Status:{" "}
               <strong>{sesiAktif.status || "selesai"}</strong>
@@ -298,7 +298,7 @@ export default function SmartboardLaporanSesi({
               padding: "10px 14px",
               borderRadius: "8px",
               backgroundColor: "#eff6ff",
-              color: "#1e3a8a",
+              color: "#0f172a",
               fontWeight: 500,
             }}
           >
@@ -307,7 +307,7 @@ export default function SmartboardLaporanSesi({
         )}
 
         {loading ? (
-          <div style={{ padding: "14px", color: "#64748b" }}>
+          <div style={{ padding: "14px", color: "#0f172a"}}>
             Memuat data peserta...
           </div>
         ) : (
@@ -324,7 +324,7 @@ export default function SmartboardLaporanSesi({
             <tbody>
               {rankedPeserta.length === 0 ? (
                 <tr>
-                  <td colSpan={5} style={{ padding: "14px", color: "#64748b" }}>
+                  <td colSpan={5} style={{ padding: "14px", color: "#0f172a"}}>
                     Belum ada peserta pada sesi ini.
                   </td>
                 </tr>
@@ -364,7 +364,7 @@ export default function SmartboardLaporanSesi({
         border: "1px solid #1e293b",
         borderRadius: "16px",
         padding: "20px",
-        color: "#f8fafc",
+        color: "#0f172a",
         boxShadow: "0 20px 45px rgba(2, 6, 23, 0.35)",
       }}
     >
@@ -388,7 +388,7 @@ export default function SmartboardLaporanSesi({
               height: "26px",
               borderRadius: "6px",
               backgroundColor: "#2563eb",
-              color: "#ffffff",
+              color: "#0f172a",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -485,7 +485,7 @@ export default function SmartboardLaporanSesi({
                 fontSize: "24px",
                 fontWeight: 700,
                 lineHeight: 1.4,
-                color: "#ffffff",
+                color: "#0f172a",
               }}
             >
               {soalAktif.pertanyaan}
@@ -518,7 +518,7 @@ export default function SmartboardLaporanSesi({
                     alignItems: "center",
                     justifyContent: "space-between",
                     gap: "10px",
-                    color: "#090d1e",
+                    color: "#0f172a",
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -528,7 +528,7 @@ export default function SmartboardLaporanSesi({
                         height: "24px",
                         borderRadius: "6px",
                         backgroundColor: palet.badge,
-                        color: "#ffffff",
+                        color: "#0f172a",
                         display: "inline-flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -548,7 +548,7 @@ export default function SmartboardLaporanSesi({
                         fontSize: "11px",
                         fontWeight: 800,
                         backgroundColor: "#16a34a",
-                        color: "#ffffff",
+                        color: "#0f172a",
                         padding: "2px 8px",
                         borderRadius: "999px",
                       }}
@@ -714,7 +714,7 @@ export default function SmartboardLaporanSesi({
                   borderRadius: "8px",
                   border: "1px solid #334155",
                   backgroundColor: "#1e293b",
-                  color: "#ffffff",
+                  color: "#0f172a",
                   fontSize: "12px",
                   fontWeight: 600,
                   cursor: "pointer",
@@ -731,7 +731,7 @@ export default function SmartboardLaporanSesi({
                   borderRadius: "8px",
                   border: "none",
                   backgroundColor: "#f97316",
-                  color: "#090d1e",
+                  color: "#ffffff",
                   fontSize: "12px",
                   fontWeight: 700,
                   cursor: "pointer",

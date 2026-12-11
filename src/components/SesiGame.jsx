@@ -109,7 +109,7 @@ function badgeStatusStyle(st) {
     return { backgroundColor: "#e0e7ff", color: "#3730a3" };
   }
   if (st === "Selesai") {
-    return { backgroundColor: "#f1f5f9", color: "#475569" };
+    return { backgroundColor: "#f1f5f9", color: "#f8fafc" };
   }
   return { backgroundColor: "#ffedd5", color: "#c2410c" };
 }
@@ -258,7 +258,7 @@ const counts = useMemo(() => {
   if (viewMode === "form") {
     const ringkasBab = babForm.split("·")[0].trim();
     return (
-      <div style={{ maxWidth: "900px", margin: "0 auto", color: "#0f172a" }}>
+      <div style={{ maxWidth: "900px", margin: "0 auto", color: "#0f172a"}}>
         <div style={{ marginBottom: "10px" }}>
           <button
             type="button"
@@ -267,7 +267,7 @@ const counts = useMemo(() => {
               background: "none",
               border: "none",
               padding: 0,
-              color: "#64748b",
+              color: "#0f172a",
               fontSize: "13px",
               fontWeight: 500,
               cursor: "pointer",
@@ -324,7 +324,7 @@ const counts = useMemo(() => {
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#475569",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -339,7 +339,7 @@ const counts = useMemo(() => {
                     borderRadius: "8px",
                     border: "1px solid #cbd5e1",
                     backgroundColor: "#ffffff",
-                    color: "#0f172a",
+                    color: "#f8fafc",
                     fontSize: "13px",
                   }}
                 >
@@ -356,7 +356,7 @@ const counts = useMemo(() => {
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#475569",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -371,7 +371,7 @@ const counts = useMemo(() => {
                     borderRadius: "8px",
                     border: "1px solid #cbd5e1",
                     backgroundColor: "#ffffff",
-                    color: "#0f172a",
+                    color: "#f8fafc",
                     fontSize: "13px",
                   }}
                 >
@@ -394,7 +394,7 @@ const counts = useMemo(() => {
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#475569",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -412,7 +412,7 @@ const counts = useMemo(() => {
                     borderRadius: "8px",
                     border: "1px solid #cbd5e1",
                     backgroundColor: "#ffffff",
-                    color: "#0f172a",
+                    color: "#f8fafc",
                     fontSize: "13px",
                   }}
                 />
@@ -479,7 +479,7 @@ const counts = useMemo(() => {
                           marginBottom: "8px",
                         }}
                       >
-                        <strong style={{ fontSize: "15px", color: "#0f172a" }}>
+                        <strong style={{ fontSize: "15px", color: "#0f172a"}}>
                           {tpl.nama}
                         </strong>
                         <span
@@ -499,7 +499,7 @@ const counts = useMemo(() => {
                         style={{
                           margin: 0,
                           fontSize: "12px",
-                          color: "#64748b",
+                          color: "#0f172a",
                           lineHeight: 1.5,
                         }}
                       >
@@ -562,7 +562,7 @@ const counts = useMemo(() => {
                       borderRadius: "10px",
                       border: aktif ? "none" : "1px solid #cbd5e1",
                       backgroundColor: aktif ? "#4f46e5" : "#ffffff",
-                      color: aktif ? "#ffffff" : "#334155",
+                      color: "#0f172a",
                       fontSize: "13px",
                       fontWeight: 600,
                       cursor: "pointer",
@@ -578,7 +578,7 @@ const counts = useMemo(() => {
           <div
             style={{
               backgroundColor: "#0f172a",
-              color: "#ffffff",
+              color: "#0f172a",
               borderRadius: "14px",
               padding: "16px 20px",
               display: "flex",
@@ -590,7 +590,7 @@ const counts = useMemo(() => {
           >
             <div style={{ fontSize: "13px", fontWeight: 600 }}>
               Siap:{" "}
-              <span style={{ color: "#93c5fd" }}>
+              <span style={{ color: "#0f172a"}}>
                 {templateForm} · mode {modeForm} · {jumlahSoalForm || 10} soal{" "}
                 {ringkasBab}
               </span>
@@ -618,12 +618,12 @@ const counts = useMemo(() => {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a"}}>
       {smartboardModal && (
         <div
           style={{
             backgroundColor: "#0f172a",
-            color: "#ffffff",
+            color: "#0f172a",
             borderRadius: "16px",
             padding: "20px 24px",
             display: "flex",
@@ -634,7 +634,7 @@ const counts = useMemo(() => {
           }}
         >
           <div>
-            <div style={{ fontSize: "12px", color: "#93c5fd", fontWeight: 700 }}>
+            <div style={{ fontSize: "12px", color: "#0f172a", fontWeight: 700 }}>
               SMARTBOARD AKTIF · KODE ROOM: #ASL-842
             </div>
             <div style={{ fontSize: "18px", fontWeight: 700, marginTop: "4px" }}>
@@ -654,7 +654,7 @@ const counts = useMemo(() => {
               }}
               style={{
                 backgroundColor: "#10b981",
-                color: "#ffffff",
+                color: "#0f172a",
                 border: "none",
                 borderRadius: "8px",
                 padding: "8px 14px",
@@ -707,7 +707,7 @@ const counts = useMemo(() => {
             <h2 style={{ margin: 0, fontSize: "26px", fontWeight: 700 }}>
               Sesi game
             </h2>
-            <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#64748b" }}>
+            <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#0f172a"}}>
               Sesi = kuis + template game + kelas + jadwal. Buka sesi di
               smartboard saat pelajaran dimulai.
             </p>
@@ -756,7 +756,7 @@ const counts = useMemo(() => {
                 height: "38px",
                 borderRadius: "10px",
                 backgroundColor: "#ccfbf1",
-                color: "#0f766e",
+                color: "#0f172a",
                 fontWeight: 800,
                 display: "grid",
                 placeItems: "center",
@@ -766,7 +766,7 @@ const counts = useMemo(() => {
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: "14px" }}>Berlangsung</div>
-              <div style={{ fontSize: "12px", color: "#64748b" }}>
+              <div style={{ fontSize: "12px", color: "#0f172a"}}>
                 Sedang dimainkan
               </div>
             </div>
@@ -789,7 +789,7 @@ const counts = useMemo(() => {
                 height: "38px",
                 borderRadius: "10px",
                 backgroundColor: "#e0e7ff",
-                color: "#3730a3",
+                color: "#0f172a",
                 fontWeight: 800,
                 display: "grid",
                 placeItems: "center",
@@ -799,7 +799,7 @@ const counts = useMemo(() => {
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: "14px" }}>Terjadwal</div>
-              <div style={{ fontSize: "12px", color: "#64748b" }}>
+              <div style={{ fontSize: "12px", color: "#0f172a"}}>
                 Minggu ini
               </div>
             </div>
@@ -822,7 +822,7 @@ const counts = useMemo(() => {
                 height: "38px",
                 borderRadius: "10px",
                 backgroundColor: "#ffedd5",
-                color: "#c2410c",
+                color: "#0f172a",
                 fontWeight: 800,
                 display: "grid",
                 placeItems: "center",
@@ -832,7 +832,7 @@ const counts = useMemo(() => {
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: "14px" }}>Draf</div>
-              <div style={{ fontSize: "12px", color: "#64748b" }}>
+              <div style={{ fontSize: "12px", color: "#0f172a"}}>
                 Belum lengkap
               </div>
             </div>
@@ -860,7 +860,7 @@ const counts = useMemo(() => {
                     borderRadius: "999px",
                     border: aktif ? "none" : "1px solid #e2e8f0",
                     backgroundColor: aktif ? "#0f172a" : "#ffffff",
-                    color: aktif ? "#ffffff" : "#475569",
+                    color: "#0f172a",
                     fontSize: "12px",
                     fontWeight: 600,
                     cursor: "pointer",
@@ -886,7 +886,7 @@ const counts = useMemo(() => {
                 style={{
                   textAlign: "left",
                   borderBottom: "1px solid #e2e8f0",
-                  color: "#64748b",
+                  color: "#0f172a",
                   fontSize: "12px",
                 }}
               >
@@ -909,10 +909,10 @@ const counts = useMemo(() => {
                     style={{ borderBottom: "1px solid #f1f5f9" }}
                   >
                     <td style={{ padding: "12px 8px" }}>
-                      <div style={{ fontWeight: 700, color: "#0f172a" }}>
+                      <div style={{ fontWeight: 700, color: "#0f172a"}}>
                         {sesi.judul}
                       </div>
-                      <div style={{ fontSize: "11px", color: "#64748b" }}>
+                      <div style={{ fontSize: "11px", color: "#0f172a"}}>
                         {sesi.bab} · mode {sesi.mode}
                       </div>
                     </td>
@@ -934,12 +934,12 @@ const counts = useMemo(() => {
                       style={{
                         padding: "12px 8px",
                         fontWeight: 600,
-                        color: "#334155",
+                        color: "#0f172a",
                       }}
                     >
                       {sesi.kelas}
                     </td>
-                    <td style={{ padding: "12px 8px", color: "#475569" }}>
+                    <td style={{ padding: "12px 8px", color: "#0f172a"}}>
                       {sesi.jadwal}
                     </td>
                     <td style={{ padding: "12px 8px" }}>
@@ -975,7 +975,7 @@ const counts = useMemo(() => {
                             onClick={() => setSmartboardModal(sesi)}
                             style={{
                               backgroundColor: "#10b981",
-                              color: "#ffffff",
+                              color: "#0f172a",
                               border: "none",
                               borderRadius: "6px",
                               padding: "5px 10px",
@@ -1011,7 +1011,7 @@ const counts = useMemo(() => {
                             onClick={onLihatLaporan}
                             style={{
                               backgroundColor: "#eff6ff",
-                              color: "#2563eb",
+                              color: "#0f172a",
                               border: "1px solid #bfdbfe",
                               borderRadius: "6px",
                               padding: "5px 10px",
@@ -1047,7 +1047,7 @@ const counts = useMemo(() => {
                           onClick={() => bukaFormEdit(sesi)}
                           style={{
                             backgroundColor: "#ffffff",
-                            color: "#334155",
+                            color: "#f8fafc",
                             border: "1px solid #e2e8f0",
                             borderRadius: "6px",
                             padding: "5px 8px",
@@ -1063,7 +1063,7 @@ const counts = useMemo(() => {
                           onClick={() => handleDuplikat(sesi)}
                           style={{
                             backgroundColor: "#ffffff",
-                            color: "#334155",
+                            color: "#f8fafc",
                             border: "1px solid #e2e8f0",
                             borderRadius: "6px",
                             padding: "5px 8px",

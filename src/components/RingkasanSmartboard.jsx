@@ -29,7 +29,7 @@ export default function RingkasanSmartboard({
       style={{
         minHeight: "100vh",
         backgroundColor: "#060a18",
-        color: "#f8fafc",
+        color: "#0f172a",
         fontFamily: "Inter, system-ui, -apple-system, sans-serif",
         padding: "24px 32px",
         boxSizing: "border-box",
@@ -54,7 +54,7 @@ export default function RingkasanSmartboard({
               height: "26px",
               borderRadius: "6px",
               backgroundColor: "#2563eb",
-              color: "#ffffff",
+              color: "#0f172a",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -64,7 +64,7 @@ export default function RingkasanSmartboard({
           >
             A
           </span>
-          <strong style={{ fontSize: "14px", fontWeight: 700, color: "#ffffff" }}>
+          <strong style={{ fontSize: "14px", fontWeight: 700, color: "#0f172a"}}>
             ASALink Arena
           </strong>
           <span style={{ fontSize: "12px", color: "#94a3b8" }}>
@@ -125,7 +125,7 @@ export default function RingkasanSmartboard({
                 margin: "0 0 6px",
                 fontSize: "26px",
                 fontWeight: 700,
-                color: "#ffffff",
+                color: "#0f172a",
               }}
             >
               Sesi selesai! Kerja bagus, {kelasLabel}
@@ -160,7 +160,7 @@ export default function RingkasanSmartboard({
                 borderRadius: "7px",
                 border: "none",
                 backgroundColor: "#f97316",
-                color: "#111827",
+                color: "#ffffff",
                 fontSize: "12px",
                 fontWeight: 700,
                 cursor: "pointer",
@@ -231,7 +231,7 @@ export default function RingkasanSmartboard({
                       height: "26px",
                       borderRadius: "7px",
                       backgroundColor: row.badge,
-                      color: "#111827",
+                      color: "#0f172a",
                       fontWeight: 800,
                       fontSize: "12px",
                       display: "inline-flex",
@@ -242,7 +242,7 @@ export default function RingkasanSmartboard({
                     #{row.posisi}
                   </span>
                   <div>
-                    <div style={{ fontSize: "14px", fontWeight: 700, color: "#ffffff" }}>
+                    <div style={{ fontSize: "14px", fontWeight: 700, color: "#0f172a"}}>
                       {row.nama}
                     </div>
                     <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>

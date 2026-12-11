@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 
 const KATEGORI_FILTER = [
   "Semua",
@@ -265,7 +265,7 @@ export default function BankSoal({
             <h2 style={{ margin: 0, fontSize: "26px", fontWeight: 700 }}>
               Bank soal
             </h2>
-            <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#64748b" }}>
+            <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#0f172a"}}>
               Kuis adalah kumpulan soal per bab. Satu kuis bisa dipakai di banyak
               sesi game.
             </p>
@@ -344,7 +344,7 @@ export default function BankSoal({
                     borderRadius: "999px",
                     border: aktif ? "none" : "1px solid #e2e8f0",
                     backgroundColor: aktif ? "#0f172a" : "#ffffff",
-                    color: aktif ? "#ffffff" : "#475569",
+                    color: "#0f172a",
                     fontSize: "12px",
                     fontWeight: 600,
                     cursor: "pointer",
@@ -393,7 +393,7 @@ export default function BankSoal({
                       height: "36px",
                       borderRadius: "10px",
                       backgroundColor: kuis.badgeBg,
-                      color: kuis.badgeColor,
+                      color: "#0f172a",
                       fontWeight: 800,
                       fontSize: "12px",
                       display: "grid",
@@ -406,7 +406,7 @@ export default function BankSoal({
                     <div style={{ fontWeight: 700, fontSize: "14px" }}>
                       {kuis.judul}
                     </div>
-                    <div style={{ fontSize: "12px", color: "#64748b" }}>
+                    <div style={{ fontSize: "12px", color: "#0f172a"}}>
                       {kuis.mapel} · {kuis.kelas}
                     </div>
                   </div>
@@ -420,7 +420,7 @@ export default function BankSoal({
                     fontSize: "12px",
                   }}
                 >
-                  <span style={{ fontWeight: 600, color: "#475569" }}>
+                  <span style={{ fontWeight: 600, color: "#0f172a"}}>
                     {jumlah} soal
                   </span>
                   <span
@@ -431,7 +431,7 @@ export default function BankSoal({
                       fontWeight: 700,
                       backgroundColor:
                         kuis.status === "Siap" ? "#dcfce7" : "#f1f5f9",
-                      color: kuis.status === "Siap" ? "#15803d" : "#475569",
+                      color: "#0f172a",
                     }}
                   >
                     {kuis.status}
@@ -471,7 +471,7 @@ export default function BankSoal({
                       borderRadius: "8px",
                       border: "none",
                       backgroundColor: aktif ? "#dbeafe" : "#f1f5f9",
-                      color: aktif ? "#1d4ed8" : "#0f172a",
+                      color: "#0f172a",
                       fontWeight: 600,
                       fontSize: "12px",
                       cursor: "pointer",
@@ -494,7 +494,7 @@ export default function BankSoal({
                       borderRadius: "8px",
                       border: "1px solid #e2e8f0",
                       backgroundColor: "#ffffff",
-                      color: "#334155",
+                      color: "#f8fafc",
                       fontSize: "12px",
                       fontWeight: 600,
                       cursor: "pointer",
@@ -530,7 +530,7 @@ export default function BankSoal({
             gap: "14px",
             marginTop: "14px",
             fontSize: "11px",
-            color: "#64748b",
+            color: "#0f172a",
           }}
         >
           <span>● C1–C2</span>
@@ -562,7 +562,7 @@ export default function BankSoal({
               <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
                 Soal dalam kuis: {kuisAktif.judul}
               </h3>
-              <p style={{ margin: "3px 0 0", fontSize: "12px", color: "#64748b" }}>
+              <p style={{ margin: "3px 0 0", fontSize: "12px", color: "#0f172a"}}>
                 {kuisAktif.mapel} · {kuisAktif.kelas} · {daftarButirSoal.length} soal
                 ditampilkan
               </p>
@@ -573,7 +573,7 @@ export default function BankSoal({
                 onClick={onPreviewClick}
                 style={{
                   backgroundColor: "#10b981",
-                  color: "#ffffff",
+                  color: "#0f172a",
                   border: "none",
                   borderRadius: "8px",
                   padding: "8px 14px",
@@ -616,7 +616,7 @@ export default function BankSoal({
                   style={{
                     textAlign: "left",
                     borderBottom: "1px solid #e2e8f0",
-                    color: "#64748b",
+                    color: "#0f172a",
                     fontSize: "12px",
                   }}
                 >
@@ -670,10 +670,10 @@ export default function BankSoal({
                           {item.bloom}
                         </span>
                       </td>
-                      <td style={{ padding: "10px 8px", color: "#475569" }}>
+                      <td style={{ padding: "10px 8px", color: "#0f172a"}}>
                         {item.tipe}
                       </td>
-                      <td style={{ padding: "10px 8px", color: "#64748b" }}>
+                      <td style={{ padding: "10px 8px", color: "#0f172a"}}>
                         {item.durasi}
                       </td>
                       <td
@@ -690,7 +690,7 @@ export default function BankSoal({
                             style={{
                               background: "none",
                               border: "none",
-                              color: "#16a34a",
+                              color: "#0f172a",
                               fontWeight: 700,
                               cursor: "pointer",
                               marginRight: "8px",

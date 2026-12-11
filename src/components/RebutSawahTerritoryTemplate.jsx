@@ -134,7 +134,7 @@ function GridSawah({ grid, selectedPetakId, onSelectPetak, compact = false }) {
               backgroundColor: bgCell,
               border: borderCell,
               borderRadius: compact ? "8px" : "10px",
-              color: textCell,
+              color: "#0f172a",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -152,7 +152,7 @@ function GridSawah({ grid, selectedPetakId, onSelectPetak, compact = false }) {
                   height: compact ? "14px" : "20px",
                   borderRadius: "999px",
                   backgroundColor: ownerInfo.badgeBg,
-                  color: ownerInfo.badgeText,
+                  color: "#0f172a",
                   fontSize: compact ? "8.5px" : "11px",
                   fontWeight: 800,
                   display: "flex",
@@ -285,7 +285,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
       style={{
         minHeight: "100vh",
         backgroundColor: "#061512",
-        color: "#ecfdf5",
+        color: "#0f172a",
         padding: "16px",
         display: "flex",
         flexDirection: "column",
@@ -334,7 +334,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                   fontSize: "12px",
                   fontWeight: 700,
                   backgroundColor: aktif ? "#f97316" : "#15362f",
-                  color: "#ffffff",
+                  color: "#0f172a",
                   pointerEvents: "auto",
                 }}
               >
@@ -390,7 +390,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
             {/* Header Smartboard */}
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                <span style={{ fontSize: "17px", fontWeight: 800, color: "#ffffff" }}>Rebut Sawah</span>
+                <span style={{ fontSize: "17px", fontWeight: 800, color: "#0f172a"}}>Rebut Sawah</span>
                 <span
                   style={{
                     padding: "2px 8px",
@@ -433,10 +433,10 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                     border: "1px solid #28594e",
                     fontSize: "11px",
                     fontWeight: 800,
-                    color: "#f8fafc",
+                    color: "#0f172a",
                   }}
                 >
-                  Kode room <span style={{ color: "#4ade80", fontSize: "13px" }}>615 207</span>
+                  Kode room <span style={{ color: "#0f172a", fontSize: "13px" }}>615 207</span>
                 </span>
               </div>
             </div>
@@ -458,9 +458,9 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                     padding: "12px",
                   }}
                 >
-                  <div style={{ fontSize: "10.5px", fontWeight: 700, color: "#334155" }}>Giliran menanam</div>
+                  <div style={{ fontSize: "10.5px", fontWeight: 700, color: "#0f172a"}}>Giliran menanam</div>
                   <div style={{ fontSize: "19px", fontWeight: 900, marginTop: "2px" }}>Tim Komering</div>
-                  <div style={{ fontSize: "11px", color: "#1e293b", marginTop: "2px" }}>
+                  <div style={{ fontSize: "11px", color: "#0f172a", marginTop: "2px" }}>
                     Klik petak di grid untuk langsung membuka soal perebutan petak.
                   </div>
                 </div>
@@ -521,11 +521,11 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                           >
                             {tim.kode}
                           </span>
-                          <span style={{ fontWeight: 700, color: "#f8fafc" }}>{tim.nama}</span>
+                          <span style={{ fontWeight: 700, color: "#0f172a"}}>{tim.nama}</span>
                         </div>
                         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                           <span style={{ fontSize: "10.5px", color: "#94a3b8" }}>{tim.petak} petak</span>
-                          <strong style={{ color: "#ffffff" }}>{tim.poin}</strong>
+                          <strong style={{ color: "#0f172a"}}>{tim.poin}</strong>
                         </div>
                       </div>
                     );
@@ -564,7 +564,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: "9.5px", fontWeight: 700, color: "#334155" }}>Giliran menanam</div>
+                  <div style={{ fontSize: "9.5px", fontWeight: 700, color: "#0f172a"}}>Giliran menanam</div>
                   <div style={{ fontSize: "14px", fontWeight: 900 }}>Tim Komering</div>
                 </div>
                 <span
@@ -651,7 +651,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                   fontSize: "12px",
                   fontWeight: 800,
                   lineHeight: 1.4,
-                  color: "#f8fafc",
+                  color: "#0f172a",
                 }}
               >
                 {soalAktif.pertanyaan}
@@ -678,7 +678,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                         borderRadius: "10px",
                         border: isKaptenPick ? "2px solid #ffffff" : "none",
                         backgroundColor: opt.bg,
-                        color: opt.text,
+                        color: "#0f172a",
                         cursor: "pointer",
                         fontWeight: 800,
                         fontSize: "11.5px",
@@ -775,16 +775,16 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
               display: "flex",
               flexDirection: "column",
               gap: "12px",
-              color: "#f8fafc",
+              color: "#0f172a",
               boxShadow: "0 20px 50px rgba(0, 0, 0, 0.55)",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
               <div>
-                <div style={{ fontSize: "11px", color: "#93c5fd", fontWeight: 700 }}>
+                <div style={{ fontSize: "11px", color: "#0f172a", fontWeight: 700 }}>
                   Soal Petak {selectedPetak.row + 1}-{selectedPetak.col + 1} · {selectedPetak.nilai} poin
                 </div>
-                <div style={{ fontSize: "15px", fontWeight: 800, color: "#ffffff", marginTop: "2px" }}>
+                <div style={{ fontSize: "15px", fontWeight: 800, color: "#0f172a", marginTop: "2px" }}>
                   Perebutan Sawah — Tim Komering
                 </div>
               </div>
@@ -837,7 +837,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                       borderRadius: "10px",
                       border: isPick ? "2px solid #ffffff" : "none",
                       backgroundColor: opt.bg,
-                      color: opt.text,
+                      color: "#0f172a",
                       fontWeight: 800,
                       fontSize: "12px",
                       cursor: "pointer",

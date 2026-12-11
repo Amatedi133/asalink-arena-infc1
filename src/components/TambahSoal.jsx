@@ -52,7 +52,7 @@ export default function TambahSoal({
   };
 
   return (
-    <div style={{ maxWidth: "860px", margin: "0 auto", color: "#0f172a" }}>
+    <div style={{ maxWidth: "860px", margin: "0 auto", color: "#0f172a"}}>
       <div style={{ marginBottom: "10px" }}>
         <button
           type="button"
@@ -61,7 +61,7 @@ export default function TambahSoal({
             background: "none",
             border: "none",
             padding: 0,
-            color: "#64748b",
+            color: "#0f172a",
             fontSize: "13px",
             fontWeight: 500,
             cursor: "pointer",
@@ -81,7 +81,7 @@ export default function TambahSoal({
           marginBottom: "18px",
         }}
       >
-        <h2 style={{ margin: 0, fontSize: "26px", fontWeight: 700, color: "#0f172a" }}>
+        <h2 style={{ margin: 0, fontSize: "26px", fontWeight: 700, color: "#0f172a"}}>
           Tambah soal
         </h2>
         <span
@@ -91,7 +91,7 @@ export default function TambahSoal({
             borderRadius: "8px",
             padding: "7px 12px",
             fontSize: "12px",
-            color: "#64748b",
+            color: "#0f172a",
             fontWeight: 500,
           }}
         >
@@ -108,7 +108,7 @@ export default function TambahSoal({
             padding: "20px 24px",
           }}
         >
-          <h3 style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: 700, color: "#0f172a" }}>
+          <h3 style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: 700, color: "#0f172a"}}>
             Identitas soal
           </h3>
 
@@ -120,7 +120,7 @@ export default function TambahSoal({
             }}
           >
             <div>
-              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#475569", marginBottom: "6px" }}>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#0f172a", marginBottom: "6px" }}>
                 Mapel
               </label>
               <select
@@ -132,7 +132,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#0f172a",
+                  color: "#f8fafc",
                   fontSize: "13px",
                 }}
               >
@@ -144,7 +144,7 @@ export default function TambahSoal({
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#475569", marginBottom: "6px" }}>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#0f172a", marginBottom: "6px" }}>
                 Bab
               </label>
               <select
@@ -156,7 +156,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#0f172a",
+                  color: "#f8fafc",
                   fontSize: "13px",
                 }}
               >
@@ -168,7 +168,7 @@ export default function TambahSoal({
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#475569", marginBottom: "6px" }}>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#0f172a", marginBottom: "6px" }}>
                 Tipe soal
               </label>
               <select
@@ -180,7 +180,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#0f172a",
+                  color: "#f8fafc",
                   fontSize: "13px",
                 }}
               >
@@ -191,7 +191,7 @@ export default function TambahSoal({
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#475569", marginBottom: "6px" }}>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#0f172a", marginBottom: "6px" }}>
                 Level Bloom
               </label>
               <select
@@ -203,7 +203,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#0f172a",
+                  color: "#f8fafc",
                   fontSize: "13px",
                 }}
               >
@@ -215,7 +215,7 @@ export default function TambahSoal({
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#475569", marginBottom: "6px" }}>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#0f172a", marginBottom: "6px" }}>
                 Kesulitan
               </label>
               <select
@@ -227,7 +227,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#0f172a",
+                  color: "#f8fafc",
                   fontSize: "13px",
                 }}
               >
@@ -238,7 +238,7 @@ export default function TambahSoal({
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#475569", marginBottom: "6px" }}>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#0f172a", marginBottom: "6px" }}>
                 Durasi (detik)
               </label>
               <input
@@ -252,7 +252,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#0f172a",
+                  color: "#f8fafc",
                   fontSize: "13px",
                 }}
               />
@@ -271,12 +271,12 @@ export default function TambahSoal({
             gap: "16px",
           }}
         >
-          <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: "#0f172a" }}>
+          <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: "#0f172a"}}>
             Isi soal
           </h3>
 
           <div>
-            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#475569", marginBottom: "6px" }}>
+            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#0f172a", marginBottom: "6px" }}>
               Teks soal
             </label>
             <textarea
@@ -290,7 +290,7 @@ export default function TambahSoal({
                 borderRadius: "8px",
                 border: "1px solid #cbd5e1",
                 backgroundColor: "#ffffff",
-                color: "#0f172a",
+                color: "#f8fafc",
                 fontSize: "13px",
                 resize: "vertical",
               }}
@@ -298,7 +298,7 @@ export default function TambahSoal({
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <label style={{ fontSize: "12px", fontWeight: 600, color: "#475569" }}>
+            <label style={{ fontSize: "12px", fontWeight: 600, color: "#0f172a"}}>
               Opsi jawaban — pilih satu sebagai kunci
             </label>
 
@@ -324,7 +324,7 @@ export default function TambahSoal({
                       height: "28px",
                       borderRadius: "6px",
                       backgroundColor: terpilih ? "#dbeafe" : "#f1f5f9",
-                      color: terpilih ? "#1d4ed8" : "#334155",
+                      color: "#0f172a",
                       fontWeight: 700,
                       fontSize: "12px",
                       display: "grid",
@@ -345,7 +345,7 @@ export default function TambahSoal({
                       borderRadius: "8px",
                       border: terpilih ? "1px solid #3b82f6" : "1px solid #cbd5e1",
                       backgroundColor: "#ffffff",
-                      color: "#0f172a",
+                      color: "#f8fafc",
                       fontSize: "13px",
                     }}
                   />
@@ -355,7 +355,7 @@ export default function TambahSoal({
           </div>
 
           <div>
-            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#475569", marginBottom: "6px" }}>
+            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#0f172a", marginBottom: "6px" }}>
               Pembahasan (tampil setelah jawaban dibuka)
             </label>
             <textarea
@@ -369,7 +369,7 @@ export default function TambahSoal({
                 borderRadius: "8px",
                 border: "1px solid #cbd5e1",
                 backgroundColor: "#ffffff",
-                color: "#0f172a",
+                color: "#f8fafc",
                 fontSize: "13px",
                 resize: "vertical",
               }}
@@ -404,7 +404,7 @@ export default function TambahSoal({
             type="submit"
             style={{
               backgroundColor: "#4f46e5",
-              color: "#ffffff",
+              color: "#0f172a",
               border: "none",
               borderRadius: "8px",
               padding: "10px 20px",

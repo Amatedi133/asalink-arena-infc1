@@ -125,7 +125,7 @@ export default function LobbySmartboard({
       style={{
         minHeight: "100vh",
         backgroundColor: "#060a18",
-        color: "#f8fafc",
+        color: "#0f172a",
         fontFamily: "Inter, system-ui, -apple-system, sans-serif",
         padding: "24px 32px",
         boxSizing: "border-box",
@@ -150,7 +150,7 @@ export default function LobbySmartboard({
               height: "26px",
               borderRadius: "6px",
               backgroundColor: "#2563eb",
-              color: "#ffffff",
+              color: "#0f172a",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -160,7 +160,7 @@ export default function LobbySmartboard({
           >
             A
           </span>
-          <strong style={{ fontSize: "14px", fontWeight: 700, color: "#f8fafc" }}>
+          <strong style={{ fontSize: "14px", fontWeight: 700, color: "#0f172a"}}>
             ASALink Arena
           </strong>
         </div>
@@ -180,7 +180,7 @@ export default function LobbySmartboard({
                       borderRadius: "8px",
                       border: "1px solid #2563eb",
                       backgroundColor: "#1d4ed8",
-                      color: "#ffffff",
+                      color: "#0f172a",
                       fontSize: "11.5px",
                       fontWeight: 700,
                       cursor: "pointer",
@@ -198,7 +198,7 @@ export default function LobbySmartboard({
                       borderRadius: "8px",
                       border: "1px solid #cbd5e1",
                       backgroundColor: "#ffffff",
-                      color: "#0f172a",
+                      color: "#f8fafc",
                       fontSize: "11.5px",
                       fontWeight: 700,
                       cursor: "pointer",
@@ -254,7 +254,7 @@ export default function LobbySmartboard({
               margin: "0 0 6px",
               fontSize: "26px",
               fontWeight: 700,
-              color: "#ffffff",
+              color: "#0f172a",
             }}
           >
             Selamat datang, siap main?
@@ -326,7 +326,7 @@ export default function LobbySmartboard({
                         style={{
                           fontSize: "15px",
                           fontWeight: 700,
-                          color: "#ffffff",
+                          color: "#0f172a",
                           marginBottom: "3px",
                         }}
                       >
@@ -346,7 +346,7 @@ export default function LobbySmartboard({
                       borderRadius: "7px",
                       border: "none",
                       backgroundColor: "#f97316",
-                      color: "#111827",
+                      color: "#f8fafc",
                       fontWeight: 700,
                       fontSize: "12px",
                       cursor: "pointer",
@@ -378,7 +378,7 @@ export default function LobbySmartboard({
                 style={{
                   fontSize: "20px",
                   fontWeight: 800,
-                  color: "#ffffff",
+                  color: "#0f172a",
                   marginBottom: "4px",
                 }}
               >
@@ -420,7 +420,7 @@ export default function LobbySmartboard({
                 style={{
                   fontSize: "12px",
                   fontWeight: 700,
-                  color: "#f8fafc",
+                  color: "#0f172a",
                   marginBottom: "12px",
                 }}
               >
