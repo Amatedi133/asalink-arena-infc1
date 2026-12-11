@@ -201,8 +201,8 @@ export default function Dashboard({
                 type="button"
                 onClick={() => navigate("preview-kuis")}
                 style={{
-                  backgroundColor: "#e2e8f0",
-                  color: "#0f172a",
+                  backgroundColor: "#2563eb",
+                  color: "#ffffff",
                   border: "none",
                   borderRadius: "10px",
                   padding: "10px 18px",
