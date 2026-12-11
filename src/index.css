@@ -109,28 +109,29 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
-/* === ASALINK FINAL LOCK === */
-main h1,
-main h2,
-main h3,
-main h4,
-main p,
-main span,
-main strong,
-main div {
-  opacity: 1 !important;
-}
-
-main h2 {
-  color: #0f172a !important;
-}
-
-main button {
+/* === ASALINK ROOT CONTRAST === */
+#root h1,
+#root h2,
+#root h3,
+#root h4,
+#root h5,
+#root h6,
+#root p,
+#root span,
+#root strong,
+#root label,
+#root div,
+#root button {
   color: #0f172a !important;
   opacity: 1 !important;
 }
 
-main button[type="button"]:first-of-type {
-  background-color: #2563eb !important;
+#root button[style*="#2563eb"],
+#root button[style*="#1d4ed8"],
+#root button[style*="#16a34a"],
+#root button[style*="37, 99, 235"],
+#root button[style*="29, 78, 216"],
+#root button[style*="22, 163, 74"],
+#root div[style*="background-color: rgb(59, 130, 246)"] {
   color: #ffffff !important;
 }
