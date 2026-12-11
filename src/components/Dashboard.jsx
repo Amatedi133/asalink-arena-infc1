@@ -201,8 +201,8 @@ export default function Dashboard({
                 type="button"
                 onClick={() => navigate("preview-kuis")}
                 style={{
-                  backgroundColor: "#2563eb",
-                  color: "#ffffff",
+                  backgroundColor: "#e2e8f0",
+                  color: "#0f172a",
                   border: "none",
                   borderRadius: "10px",
                   padding: "10px 18px",
@@ -278,7 +278,7 @@ export default function Dashboard({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontWeight: 700, fontSize: "15px" }}>Total soal</span>
+              <span style={{ fontWeight: 700, fontSize: "15px", color: "#0f172a" }}>Total soal</span>
               <span style={{ backgroundColor: "#ffedd5", color: "#c2410c", padding: "4px 8px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}>≡</span>
             </div>
             <div style={{ fontSize: "24px", fontWeight: 800, marginTop: "10px" }}>
@@ -300,7 +300,7 @@ export default function Dashboard({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontWeight: 700, fontSize: "15px" }}>Sesi siap</span>
+              <span style={{ fontWeight: 700, fontSize: "15px", color: "#0f172a" }}>Sesi siap</span>
               <span style={{ backgroundColor: "#dcfce7", color: "#15803d", padding: "4px 8px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}>✓</span>
             </div>
             <div style={{ fontSize: "24px", fontWeight: 800, marginTop: "10px" }}>
@@ -322,7 +322,7 @@ export default function Dashboard({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontWeight: 700, fontSize: "15px" }}>Evaluasi kelas</span>
+              <span style={{ fontWeight: 700, fontSize: "15px", color: "#0f172a" }}>Evaluasi kelas</span>
               <span style={{ backgroundColor: "#e0e7ff", color: "#3730a3", padding: "4px 8px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}>★</span>
             </div>
             <div style={{ fontSize: "24px", fontWeight: 800, marginTop: "10px" }}>
@@ -529,7 +529,7 @@ export default function Dashboard({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <strong style={{ fontSize: "15px" }}>Notifikasi</strong>
+            <strong style={{ fontSize: "15px", color: "#0f172a" }}>Notifikasi</strong>
             <span style={{ color: "#2563eb", fontSize: "12px", fontWeight: 600 }}>•</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
