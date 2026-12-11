@@ -1,21 +1,62 @@
-﻿import React, { useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 
 const API_BASE =
   import.meta.env?.VITE_API_URL || "http://localhost/asalink-arena-infc1/api";
 
+function generateRoomCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let left = "";
+  let right = "";
+  for (let i = 0; i < 3; i += 1) {
+    left += chars[Math.floor(Math.random() * chars.length)];
+    right += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return `${left}-${right}`;
+}
+
 // ==========================================
-// KOMPONEN LOGIN SMARTBOARD (ASALINK ARENA)
+// KOMPONEN LOGIN SMARTBOARD GURU
 // ==========================================
-export default function Login({ onLoginSuccess, ruangKelas = "Smartboard · Ruang Kelas" }) {
+export default function Login({
+  onLogin,
+  onLoginSuccess,
+  ruangKelas = "Smartboard · [Nama Ruang Kelas]",
+}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [keluarOtomatis, setKeluarOtomatis] = useState(true);
-  const [kodeRoom] = useState("K7Q-29D");
+  const [kodePairing, setKodePairing] = useState("K7Q-29D");
+  const [detikTersisa, setDetikTersisa] = useState(60);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   // ==========================================
-  // HANDLER SUBMIT LOGIN GURU
+  // HITUNG MUNDUR KODE SMARTBOARD (60 DETIK)
+  // ==========================================
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setDetikTersisa((prev) => {
+        if (prev <= 1) {
+          setKodePairing(generateRoomCode());
+          return 60;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleLoginSelesai = (userData) => {
+    if (typeof onLoginSuccess === "function") {
+      onLoginSuccess(userData);
+    }
+    if (typeof onLogin === "function") {
+      onLogin(userData);
+    }
+  };
+
+  // ==========================================
+  // SUBMIT FORM LOGIN GURU
   // ==========================================
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -38,25 +79,23 @@ export default function Login({ onLoginSuccess, ruangKelas = "Smartboard · Ruan
         (g) => String(g.email || "").toLowerCase() === email.trim().toLowerCase()
       );
 
-      const userData = cocok || {
-        id: 1,
-        nama: email.split("@")[0] || "Guru",
-        email: email.trim(),
-        role: "guru",
-      };
-
-      if (typeof onLoginSuccess === "function") {
-        onLoginSuccess(userData);
-      }
-    } catch {
-      if (typeof onLoginSuccess === "function") {
-        onLoginSuccess({
+      handleLoginSelesai(
+        cocok || {
           id: 1,
           nama: email.split("@")[0] || "Guru",
           email: email.trim(),
           role: "guru",
-        });
-      }
+          autoLogout30Min: keluarOtomatis,
+        }
+      );
+    } catch {
+      handleLoginSelesai({
+        id: 1,
+        nama: email.split("@")[0] || "Guru",
+        email: email.trim(),
+        role: "guru",
+        autoLogout30Min: keluarOtomatis,
+      });
     } finally {
       setLoading(false);
     }
@@ -66,17 +105,17 @@ export default function Login({ onLoginSuccess, ruangKelas = "Smartboard · Ruan
     <div
       style={{
         minHeight: "100vh",
-        backgroundColor: "#070b19",
+        backgroundColor: "#060a18",
         color: "#f8fafc",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        padding: "24px",
+        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        padding: "28px 32px",
         boxSizing: "border-box",
       }}
     >
       {/* TOP BAR */}
       <header
         style={{
-          maxWidth: "1120px",
+          maxWidth: "1140px",
           margin: "0 auto 24px",
           display: "flex",
           justifyContent: "space-between",
@@ -87,21 +126,21 @@ export default function Login({ onLoginSuccess, ruangKelas = "Smartboard · Ruan
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <span
             style={{
-              width: "28px",
-              height: "28px",
-              borderRadius: "7px",
+              width: "26px",
+              height: "26px",
+              borderRadius: "6px",
               backgroundColor: "#2563eb",
               color: "#ffffff",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
               fontWeight: 800,
-              fontSize: "14px",
+              fontSize: "13px",
             }}
           >
             A
           </span>
-          <strong style={{ fontSize: "15px", letterSpacing: "0.2px" }}>
+          <strong style={{ fontSize: "14px", fontWeight: 700, color: "#f8fafc" }}>
             ASALink Arena
           </strong>
         </div>
@@ -109,18 +148,8 @@ export default function Login({ onLoginSuccess, ruangKelas = "Smartboard · Ruan
         <div style={{ fontSize: "12px", color: "#94a3b8" }}>{ruangKelas}</div>
       </header>
 
-      {/* KARTU UTAMA LOGIN */}
-      <main
-        style={{
-          maxWidth: "1120px",
-          margin: "0 auto",
-          backgroundColor: "#0e152b",
-          border: "1px solid #1e293b",
-          borderRadius: "16px",
-          padding: "28px",
-          boxShadow: "0 20px 50px rgba(0, 0, 0, 0.45)",
-        }}
-      >
+      {/* KONTEN UTAMA */}
+      <main style={{ maxWidth: "1140px", margin: "0 auto" }}>
         <h1
           style={{
             margin: "0 0 22px",
@@ -135,215 +164,255 @@ export default function Login({ onLoginSuccess, ruangKelas = "Smartboard · Ruan
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: "20px",
+            gridTemplateColumns: "minmax(340px, 1.35fr) minmax(300px, 1fr)",
+            gap: "24px",
             alignItems: "stretch",
           }}
         >
-          {/* PANEL KIRI: PINDAI QR / KODE ROOM */}
+          {/* PANEL KIRI: PINDAI QR & KODE PAIRING */}
           <section
             style={{
-              backgroundColor: "#092b6b",
-              border: "1px solid #2563eb",
-              borderRadius: "14px",
-              padding: "24px",
+              backgroundColor: "#0c1438",
+              border: "1px solid #1b2a6b",
+              borderRadius: "16px",
+              padding: "32px 28px",
               display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
               alignItems: "center",
-              textAlign: "center",
+              gap: "28px",
+              flexWrap: "wrap",
             }}
           >
-            <span style={{ fontSize: "12px", color: "#93c5fd", marginBottom: "6px" }}>
-              Disarankan
-            </span>
-            <h2 style={{ margin: "0 0 18px", fontSize: "20px", fontWeight: 700 }}>
-              Pindai dari HP atau laptop
-            </h2>
-
-            {/* ILUSTRASI QR SEDERHANA */}
             <div
               style={{
-                width: "118px",
-                height: "118px",
+                width: "152px",
+                height: "152px",
                 backgroundColor: "#ffffff",
-                borderRadius: "12px",
-                padding: "10px",
+                borderRadius: "14px",
+                padding: "14px",
+                boxSizing: "border-box",
                 display: "grid",
                 gridTemplateColumns: "repeat(3, 1fr)",
-                gap: "6px",
-                marginBottom: "16px",
+                gap: "8px",
+                flexShrink: 0,
               }}
             >
-              <div style={{ border: "8px solid #090d1e", borderRadius: "4px" }} />
-              <div style={{ backgroundColor: "#090d1e", borderRadius: "3px" }} />
-              <div style={{ border: "8px solid #090d1e", borderRadius: "4px" }} />
-              <div style={{ backgroundColor: "#090d1e", borderRadius: "3px" }} />
-              <div style={{ border: "6px solid #090d1e", borderRadius: "3px" }} />
-              <div style={{ backgroundColor: "#090d1e", borderRadius: "3px" }} />
-              <div style={{ border: "8px solid #090d1e", borderRadius: "4px" }} />
-              <div style={{ backgroundColor: "#090d1e", borderRadius: "3px" }} />
-              <div style={{ backgroundColor: "#090d1e", borderRadius: "3px" }} />
+              <div style={{ border: "9px solid #090e24", borderRadius: "5px" }} />
+              <div style={{ backgroundColor: "#090e24", borderRadius: "4px" }} />
+              <div style={{ border: "9px solid #090e24", borderRadius: "5px" }} />
+              <div style={{ backgroundColor: "#090e24", borderRadius: "4px" }} />
+              <div style={{ border: "7px solid #090e24", borderRadius: "4px" }} />
+              <div style={{ backgroundColor: "#090e24", borderRadius: "4px" }} />
+              <div style={{ border: "9px solid #090e24", borderRadius: "5px" }} />
+              <div style={{ backgroundColor: "#090e24", borderRadius: "4px" }} />
+              <div style={{ backgroundColor: "#090e24", borderRadius: "4px" }} />
             </div>
 
-            <p
-              style={{
-                margin: "0 0 14px",
-                fontSize: "12px",
-                lineHeight: 1.5,
-                color: "#dbeafe",
-                maxWidth: "300px",
-              }}
-            >
-              Buka dashboard guru, pilih Hubungkan smartboard, lalu pindai kode
-              ini. Kata sandi tidak perlu diketik di layar kelas.
-            </p>
-
-            <div style={{ fontSize: "12px", color: "#bfdbfe" }}>
-              Atau masukkan kode{" "}
-              <strong
+            <div style={{ flex: 1, minWidth: "220px" }}>
+              <div
                 style={{
-                  fontSize: "18px",
-                  color: "#ffffff",
-                  letterSpacing: "1.5px",
-                  marginLeft: "4px",
+                  fontSize: "11px",
+                  fontWeight: 600,
+                  color: "#60a5fa",
+                  marginBottom: "6px",
                 }}
               >
-                {kodeRoom}
-              </strong>
-            </div>
-            <div style={{ fontSize: "11px", color: "#93c5fd", marginTop: "6px" }}>
-              Kode berganti setiap 60 detik
+                Disarankan
+              </div>
+              <h2
+                style={{
+                  margin: "0 0 12px",
+                  fontSize: "20px",
+                  fontWeight: 700,
+                  color: "#ffffff",
+                }}
+              >
+                Pindai dari HP atau laptop
+              </h2>
+              <p
+                style={{
+                  margin: "0 0 18px",
+                  fontSize: "12.5px",
+                  lineHeight: 1.55,
+                  color: "#cbd5e1",
+                }}
+              >
+                Buka dashboard guru, pilih{" "}
+                <strong style={{ color: "#ffffff" }}>Hubungkan smartboard</strong>,
+                lalu pindai kode ini. Kata sandi tidak perlu diketik di layar
+                kelas.
+              </p>
+
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: "10px",
+                  flexWrap: "wrap",
+                  marginBottom: "8px",
+                }}
+              >
+                <span style={{ fontSize: "12px", color: "#94a3b8" }}>
+                  Atau masukkan kode
+                </span>
+                <strong
+                  style={{
+                    fontSize: "22px",
+                    fontWeight: 800,
+                    letterSpacing: "2px",
+                    color: "#ffffff",
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                  }}
+                >
+                  {kodePairing}
+                </strong>
+              </div>
+
+              <div style={{ fontSize: "11px", color: "#64748b" }}>
+                Kode berganti setiap 60 detik. (Pembaruan berikut: {detikTersisa}d)
+              </div>
             </div>
           </section>
 
-          {/* PANEL KANAN: FORM EMAIL & PASSWORD */}
+          {/* PANEL KANAN: FORM MASUK DENGAN AKUN */}
           <section
             style={{
-              backgroundColor: "#131c38",
-              border: "1px solid #243256",
-              borderRadius: "14px",
-              padding: "24px",
+              backgroundColor: "#141c38",
+              border: "1px solid #232f5c",
+              borderRadius: "16px",
+              padding: "28px 26px",
               display: "flex",
               flexDirection: "column",
-              justifyContent: "center",
+              justifyContent: "space-between",
             }}
           >
-            <h2 style={{ margin: "0 0 18px", fontSize: "18px", fontWeight: 700 }}>
-              Masuk dengan akun
-            </h2>
-
-            <form onSubmit={handleSubmit} style={{ display: "grid", gap: "14px" }}>
-              <div>
-                <label
-                  style={{
-                    display: "block",
-                    fontSize: "12px",
-                    color: "#cbd5e1",
-                    marginBottom: "6px",
-                  }}
-                >
-                  Email guru
-                </label>
-                <input
-                  type="email"
-                  placeholder="nama@sekolah.sch.id"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  style={{
-                    width: "100%",
-                    padding: "10px 12px",
-                    borderRadius: "8px",
-                    border: "1px solid #334155",
-                    backgroundColor: "#0b1122",
-                    color: "#ffffff",
-                    fontSize: "14px",
-                    boxSizing: "border-box",
-                  }}
-                />
-              </div>
-
-              <div>
-                <label
-                  style={{
-                    display: "block",
-                    fontSize: "12px",
-                    color: "#cbd5e1",
-                    marginBottom: "6px",
-                  }}
-                >
-                  Kata sandi
-                </label>
-                <input
-                  type="password"
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  style={{
-                    width: "100%",
-                    padding: "10px 12px",
-                    borderRadius: "8px",
-                    border: "1px solid #334155",
-                    backgroundColor: "#0b1122",
-                    color: "#ffffff",
-                    fontSize: "14px",
-                    boxSizing: "border-box",
-                  }}
-                />
-              </div>
-
-              <label
+            <div>
+              <h2
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  fontSize: "12px",
-                  color: "#cbd5e1",
-                  cursor: "pointer",
-                }}
-              >
-                <input
-                  type="checkbox"
-                  checked={keluarOtomatis}
-                  onChange={(e) => setKeluarOtomatis(e.target.checked)}
-                />
-                <span>Keluar otomatis setelah 30 menit tidak aktif</span>
-              </label>
-
-              {errorMsg && (
-                <div
-                  style={{
-                    padding: "8px 12px",
-                    borderRadius: "8px",
-                    backgroundColor: "rgba(239, 68, 68, 0.15)",
-                    border: "1px solid rgba(239, 68, 68, 0.4)",
-                    color: "#fca5a5",
-                    fontSize: "12px",
-                  }}
-                >
-                  {errorMsg}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={loading}
-                style={{
-                  marginTop: "4px",
-                  width: "100%",
-                  padding: "11px 16px",
-                  borderRadius: "8px",
-                  border: "none",
-                  backgroundColor: loading ? "#fdba74" : "#f97316",
-                  color: "#090d1e",
+                  margin: "0 0 18px",
+                  fontSize: "17px",
                   fontWeight: 700,
-                  fontSize: "14px",
-                  cursor: loading ? "not-allowed" : "pointer",
+                  color: "#ffffff",
                 }}
               >
-                {loading ? "Memproses..." : "Masuk"}
-              </button>
-            </form>
+                Masuk dengan akun
+              </h2>
+
+              <form onSubmit={handleSubmit} style={{ display: "grid", gap: "14px" }}>
+                <div>
+                  <label
+                    style={{
+                      display: "block",
+                      fontSize: "12px",
+                      color: "#cbd5e1",
+                      marginBottom: "6px",
+                    }}
+                  >
+                    Email guru
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="nama@sekolah.sch.id"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    style={{
+                      width: "100%",
+                      padding: "10px 12px",
+                      borderRadius: "8px",
+                      border: "1px solid #2b3863",
+                      backgroundColor: "#0c1226",
+                      color: "#f8fafc",
+                      fontSize: "13.5px",
+                      boxSizing: "border-box",
+                      outline: "none",
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    style={{
+                      display: "block",
+                      fontSize: "12px",
+                      color: "#cbd5e1",
+                      marginBottom: "6px",
+                    }}
+                  >
+                    Kata sandi
+                  </label>
+                  <input
+                    type="password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    style={{
+                      width: "100%",
+                      padding: "10px 12px",
+                      borderRadius: "8px",
+                      border: "1px solid #2b3863",
+                      backgroundColor: "#0c1226",
+                      color: "#f8fafc",
+                      fontSize: "13.5px",
+                      boxSizing: "border-box",
+                      outline: "none",
+                    }}
+                  />
+                </div>
+
+                <label
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    fontSize: "12px",
+                    color: "#cbd5e1",
+                    cursor: "pointer",
+                    marginTop: "2px",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={keluarOtomatis}
+                    onChange={(e) => setKeluarOtomatis(e.target.checked)}
+                    style={{ accentColor: "#f97316", cursor: "pointer" }}
+                  />
+                  <span>Keluar otomatis setelah 30 menit tidak aktif</span>
+                </label>
+
+                {errorMsg && (
+                  <div
+                    style={{
+                      padding: "8px 12px",
+                      borderRadius: "8px",
+                      backgroundColor: "rgba(239, 68, 68, 0.15)",
+                      border: "1px solid rgba(239, 68, 68, 0.45)",
+                      color: "#fca5a5",
+                      fontSize: "12px",
+                    }}
+                  >
+                    {errorMsg}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  style={{
+                    marginTop: "10px",
+                    width: "100%",
+                    padding: "11px 16px",
+                    borderRadius: "8px",
+                    border: "none",
+                    backgroundColor: loading ? "#fdba74" : "#f97316",
+                    color: "#090d1e",
+                    fontWeight: 700,
+                    fontSize: "13.5px",
+                    cursor: loading ? "not-allowed" : "pointer",
+                  }}
+                >
+                  {loading ? "Memproses..." : "Masuk"}
+                </button>
+              </form>
+            </div>
           </section>
         </div>
       </main>
