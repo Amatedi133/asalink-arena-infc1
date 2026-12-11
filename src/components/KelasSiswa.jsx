@@ -572,7 +572,7 @@ export default function KelasSiswa() {
     <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a" }}>
       <section
         style={{
-          backgroundColor: "#ffffff",
+          backgroundcolor: "#0f172a",
           border: "1px solid #e2e8f0",
           borderRadius: "20px",
           padding: "28px",
@@ -610,7 +610,7 @@ export default function KelasSiswa() {
               style={{
                 background: "none",
                 border: "none",
-                color: "#1e40af",
+                color: "#0f172a",
                 fontWeight: 700,
                 cursor: "pointer",
                 fontSize: "12px",
@@ -639,15 +639,15 @@ export default function KelasSiswa() {
                 marginBottom: "14px",
               }}
             >
-              <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: "#0f172a" }}>
+              <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: "#0f172a"}}>
                 Kelas saya
               </h3>
               <button
                 type="button"
                 onClick={bukaModalTambahKelas}
                 style={{
-                  backgroundColor: "#2563eb",
-                  color: "#ffffff",
+                  backgroundColor: "#dc2626",
+                  color: "#0f172a",
                   border: "none",
                   borderRadius: "8px",
                   padding: "7px 12px",
@@ -676,7 +676,7 @@ export default function KelasSiswa() {
                     style={{
                       width: "100%",
                       textAlign: "left",
-                      backgroundColor: "#ffffff",
+                      backgroundcolor: "#0f172a",
                       border: isSelected ? "2px solid #2563eb" : "1px solid #e2e8f0",
                       borderRadius: "12px",
                       padding: "14px 16px",
@@ -692,16 +692,16 @@ export default function KelasSiswa() {
                         gap: "8px",
                       }}
                     >
-                      <span style={{ fontWeight: 700, fontSize: "14px", color: "#0f172a" }}>
+                      <span style={{ fontWeight: 700, fontSize: "14px", color: "#ffffff"}}>
                         {kls.nama}
                       </span>
-                      <span style={{ fontSize: "12px", color: "#64748b", fontWeight: 500 }}>
+                      <span style={{ fontSize: "12px", color: "#ffffff", fontWeight: 500 }}>
                         {countDisplay} siswa
                       </span>
                     </div>
-                    <div style={{ marginTop: "6px", fontSize: "11px", color: "#64748b" }}>
+                    <div style={{ marginTop: "6px", fontSize: "11px", color: "#ffffff"}}>
                       Kode bergabung:{" "}
-                      <strong style={{ color: "#0f172a", fontWeight: 700 }}>{kls.kode}</strong>
+                      <strong style={{ color: "#ffffff", fontWeight: 700 }}>{kls.kode}</strong>
                     </div>
                   </button>
                 );
@@ -713,7 +713,7 @@ export default function KelasSiswa() {
           {activeKelas && (
             <div
               style={{
-                backgroundColor: "#ffffff",
+                backgroundcolor: "#0f172a",
                 border: "1px solid #e2e8f0",
                 borderRadius: "16px",
                 padding: "22px",
@@ -730,13 +730,13 @@ export default function KelasSiswa() {
                 }}
               >
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "20px", fontWeight: 700, color: "#0f172a" }}>
+                  <h3 style={{ margin: 0, fontSize: "20px", fontWeight: 700, color: "#ffffff"}}>
                     {activeKelas.nama}
                   </h3>
-                  <p style={{ margin: "4px 0 0", fontSize: "12px", color: "#64748b" }}>
+                  <p style={{ margin: "4px 0 0", fontSize: "12px", color: "#ffffff"}}>
                     {activeKelas.mapel || "Matematika"} ({activeKelas.tahunAjaran || "2026/2027"}) ·{" "}
                     {jumlahAnggotaKelas} siswa · kode bergabung{" "}
-                    <strong style={{ color: "#0f172a" }}>{activeKelas.kode}</strong> (ditampilkan{" "}
+                    <strong style={{ color: "#ffffff"}}>{activeKelas.kode}</strong> (ditampilkan{" "}
                     {activeKelas.siswa.length} siswa)
                   </p>
                 </div>
@@ -746,8 +746,8 @@ export default function KelasSiswa() {
                     type="button"
                     onClick={bukaModalEditKelas}
                     style={{
-                      backgroundColor: "#ffffff",
-                      color: "#334155",
+                      backgroundcolor: "#0f172a",
+                      color: "#ffffff",
                       border: "1px solid #cbd5e1",
                       borderRadius: "8px",
                       padding: "7px 12px",
@@ -762,8 +762,8 @@ export default function KelasSiswa() {
                     type="button"
                     onClick={() => setShowCsvBox((prev) => !prev)}
                     style={{
-                      backgroundColor: "#ffffff",
-                      color: "#334155",
+                      backgroundcolor: "#0f172a",
+                      color: "#0f172a",
                       border: "1px solid #cbd5e1",
                       borderRadius: "8px",
                       padding: "7px 12px",
@@ -778,8 +778,8 @@ export default function KelasSiswa() {
                     type="button"
                     onClick={handleBagiTimAcak}
                     style={{
-                      backgroundColor: "#ffffff",
-                      color: "#334155",
+                      backgroundcolor: "#0f172a",
+                      color: "#0f172a",
                       border: "1px solid #cbd5e1",
                       borderRadius: "8px",
                       padding: "7px 12px",
@@ -794,8 +794,8 @@ export default function KelasSiswa() {
                     type="button"
                     onClick={bukaModalTambahSiswa}
                     style={{
-                      backgroundColor: "#2563eb",
-                      color: "#ffffff",
+                      backgroundColor: "#dc2626",
+                      color: "#0f172a",
                       border: "none",
                       borderRadius: "8px",
                       padding: "7px 14px",
@@ -813,7 +813,7 @@ export default function KelasSiswa() {
                 <form
                   onSubmit={handleImportCsv}
                   style={{
-                    backgroundColor: "#f8fafc",
+                    backgroundcolor: "#0f172a",
                     border: "1px solid #e2e8f0",
                     borderRadius: "12px",
                     padding: "14px",
@@ -842,7 +842,7 @@ export default function KelasSiswa() {
                       type="button"
                       onClick={() => setShowCsvBox(false)}
                       style={{
-                        backgroundColor: "#ffffff",
+                        backgroundcolor: "#0f172a",
                         border: "1px solid #cbd5e1",
                         borderRadius: "6px",
                         padding: "6px 10px",
@@ -855,8 +855,8 @@ export default function KelasSiswa() {
                     <button
                       type="submit"
                       style={{
-                        backgroundColor: "#2563eb",
-                        color: "#ffffff",
+                        backgroundColor: "#dc2626",
+                        color: "#0f172a",
                         border: "none",
                         borderRadius: "6px",
                         padding: "6px 12px",
@@ -884,7 +884,7 @@ export default function KelasSiswa() {
                       style={{
                         textAlign: "left",
                         borderBottom: "1px solid #e2e8f0",
-                        color: "#64748b",
+                        color: "#0f172a",
                         fontSize: "12px",
                       }}
                     >
@@ -904,7 +904,7 @@ export default function KelasSiswa() {
                           style={{
                             padding: "24px 8px",
                             textAlign: "center",
-                            color: "#64748b",
+                            color: "#0f172a",
                             fontSize: "13px",
                           }}
                         >
@@ -924,11 +924,11 @@ export default function KelasSiswa() {
                               borderBottom: "1px solid #f1f5f9",
                             }}
                           >
-                            <td style={{ padding: "12px 8px", color: "#64748b" }}>{idx + 1}</td>
-                            <td style={{ padding: "12px 8px", fontWeight: 700, color: "#0f172a" }}>
+                            <td style={{ padding: "12px 8px", color: "#0f172a"}}>{idx + 1}</td>
+                            <td style={{ padding: "12px 8px", fontWeight: 700, color: "#0f172a"}}>
                               {s.nama}
                             </td>
-                            <td style={{ padding: "12px 8px", color: "#475569" }}>{s.nis}</td>
+                            <td style={{ padding: "12px 8px", color: "#0f172a"}}>{s.nis}</td>
                             <td style={{ padding: "12px 8px" }}>
                               <span
                                 style={{
@@ -948,7 +948,7 @@ export default function KelasSiswa() {
                                 padding: "12px 8px",
                                 fontSize: "12px",
                                 fontWeight: 600,
-                                color: isAktif ? "#15803d" : "#c2410c",
+                                color: "#0f172a",
                               }}
                             >
                               {s.akun}
@@ -965,8 +965,8 @@ export default function KelasSiswa() {
                                   type="button"
                                   onClick={() => bukaModalEditSiswa(s)}
                                   style={{
-                                    backgroundColor: "#ffffff",
-                                    color: "#334155",
+                                    backgroundcolor: "#0f172a",
+                                    color: "#0f172a",
                                     border: "1px solid #cbd5e1",
                                     borderRadius: "6px",
                                     padding: "4px 10px",
@@ -981,8 +981,8 @@ export default function KelasSiswa() {
                                   type="button"
                                   onClick={() => handleHapusSiswa(s.id)}
                                   style={{
-                                    backgroundColor: "#fef2f2",
-                                    color: "#dc2626",
+                                    backgroundColor: "#dc2626",
+                                    color: "#ffffff",
                                     border: "1px solid #fecaca",
                                     borderRadius: "6px",
                                     padding: "4px 10px",
@@ -1025,7 +1025,7 @@ export default function KelasSiswa() {
             style={{
               width: "100%",
               maxWidth: "420px",
-              backgroundColor: "#ffffff",
+              backgroundcolor: "#0f172a",
               borderRadius: "16px",
               padding: "22px",
               border: "1px solid #e2e8f0",
@@ -1121,7 +1121,7 @@ export default function KelasSiswa() {
                 type="button"
                 onClick={() => setShowKelasModal(false)}
                 style={{
-                  backgroundColor: "#ffffff",
+                  backgroundcolor: "#0f172a",
                   border: "1px solid #cbd5e1",
                   borderRadius: "8px",
                   padding: "8px 14px",
@@ -1136,7 +1136,7 @@ export default function KelasSiswa() {
                 type="submit"
                 style={{
                   backgroundColor: "#2563eb",
-                  color: "#ffffff",
+                  color: "#0f172a",
                   border: "none",
                   borderRadius: "8px",
                   padding: "8px 16px",
@@ -1170,7 +1170,7 @@ export default function KelasSiswa() {
             style={{
               width: "100%",
               maxWidth: "420px",
-              backgroundColor: "#ffffff",
+              backgroundcolor: "#0f172a",
               borderRadius: "16px",
               padding: "22px",
               border: "1px solid #e2e8f0",
@@ -1236,7 +1236,7 @@ export default function KelasSiswa() {
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   fontSize: "13px",
-                  backgroundColor: "#ffffff",
+                  backgroundcolor: "#0f172a",
                 }}
               >
                 {TIM_LIST.map((t) => (
@@ -1260,7 +1260,7 @@ export default function KelasSiswa() {
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   fontSize: "13px",
-                  backgroundColor: "#ffffff",
+                  backgroundcolor: "#0f172a",
                 }}
               >
                 <option value="Aktif">Aktif</option>
@@ -1273,7 +1273,7 @@ export default function KelasSiswa() {
                 type="button"
                 onClick={() => setShowSiswaModal(false)}
                 style={{
-                  backgroundColor: "#ffffff",
+                  backgroundcolor: "#0f172a",
                   border: "1px solid #cbd5e1",
                   borderRadius: "8px",
                   padding: "8px 14px",
@@ -1288,7 +1288,7 @@ export default function KelasSiswa() {
                 type="submit"
                 style={{
                   backgroundColor: "#2563eb",
-                  color: "#ffffff",
+                  color: "#0f172a",
                   border: "none",
                   borderRadius: "8px",
                   padding: "8px 16px",
@@ -1306,3 +1306,5 @@ export default function KelasSiswa() {
     </div>
   );
 }
+
+

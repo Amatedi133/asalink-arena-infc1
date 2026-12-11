@@ -1,4 +1,4 @@
-.app-wrapper {
+﻿.app-wrapper {
   min-height: 100vh;
   background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
   color: #0f172a;
@@ -183,4 +183,89 @@
   margin-bottom: 0;
   font-weight: 600;
   color: #15803d;
+}
+/* === ASALINK FULLWIDTH OVERRIDE === */
+html,
+body,
+#root {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+main,
+main > *,
+main > section,
+main > div,
+main > div > div,
+main > div > div > div,
+main > div > div > div > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Pastikan teks di atas latar gelap terlihat jelas */
+main {
+  color: #f1f5f9 !important;
+}
+
+main h1,
+main h2,
+main h3,
+main a,
+main button:not(.btn-primary),
+main label {
+  color: #f8fafc !important;
+}
+
+/* Kembalikan teks di dalam kartu putih / terang agar tetap gelap dan terbaca */
+main [style*="background: #fff"],
+main [style*="background-color: #fff"],
+main [style*="background: #ffffff"],
+main [style*="background-color: #ffffff"],
+main [style*="background: white"],
+main [style*="background-color: white"],
+main .app-container,
+main .card-box {
+  color: #0f172a !important;
+}
+
+main [style*="background: #fff"] h1,
+main [style*="background: #fff"] h2,
+main [style*="background: #fff"] h3,
+main [style*="background: #fff"] label,
+main [style*="background-color: #fff"] h1,
+main [style*="background-color: #fff"] h2,
+main [style*="background-color: #fff"] h3,
+main [style*="background-color: #fff"] label,
+main [style*="background: #ffffff"] h1,
+main [style*="background: #ffffff"] h2,
+main [style*="background: #ffffff"] h3,
+main [style*="background: #ffffff"] label,
+main [style*="background-color: #ffffff"] h1,
+main [style*="background-color: #ffffff"] h2,
+main [style*="background-color: #ffffff"] h3,
+main [style*="background-color: #ffffff"] label,
+main .app-container h1,
+main .app-container h2,
+main .app-container h3,
+main .app-container label,
+main .card-box h1,
+main .card-box h2,
+main .card-box h3,
+main .card-box label {
+  color: #0f172a !important;
+}
+
+main input,
+main select,
+main textarea {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
 }
