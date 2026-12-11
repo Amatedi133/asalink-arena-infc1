@@ -52,7 +52,7 @@ export default function TambahSoal({
   };
 
   return (
-    <div style={{ maxWidth: "860px", margin: "0 auto", color: "#0f172a"}}>
+    <div className="tambah-soal-panel" style={{ maxWidth: "860px", margin: "0 auto", color: "#0f172a"}}>
       <div style={{ marginBottom: "10px" }}>
         <button
           type="button"
@@ -132,7 +132,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#f8fafc",
+                  color: "#0f172a",
                   fontSize: "13px",
                 }}
               >
@@ -156,7 +156,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#f8fafc",
+                  color: "#0f172a",
                   fontSize: "13px",
                 }}
               >
@@ -180,7 +180,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#f8fafc",
+                  color: "#0f172a",
                   fontSize: "13px",
                 }}
               >
@@ -203,7 +203,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#f8fafc",
+                  color: "#0f172a",
                   fontSize: "13px",
                 }}
               >
@@ -227,7 +227,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#f8fafc",
+                  color: "#0f172a",
                   fontSize: "13px",
                 }}
               >
@@ -252,7 +252,7 @@ export default function TambahSoal({
                   borderRadius: "8px",
                   border: "1px solid #cbd5e1",
                   backgroundColor: "#ffffff",
-                  color: "#f8fafc",
+                  color: "#0f172a",
                   fontSize: "13px",
                 }}
               />
@@ -290,7 +290,7 @@ export default function TambahSoal({
                 borderRadius: "8px",
                 border: "1px solid #cbd5e1",
                 backgroundColor: "#ffffff",
-                color: "#f8fafc",
+                color: "#0f172a",
                 fontSize: "13px",
                 resize: "vertical",
               }}
@@ -345,7 +345,7 @@ export default function TambahSoal({
                       borderRadius: "8px",
                       border: terpilih ? "1px solid #3b82f6" : "1px solid #cbd5e1",
                       backgroundColor: "#ffffff",
-                      color: "#f8fafc",
+                      color: "#0f172a",
                       fontSize: "13px",
                     }}
                   />
@@ -369,7 +369,7 @@ export default function TambahSoal({
                 borderRadius: "8px",
                 border: "1px solid #cbd5e1",
                 backgroundColor: "#ffffff",
-                color: "#f8fafc",
+                color: "#0f172a",
                 fontSize: "13px",
                 resize: "vertical",
               }}

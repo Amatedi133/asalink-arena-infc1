@@ -215,15 +215,6 @@ main {
   color: #f1f5f9 !important;
 }
 
-main h1,
-main h2,
-main h3,
-main a,
-main button:not(.btn-primary),
-main label {
-  color: #f8fafc !important;
-}
-
 /* Kembalikan teks di dalam kartu putih / terang agar tetap gelap dan terbaca */
 main [style*="background: #fff"],
 main [style*="background-color: #fff"],
@@ -268,4 +259,88 @@ main select,
 main textarea {
   color: #0f172a !important;
   background-color: #ffffff !important;
+}
+
+/* Kontras khusus panel dashboard pada latar terang */
+.dashboard-panel,
+.dashboard-panel h1,
+.dashboard-panel h2,
+.dashboard-panel h3,
+.dashboard-panel h4,
+.dashboard-panel p,
+.dashboard-panel strong,
+.dashboard-panel label,
+.dashboard-panel div {
+  color: #0f172a;
+}
+
+.kelas-siswa-panel,
+.kelas-siswa-panel h1,
+.kelas-siswa-panel h2,
+.kelas-siswa-panel h3,
+.kelas-siswa-panel h4,
+.kelas-siswa-panel p,
+.kelas-siswa-panel strong,
+.kelas-siswa-panel label,
+.kelas-siswa-panel td,
+.kelas-siswa-panel th,
+.kelas-siswa-panel span {
+  color: #0f172a;
+}
+
+.kelas-siswa-panel button {
+  color: #0f172a;
+}
+
+.kelas-siswa-panel button[style*="#dc2626"],
+.kelas-siswa-panel button[style*="#2563eb"] {
+  color: #ffffff;
+}
+
+.rebut-sawah-panel,
+.rebut-sawah-topbar,
+.rebut-sawah-smartboard,
+.rebut-sawah-mobile-petak,
+.rebut-sawah-mobile-soal,
+.rebut-sawah-modal {
+  color: #0f172a;
+}
+
+.rebut-sawah-smartboard,
+.rebut-sawah-mobile-petak,
+.rebut-sawah-mobile-soal,
+.rebut-sawah-modal {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.tambah-soal-panel,
+.laporan-pengaturan-panel {
+  color: #0f172a;
+}
+
+.tambah-soal-panel h1,
+.tambah-soal-panel h2,
+.tambah-soal-panel h3,
+.tambah-soal-panel p,
+.tambah-soal-panel strong,
+.tambah-soal-panel label,
+.tambah-soal-panel span,
+.laporan-pengaturan-panel h1,
+.laporan-pengaturan-panel h2,
+.laporan-pengaturan-panel h3,
+.laporan-pengaturan-panel p,
+.laporan-pengaturan-panel strong,
+.laporan-pengaturan-panel label,
+.laporan-pengaturan-panel span {
+  color: #0f172a;
+}
+
+.tambah-soal-panel input,
+.tambah-soal-panel select,
+.tambah-soal-panel textarea,
+.laporan-pengaturan-panel input,
+.laporan-pengaturan-panel select,
+.laporan-pengaturan-panel textarea {
+  color: #0f172a;
+  background-color: #ffffff;
 }

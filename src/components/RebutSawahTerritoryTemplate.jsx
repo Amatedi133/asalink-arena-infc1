@@ -282,9 +282,10 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
 
   return (
     <div
+      className="rebut-sawah-panel"
       style={{
         minHeight: "100vh",
-        backgroundColor: "#061512",
+        backgroundColor: "#f8fafc",
         color: "#0f172a",
         padding: "16px",
         display: "flex",
@@ -298,14 +299,15 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
     >
       {/* Top Bar Switcher */}
       <div
+        className="rebut-sawah-topbar"
         style={{
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
           justifyContent: "space-between",
           gap: "8px",
-          backgroundColor: "#0d2621",
-          border: "1px solid #1b433b",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           padding: "10px 14px",
           borderRadius: "12px",
           position: "relative",
@@ -333,8 +335,8 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                   cursor: "pointer",
                   fontSize: "12px",
                   fontWeight: 700,
-                  backgroundColor: aktif ? "#f97316" : "#15362f",
-                  color: "#0f172a",
+                  backgroundColor: aktif ? "#f97316" : "#e2e8f0",
+                  color: aktif ? "#ffffff" : "#0f172a",
                   pointerEvents: "auto",
                 }}
               >
@@ -350,9 +352,9 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
           style={{
             padding: "6px 12px",
             borderRadius: "8px",
-            border: "1px solid #2d5a50",
-            backgroundColor: "#10312a",
-            color: "#d1fae5",
+            border: "1px solid #cbd5e1",
+            backgroundColor: "#ffffff",
+            color: "#0f172a",
             fontSize: "12px",
             fontWeight: 700,
             cursor: "pointer",
@@ -377,9 +379,10 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
       >
         {(viewMode === "all" || viewMode === "smartboard") && (
           <div
+            className="rebut-sawah-smartboard"
             style={{
-              backgroundColor: "#0a211c",
-              border: "1px solid #1b433b",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
               borderRadius: "16px",
               padding: "16px",
               display: "flex",
@@ -403,13 +406,13 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                 >
                   Territory Grid
                 </span>
-                <span style={{ fontSize: "11px", color: "#94a3b8" }}>
+                <span style={{ fontSize: "11px", color: "#475569" }}>
                   Matematika · Bab 2 Fungsi · mode Arena
                 </span>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                <span style={{ fontSize: "11px", color: "#cbd5e1" }}>Musim tanam 4 / 12</span>
+                <span style={{ fontSize: "11px", color: "#475569" }}>Musim tanam 4 / 12</span>
                 {selectedPetak && (
                   <span
                     style={{
@@ -429,8 +432,8 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                   style={{
                     padding: "4px 10px",
                     borderRadius: "8px",
-                    backgroundColor: "#112e28",
-                    border: "1px solid #28594e",
+                    backgroundColor: "#f1f5f9",
+                    border: "1px solid #cbd5e1",
                     fontSize: "11px",
                     fontWeight: 800,
                     color: "#0f172a",
@@ -467,12 +470,12 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
 
                 <div
                   style={{
-                    backgroundColor: "#10312a",
-                    border: "1px solid #1f5449",
+                    backgroundColor: "#ecfdf5",
+                    border: "1px solid #a7f3d0",
                     borderRadius: "12px",
                     padding: "10px 12px",
                     fontSize: "11px",
-                    color: "#d1fae5",
+                    color: "#0f172a",
                     lineHeight: 1.45,
                   }}
                 >
@@ -482,8 +485,8 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
 
                 <div
                   style={{
-                    backgroundColor: "#0e2b25",
-                    border: "1px solid #1d4c42",
+                    backgroundColor: "#f8fafc",
+                    border: "1px solid #e2e8f0",
                     borderRadius: "12px",
                     padding: "12px",
                     display: "flex",
@@ -491,7 +494,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                     gap: "8px",
                   }}
                 >
-                  <div style={{ fontSize: "11.5px", fontWeight: 800, color: "#e2e8f0" }}>Hasil panen sementara</div>
+                  <div style={{ fontSize: "11.5px", fontWeight: 800, color: "#0f172a" }}>Hasil panen sementara</div>
                   {hasilPanenSementara.map((tim) => {
                     const info = TIM_INFO[tim.kode];
                     return (
@@ -524,7 +527,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                           <span style={{ fontWeight: 700, color: "#0f172a"}}>{tim.nama}</span>
                         </div>
                         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                          <span style={{ fontSize: "10.5px", color: "#94a3b8" }}>{tim.petak} petak</span>
+                          <span style={{ fontSize: "10.5px", color: "#475569" }}>{tim.petak} petak</span>
                           <strong style={{ color: "#0f172a"}}>{tim.poin}</strong>
                         </div>
                       </div>
@@ -538,9 +541,10 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
 
         {(viewMode === "all" || viewMode === "mobile_petak") && (
           <div
+            className="rebut-sawah-mobile-petak"
             style={{
-              backgroundColor: "#0a211c",
-              border: "4px solid #1e293b",
+              backgroundColor: "#ffffff",
+              border: "4px solid #cbd5e1",
               borderRadius: "24px",
               padding: "12px",
               display: "flex",
@@ -581,7 +585,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                 </span>
               </div>
 
-              <div style={{ fontSize: "10px", color: "#cbd5e1", lineHeight: 1.4 }}>
+              <div style={{ fontSize: "10px", color: "#475569", lineHeight: 1.4 }}>
                 Ketuk satu petak sawah untuk langsung membuka soal.
               </div>
 
@@ -621,9 +625,10 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
 
         {(viewMode === "all" || viewMode === "mobile_soal") && (
           <div
+            className="rebut-sawah-mobile-soal"
             style={{
-              backgroundColor: "#0c1528",
-              border: "4px solid #1e293b",
+              backgroundColor: "#ffffff",
+              border: "4px solid #cbd5e1",
               borderRadius: "24px",
               padding: "12px",
               display: "flex",
@@ -635,7 +640,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
           >
             <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "9.5px" }}>
-                <span style={{ color: "#94a3b8" }}>
+                <span style={{ color: "#475569" }}>
                   Tim Komering · petak {selectedPetak ? `${selectedPetak.row + 1}-${selectedPetak.col + 1}` : "1-3"} ·{" "}
                   {selectedPetak ? `${selectedPetak.nilai} poin` : "200 poin"}
                 </span>
@@ -644,8 +649,8 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
 
               <div
                 style={{
-                  backgroundColor: "#162238",
-                  border: "1px solid #263859",
+                  backgroundColor: "#f1f5f9",
+                  border: "1px solid #cbd5e1",
                   borderRadius: "12px",
                   padding: "11px",
                   fontSize: "12px",
@@ -657,7 +662,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                 {soalAktif.pertanyaan}
               </div>
 
-              <div style={{ fontSize: "9.5px", color: "#94a3b8" }}>
+              <div style={{ fontSize: "9.5px", color: "#475569" }}>
                 Pilih jawabanmu. Suara tim terlihat oleh semua anggota.
               </div>
 
@@ -725,7 +730,7 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-              <div style={{ fontSize: "9px", color: "#94a3b8", textAlign: "center", lineHeight: 1.35 }}>
+              <div style={{ fontSize: "9px", color: "#475569", textAlign: "center", lineHeight: 1.35 }}>
                 Kapten mengirim jawaban akhir tim. Jawaban dengan suara terbanyak ditandai sebagai saran.
               </div>
               <button
@@ -765,11 +770,12 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
           }}
         >
           <div
+            className="rebut-sawah-modal"
             style={{
               width: "100%",
               maxWidth: "460px",
-              backgroundColor: "#0d2238",
-              border: "1px solid #294666",
+              backgroundColor: "#ffffff",
+              border: "1px solid #cbd5e1",
               borderRadius: "18px",
               padding: "18px",
               display: "flex",
@@ -794,9 +800,9 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
                 style={{
                   padding: "5px 10px",
                   borderRadius: "8px",
-                  border: "1px solid #334155",
-                  backgroundColor: "#1e293b",
-                  color: "#e2e8f0",
+                  border: "1px solid #cbd5e1",
+                  backgroundColor: "#f1f5f9",
+                  color: "#0f172a",
                   fontSize: "11px",
                   fontWeight: 700,
                   cursor: "pointer",
@@ -808,8 +814,8 @@ export default function RebutSawahTerritoryTemplate({ onKembali }) {
 
             <div
               style={{
-                backgroundColor: "#162942",
-                border: "1px solid #2b486b",
+                backgroundColor: "#f1f5f9",
+                border: "1px solid #cbd5e1",
                 borderRadius: "12px",
                 padding: "12px",
                 fontSize: "13px",

@@ -160,6 +160,7 @@ export default function Dashboard({
 
   return (
     <div
+      className="dashboard-panel"
       style={{
         display: "grid",
         gridTemplateColumns: "minmax(0, 1.75fr) minmax(270px, 1fr)",
@@ -449,7 +450,7 @@ export default function Dashboard({
               type="submit"
               style={{
                 backgroundColor: "#2563eb",
-                color: "#0f172a",
+                color: "#ffffff",
                 border: "none",
                 borderRadius: "8px",
                 padding: "8px 14px",
@@ -644,7 +645,7 @@ export default function Dashboard({
                   }
                   style={{
                     backgroundColor: ajakanStatus[item.id] ? "#16a34a" : "#2563eb",
-                    color: "#0f172a",
+                    color: "#ffffff",
                     border: "none",
                     borderRadius: "6px",
                     padding: "5px 10px",

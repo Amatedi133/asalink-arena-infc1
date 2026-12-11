@@ -169,9 +169,10 @@ export default function MobileLatihanPeringkatTemplate({
   // ==========================================
   return (
     <div
+      className="latihan-peringkat-panel"
       style={{
         minHeight: "100vh",
-        backgroundColor: "#0f172a",
+        backgroundColor: "#f8fafc",
         color: "#0f172a",
         padding: "16px",
         display: "flex",
@@ -191,7 +192,8 @@ export default function MobileLatihanPeringkatTemplate({
           alignItems: "center",
           justifyContent: "space-between",
           gap: "8px",
-          backgroundColor: "#1e293b",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           padding: "10px 14px",
           borderRadius: "12px",
         }}
@@ -216,8 +218,8 @@ export default function MobileLatihanPeringkatTemplate({
                   cursor: "pointer",
                   fontSize: "12px",
                   fontWeight: 700,
-                  backgroundColor: aktif ? "#2563eb" : "#334155",
-                  color: "#0f172a",
+                  backgroundColor: aktif ? "#2563eb" : "#e2e8f0",
+                  color: aktif ? "#ffffff" : "#0f172a",
                 }}
               >
                 {tab.label}
@@ -233,9 +235,9 @@ export default function MobileLatihanPeringkatTemplate({
             style={{
               padding: "6px 12px",
               borderRadius: "8px",
-              border: "1px solid #475569",
+              border: "1px solid #cbd5e1",
               backgroundColor: "transparent",
-              color: "#e2e8f0",
+              color: "#0f172a",
               fontSize: "12px",
               fontWeight: 600,
               cursor: "pointer",
@@ -287,8 +289,8 @@ export default function MobileLatihanPeringkatTemplate({
                       padding: "6px 12px",
                       borderRadius: "999px",
                       border: isSel ? "none" : "1px solid #e2e8f0",
-                      backgroundColor: isSel ? "#0f172a" : "#ffffff",
-                      color: "#0f172a",
+                      backgroundColor: isSel ? "#2563eb" : "#ffffff",
+                      color: isSel ? "#ffffff" : "#0f172a",
                       fontSize: "11px",
                       fontWeight: 700,
                       cursor: "pointer",
@@ -661,7 +663,7 @@ export default function MobileLatihanPeringkatTemplate({
                   borderRadius: "8px",
                   border: "1px solid #e2e8f0",
                   backgroundColor: "#ffffff",
-                  color: "#f8fafc",
+                  color: "#0f172a",
                   fontWeight: 700,
                   cursor: "pointer",
                 }}

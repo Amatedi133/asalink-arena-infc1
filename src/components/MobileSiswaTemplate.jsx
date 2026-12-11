@@ -112,9 +112,10 @@ export default function MobileSiswaTemplate({
 
   return (
     <div
+      className="mobile-siswa-panel"
       style={{
         minHeight: "100vh",
-        backgroundColor: "#060a18",
+        backgroundColor: "#f8fafc",
         color: "#0f172a",
         fontFamily: "Inter, system-ui, -apple-system, sans-serif",
         padding: "20px 24px",
@@ -137,7 +138,7 @@ export default function MobileSiswaTemplate({
           <div style={{ fontSize: "15px", fontWeight: 700, color: "#0f172a"}}>
             Pemrograman Mobile — aplikasi siswa (Expo)
           </div>
-          <div style={{ fontSize: "12px", color: "#94a3b8" }}>
+          <div style={{ fontSize: "12px", color: "#475569" }}>
             Template interaktif 5 layar DOLAN &amp; ASALink Arena
           </div>
         </div>
@@ -153,9 +154,9 @@ export default function MobileSiswaTemplate({
                 style={{
                   padding: "6px 11px",
                   borderRadius: "7px",
-                  border: aktif ? "1px solid #60a5fa" : "1px solid #24315e",
-                  backgroundColor: aktif ? "#1d4ed8" : "#121933",
-                  color: "#0f172a",
+                  border: aktif ? "1px solid #60a5fa" : "1px solid #cbd5e1",
+                  backgroundColor: aktif ? "#1d4ed8" : "#ffffff",
+                  color: aktif ? "#ffffff" : "#0f172a",
                   fontSize: "11.5px",
                   fontWeight: 600,
                   cursor: "pointer",
@@ -173,9 +174,9 @@ export default function MobileSiswaTemplate({
               style={{
                 padding: "6px 11px",
                 borderRadius: "7px",
-                border: "1px solid #334155",
-                backgroundColor: "#0d142c",
-                color: "#cbd5e1",
+                border: "1px solid #cbd5e1",
+                backgroundColor: "#ffffff",
+                color: "#0f172a",
                 fontSize: "11.5px",
                 fontWeight: 600,
                 cursor: "pointer",
@@ -196,8 +197,8 @@ export default function MobileSiswaTemplate({
             borderRadius: "28px",
             overflow: "hidden",
             border: "6px solid #1e293b",
-            boxShadow: "0 20px 50px rgba(0, 0, 0, 0.55)",
-            backgroundColor: activeScreen === "home" ? "#f8fafc" : "#0b1128",
+            boxShadow: "0 12px 32px rgba(15, 23, 42, 0.16)",
+            backgroundColor: "#f8fafc",
             color: "#0f172a",
             display: "flex",
             flexDirection: "column",
@@ -747,8 +748,8 @@ export default function MobileSiswaTemplate({
 
               <div
                 style={{
-                  backgroundColor: "#141d3d",
-                  border: "1px solid #253260",
+                  backgroundColor: "#f1f5f9",
+                  border: "1px solid #cbd5e1",
                   borderRadius: "12px",
                   padding: "16px 14px",
                 }}

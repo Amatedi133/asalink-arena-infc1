@@ -195,7 +195,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
   const laporanAktif = DATA_LAPORAN[kelasLaporan] || DATA_LAPORAN["XI IPA 2"];
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a"}}>
+    <div className="laporan-pengaturan-panel" style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a"}}>
       {/* Bar Tab Pengaturan / Laporan */}
       <div
         style={{
@@ -212,7 +212,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
             onClick={() => setActiveTab("pengaturan")}
             style={{
               backgroundColor: activeTab === "pengaturan" ? "#2563eb" : "#ffffff",
-              color: "#0f172a",
+              color: activeTab === "pengaturan" ? "#ffffff" : "#334155",
               border: activeTab === "pengaturan" ? "none" : "1px solid #cbd5e1",
               borderRadius: "8px",
               padding: "8px 14px",
@@ -323,7 +323,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                 }
                 style={{
                   backgroundColor: "#ffffff",
-                  color: "#f8fafc",
+                  color: "#0f172a",
                   border: "1px solid #cbd5e1",
                   borderRadius: "8px",
                   padding: "7px 12px",
@@ -822,7 +822,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                   onClick={() => setShowPasswordModal(true)}
                   style={{
                     backgroundColor: "#ffffff",
-                    color: "#f8fafc",
+                    color: "#0f172a",
                     border: "1px solid #cbd5e1",
                     borderRadius: "8px",
                     padding: "9px 14px",

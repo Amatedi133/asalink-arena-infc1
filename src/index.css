@@ -109,44 +109,57 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
-/* === ASALINK DASHBOARD CONTRAST FIX === */
-[class*="dashboard"],
-[class*="Dashboard"],
-section,
-article {
-  --text-dark: #0f172a;
+/* === ASALINK FINAL CLEAN CONTRAST === */
+main {
+  color: #f8fafc;
 }
 
-h2 {
+main h1,
+main h2,
+main h3,
+main h4,
+main p,
+main span,
+main strong,
+main label,
+main div {
+  opacity: 1;
+}
+
+/* Kartu / kotak putih: teks gelap jelas */
+main .app-container,
+main .app-container h1,
+main .app-container h2,
+main .app-container h3,
+main .app-container p,
+main .app-container span,
+main .app-container strong,
+main .app-container div,
+main .card-box,
+main .card-box h1,
+main .card-box h2,
+main .card-box h3,
+main .card-box p,
+main .card-box span,
+main .card-box strong,
+main .card-box div {
   color: #0f172a !important;
-  opacity: 1 !important;
 }
 
-button {
-  opacity: 1 !important;
-}
-/* === ASALINK PREVIEW KUIS CONTRAST === */
-[class*="preview"] h1,
-[class*="preview"] h2,
-[class*="preview"] h3,
-[class*="preview"] p,
-[class*="preview"] label,
-[class*="preview"] span:not(input + span) {
-  opacity: 1 !important;
+/* Tombol aksi utama di dalam kartu putih tetap kontras */
+main .app-container button[style*="#2563eb"],
+main .app-container button[style*="#1d4ed8"],
+main .app-container button[style*="#16a34a"],
+main .card-box button[style*="#2563eb"],
+main .card-box button[style*="#1d4ed8"],
+main .card-box button[style*="#16a34a"] {
+  color: #ffffff !important;
 }
 
-[class*="preview"] h1,
-[class*="preview"] h2,
-[class*="preview"] h3 {
-  color: #f8fafc !important;
-}
-
-[class*="preview"] label {
-  color: #e2e8f0 !important;
-}
-
-[class*="preview"] input {
+/* Input & select selalu putih dengan teks gelap */
+main input,
+main select,
+main textarea {
   background-color: #ffffff !important;
   color: #0f172a !important;
-  opacity: 1 !important;
 }
