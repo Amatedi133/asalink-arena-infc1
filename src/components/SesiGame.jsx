@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+﻿import { sesiGameService } from '../services/edugameService';
+import React, { useEffect, useMemo, useState } from "react";
 
 const STORAGE_SESI_KEY = "asalink_arena_sesi_list";
 
@@ -108,7 +109,7 @@ function badgeStatusStyle(st) {
     return { backgroundColor: "#e0e7ff", color: "#3730a3" };
   }
   if (st === "Selesai") {
-    return { backgroundColor: "#f1f5f9", color: "#475569" };
+    return { backgroundColor: "#f1f5f9", color: "#f8fafc" };
   }
   return { backgroundColor: "#ffedd5", color: "#c2410c" };
 }
@@ -147,7 +148,21 @@ export default function SesiGame({
     localStorage.setItem(STORAGE_SESI_KEY, JSON.stringify(sesiList));
   }, [sesiList]);
 
-  const counts = useMemo(() => {
+  
+  // paksaWarnaSesiGame: pastikan heading Sesi game / Buat sesi game tetap gelap tegas
+  React.useEffect(() => {
+    document.querySelectorAll("h1, h2, h3").forEach((el) => {
+      const t = (el.textContent || "").trim();
+      if (t === "Sesi game" || t === "Buat sesi game") {
+        el.style.setProperty("color", "#0f172a", "important");
+        el.style.setProperty("-webkit-text-fill-color", "#0f172a", "important");
+        el.style.setProperty("background", "none", "important");
+        el.style.setProperty("background-image", "none", "important");
+        el.style.setProperty("opacity", "1", "important");
+      }
+    });
+  });
+const counts = useMemo(() => {
     return {
       Semua: sesiList.length,
       Berlangsung: sesiList.filter((s) => s.status === "Berlangsung").length,
@@ -243,7 +258,7 @@ export default function SesiGame({
   if (viewMode === "form") {
     const ringkasBab = babForm.split("·")[0].trim();
     return (
-      <div style={{ maxWidth: "900px", margin: "0 auto", color: "#0f172a" }}>
+      <div style={{ maxWidth: "900px", margin: "0 auto", color: "#0f172a"}}>
         <div style={{ marginBottom: "10px" }}>
           <button
             type="button"
@@ -252,7 +267,7 @@ export default function SesiGame({
               background: "none",
               border: "none",
               padding: 0,
-              color: "#64748b",
+              color: "#0f172a",
               fontSize: "13px",
               fontWeight: 500,
               cursor: "pointer",
@@ -309,7 +324,7 @@ export default function SesiGame({
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#475569",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -324,7 +339,7 @@ export default function SesiGame({
                     borderRadius: "8px",
                     border: "1px solid #cbd5e1",
                     backgroundColor: "#ffffff",
-                    color: "#0f172a",
+                    color: "#f8fafc",
                     fontSize: "13px",
                   }}
                 >
@@ -341,7 +356,7 @@ export default function SesiGame({
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#475569",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -356,7 +371,7 @@ export default function SesiGame({
                     borderRadius: "8px",
                     border: "1px solid #cbd5e1",
                     backgroundColor: "#ffffff",
-                    color: "#0f172a",
+                    color: "#f8fafc",
                     fontSize: "13px",
                   }}
                 >
@@ -379,7 +394,7 @@ export default function SesiGame({
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#475569",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -397,7 +412,7 @@ export default function SesiGame({
                     borderRadius: "8px",
                     border: "1px solid #cbd5e1",
                     backgroundColor: "#ffffff",
-                    color: "#0f172a",
+                    color: "#f8fafc",
                     fontSize: "13px",
                   }}
                 />
@@ -464,7 +479,7 @@ export default function SesiGame({
                           marginBottom: "8px",
                         }}
                       >
-                        <strong style={{ fontSize: "15px", color: "#0f172a" }}>
+                        <strong style={{ fontSize: "15px", color: "#0f172a"}}>
                           {tpl.nama}
                         </strong>
                         <span
@@ -484,7 +499,7 @@ export default function SesiGame({
                         style={{
                           margin: 0,
                           fontSize: "12px",
-                          color: "#64748b",
+                          color: "#0f172a",
                           lineHeight: 1.5,
                         }}
                       >
@@ -547,7 +562,7 @@ export default function SesiGame({
                       borderRadius: "10px",
                       border: aktif ? "none" : "1px solid #cbd5e1",
                       backgroundColor: aktif ? "#4f46e5" : "#ffffff",
-                      color: aktif ? "#ffffff" : "#334155",
+                      color: "#0f172a",
                       fontSize: "13px",
                       fontWeight: 600,
                       cursor: "pointer",
@@ -563,7 +578,7 @@ export default function SesiGame({
           <div
             style={{
               backgroundColor: "#0f172a",
-              color: "#ffffff",
+              color: "#0f172a",
               borderRadius: "14px",
               padding: "16px 20px",
               display: "flex",
@@ -575,7 +590,7 @@ export default function SesiGame({
           >
             <div style={{ fontSize: "13px", fontWeight: 600 }}>
               Siap:{" "}
-              <span style={{ color: "#93c5fd" }}>
+              <span style={{ color: "#0f172a"}}>
                 {templateForm} · mode {modeForm} · {jumlahSoalForm || 10} soal{" "}
                 {ringkasBab}
               </span>
@@ -603,12 +618,12 @@ export default function SesiGame({
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a"}}>
       {smartboardModal && (
         <div
           style={{
             backgroundColor: "#0f172a",
-            color: "#ffffff",
+            color: "#0f172a",
             borderRadius: "16px",
             padding: "20px 24px",
             display: "flex",
@@ -619,7 +634,7 @@ export default function SesiGame({
           }}
         >
           <div>
-            <div style={{ fontSize: "12px", color: "#93c5fd", fontWeight: 700 }}>
+            <div style={{ fontSize: "12px", color: "#0f172a", fontWeight: 700 }}>
               SMARTBOARD AKTIF · KODE ROOM: #ASL-842
             </div>
             <div style={{ fontSize: "18px", fontWeight: 700, marginTop: "4px" }}>
@@ -639,7 +654,7 @@ export default function SesiGame({
               }}
               style={{
                 backgroundColor: "#10b981",
-                color: "#ffffff",
+                color: "#0f172a",
                 border: "none",
                 borderRadius: "8px",
                 padding: "8px 14px",
@@ -692,7 +707,7 @@ export default function SesiGame({
             <h2 style={{ margin: 0, fontSize: "26px", fontWeight: 700 }}>
               Sesi game
             </h2>
-            <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#64748b" }}>
+            <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#0f172a"}}>
               Sesi = kuis + template game + kelas + jadwal. Buka sesi di
               smartboard saat pelajaran dimulai.
             </p>
@@ -741,7 +756,7 @@ export default function SesiGame({
                 height: "38px",
                 borderRadius: "10px",
                 backgroundColor: "#ccfbf1",
-                color: "#0f766e",
+                color: "#0f172a",
                 fontWeight: 800,
                 display: "grid",
                 placeItems: "center",
@@ -751,7 +766,7 @@ export default function SesiGame({
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: "14px" }}>Berlangsung</div>
-              <div style={{ fontSize: "12px", color: "#64748b" }}>
+              <div style={{ fontSize: "12px", color: "#0f172a"}}>
                 Sedang dimainkan
               </div>
             </div>
@@ -774,7 +789,7 @@ export default function SesiGame({
                 height: "38px",
                 borderRadius: "10px",
                 backgroundColor: "#e0e7ff",
-                color: "#3730a3",
+                color: "#0f172a",
                 fontWeight: 800,
                 display: "grid",
                 placeItems: "center",
@@ -784,7 +799,7 @@ export default function SesiGame({
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: "14px" }}>Terjadwal</div>
-              <div style={{ fontSize: "12px", color: "#64748b" }}>
+              <div style={{ fontSize: "12px", color: "#0f172a"}}>
                 Minggu ini
               </div>
             </div>
@@ -807,7 +822,7 @@ export default function SesiGame({
                 height: "38px",
                 borderRadius: "10px",
                 backgroundColor: "#ffedd5",
-                color: "#c2410c",
+                color: "#0f172a",
                 fontWeight: 800,
                 display: "grid",
                 placeItems: "center",
@@ -817,7 +832,7 @@ export default function SesiGame({
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: "14px" }}>Draf</div>
-              <div style={{ fontSize: "12px", color: "#64748b" }}>
+              <div style={{ fontSize: "12px", color: "#0f172a"}}>
                 Belum lengkap
               </div>
             </div>
@@ -845,7 +860,7 @@ export default function SesiGame({
                     borderRadius: "999px",
                     border: aktif ? "none" : "1px solid #e2e8f0",
                     backgroundColor: aktif ? "#0f172a" : "#ffffff",
-                    color: aktif ? "#ffffff" : "#475569",
+                    color: "#0f172a",
                     fontSize: "12px",
                     fontWeight: 600,
                     cursor: "pointer",
@@ -871,7 +886,7 @@ export default function SesiGame({
                 style={{
                   textAlign: "left",
                   borderBottom: "1px solid #e2e8f0",
-                  color: "#64748b",
+                  color: "#0f172a",
                   fontSize: "12px",
                 }}
               >
@@ -894,10 +909,10 @@ export default function SesiGame({
                     style={{ borderBottom: "1px solid #f1f5f9" }}
                   >
                     <td style={{ padding: "12px 8px" }}>
-                      <div style={{ fontWeight: 700, color: "#0f172a" }}>
+                      <div style={{ fontWeight: 700, color: "#0f172a"}}>
                         {sesi.judul}
                       </div>
-                      <div style={{ fontSize: "11px", color: "#64748b" }}>
+                      <div style={{ fontSize: "11px", color: "#0f172a"}}>
                         {sesi.bab} · mode {sesi.mode}
                       </div>
                     </td>
@@ -919,12 +934,12 @@ export default function SesiGame({
                       style={{
                         padding: "12px 8px",
                         fontWeight: 600,
-                        color: "#334155",
+                        color: "#0f172a",
                       }}
                     >
                       {sesi.kelas}
                     </td>
-                    <td style={{ padding: "12px 8px", color: "#475569" }}>
+                    <td style={{ padding: "12px 8px", color: "#0f172a"}}>
                       {sesi.jadwal}
                     </td>
                     <td style={{ padding: "12px 8px" }}>
@@ -960,7 +975,7 @@ export default function SesiGame({
                             onClick={() => setSmartboardModal(sesi)}
                             style={{
                               backgroundColor: "#10b981",
-                              color: "#ffffff",
+                              color: "#0f172a",
                               border: "none",
                               borderRadius: "6px",
                               padding: "5px 10px",
@@ -996,7 +1011,7 @@ export default function SesiGame({
                             onClick={onLihatLaporan}
                             style={{
                               backgroundColor: "#eff6ff",
-                              color: "#2563eb",
+                              color: "#0f172a",
                               border: "1px solid #bfdbfe",
                               borderRadius: "6px",
                               padding: "5px 10px",
@@ -1032,7 +1047,7 @@ export default function SesiGame({
                           onClick={() => bukaFormEdit(sesi)}
                           style={{
                             backgroundColor: "#ffffff",
-                            color: "#334155",
+                            color: "#f8fafc",
                             border: "1px solid #e2e8f0",
                             borderRadius: "6px",
                             padding: "5px 8px",
@@ -1048,7 +1063,7 @@ export default function SesiGame({
                           onClick={() => handleDuplikat(sesi)}
                           style={{
                             backgroundColor: "#ffffff",
-                            color: "#334155",
+                            color: "#f8fafc",
                             border: "1px solid #e2e8f0",
                             borderRadius: "6px",
                             padding: "5px 8px",
@@ -1087,3 +1102,5 @@ export default function SesiGame({
     </div>
   );
 }
+
+

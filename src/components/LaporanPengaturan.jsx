@@ -195,7 +195,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
   const laporanAktif = DATA_LAPORAN[kelasLaporan] || DATA_LAPORAN["XI IPA 2"];
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a" }}>
+    <div className="laporan-pengaturan-panel" style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a"}}>
       {/* Bar Tab Pengaturan / Laporan */}
       <div
         style={{
@@ -246,7 +246,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
             style={{
               backgroundColor: "#eff6ff",
               border: "1px solid #bfdbfe",
-              color: "#1e40af",
+              color: "#0f172a",
               borderRadius: "8px",
               padding: "7px 12px",
               fontSize: "12px",
@@ -278,7 +278,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
       {activeTab === "pengaturan" ? (
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: "28px", fontWeight: 700, color: "#0f172a" }}>
+            <h2 style={{ margin: 0, fontSize: "28px", fontWeight: 700, color: "#0f172a"}}>
               Pengaturan
             </h2>
           </div>
@@ -296,7 +296,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
               gap: "16px",
             }}
           >
-            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a"}}>
               Profil guru
             </h3>
 
@@ -307,7 +307,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                   height: "44px",
                   borderRadius: "10px",
                   backgroundColor: "#14b8a6",
-                  color: "#ffffff",
+                  color: "#0f172a",
                   fontWeight: 800,
                   fontSize: "14px",
                   display: "grid",
@@ -323,7 +323,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                 }
                 style={{
                   backgroundColor: "#ffffff",
-                  color: "#334155",
+                  color: "#0f172a",
                   border: "1px solid #cbd5e1",
                   borderRadius: "8px",
                   padding: "7px 12px",
@@ -349,7 +349,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#334155",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -377,7 +377,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#334155",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -405,7 +405,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#334155",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -438,7 +438,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#334155",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -500,7 +500,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                 gap: "12px",
               }}
             >
-              <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+              <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a"}}>
                 Smartboard terhubung
               </h3>
               <button
@@ -586,7 +586,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                         height: "34px",
                         borderRadius: "8px",
                         backgroundColor: "#e0e7ff",
-                        color: "#2563eb",
+                        color: "#0f172a",
                         display: "grid",
                         placeItems: "center",
                         fontWeight: 700,
@@ -596,10 +596,10 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                       SB
                     </div>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: "13px", color: "#0f172a" }}>
+                      <div style={{ fontWeight: 700, fontSize: "13px", color: "#0f172a"}}>
                         {sb.nama}
                       </div>
-                      <div style={{ fontSize: "11px", color: "#64748b", marginTop: "2px" }}>
+                      <div style={{ fontSize: "11px", color: "#0f172a", marginTop: "2px" }}>
                         {sb.status}
                       </div>
                     </div>
@@ -638,7 +638,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
               gap: "16px",
             }}
           >
-            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a"}}>
               Preferensi game
             </h3>
 
@@ -655,7 +655,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#334155",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -688,7 +688,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                     display: "block",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#334155",
+                    color: "#0f172a",
                     marginBottom: "6px",
                   }}
                 >
@@ -722,7 +722,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: "13px" }}>Tampilkan pembahasan</div>
-                  <div style={{ fontSize: "11px", color: "#64748b" }}>
+                  <div style={{ fontSize: "11px", color: "#0f172a"}}>
                     Pembahasan muncul di HP siswa setelah jawaban dibuka
                   </div>
                 </div>
@@ -738,7 +738,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: "13px" }}>Efek suara di smartboard</div>
-                  <div style={{ fontSize: "11px", color: "#64748b" }}>
+                  <div style={{ fontSize: "11px", color: "#0f172a"}}>
                     Bunyi saat timer habis dan saat petak direbut
                   </div>
                 </div>
@@ -754,7 +754,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: "13px" }}>Acak urutan opsi jawaban</div>
-                  <div style={{ fontSize: "11px", color: "#64748b" }}>
+                  <div style={{ fontSize: "11px", color: "#0f172a"}}>
                     Mengurangi siswa saling menyontek pilihan huruf
                   </div>
                 </div>
@@ -781,7 +781,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
               gap: "16px",
             }}
           >
-            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a"}}>
               Keamanan dan notifikasi
             </h3>
 
@@ -791,7 +791,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                   display: "block",
                   fontSize: "12px",
                   fontWeight: 600,
-                  color: "#334155",
+                  color: "#0f172a",
                   marginBottom: "6px",
                 }}
               >
@@ -822,7 +822,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                   onClick={() => setShowPasswordModal(true)}
                   style={{
                     backgroundColor: "#ffffff",
-                    color: "#334155",
+                    color: "#0f172a",
                     border: "1px solid #cbd5e1",
                     borderRadius: "8px",
                     padding: "9px 14px",
@@ -842,7 +842,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                   <div style={{ fontWeight: 600, fontSize: "13px" }}>
                     Pengingat sebelum sesi terjadwal
                   </div>
-                  <div style={{ fontSize: "11px", color: "#64748b" }}>
+                  <div style={{ fontSize: "11px", color: "#0f172a"}}>
                     Notifikasi 10 menit sebelum sesi dimulai
                   </div>
                 </div>
@@ -887,7 +887,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
             <div>
               <h2 style={{ margin: 0, fontSize: "24px", fontWeight: 700 }}>Laporan</h2>
-              <p style={{ margin: "4px 0 0", fontSize: "12px", color: "#64748b" }}>
+              <p style={{ margin: "4px 0 0", fontSize: "12px", color: "#0f172a"}}>
                 Capaian kelas per level Bloom (C1-C5)
               </p>
             </div>
@@ -915,25 +915,25 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
             }}
           >
             <div style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "14px" }}>
-              <div style={{ fontSize: "11px", color: "#64748b" }}>Sesi dimainkan</div>
+              <div style={{ fontSize: "11px", color: "#0f172a"}}>Sesi dimainkan</div>
               <div style={{ fontSize: "22px", fontWeight: 800, marginTop: "4px" }}>
                 {laporanAktif.sesiDimainkan}
               </div>
             </div>
             <div style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "14px" }}>
-              <div style={{ fontSize: "11px", color: "#64748b" }}>Rata-rata skor</div>
+              <div style={{ fontSize: "11px", color: "#0f172a"}}>Rata-rata skor</div>
               <div style={{ fontSize: "22px", fontWeight: 800, marginTop: "4px" }}>
                 {laporanAktif.rataSkor}
               </div>
             </div>
             <div style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "14px" }}>
-              <div style={{ fontSize: "11px", color: "#64748b" }}>Partisipasi</div>
+              <div style={{ fontSize: "11px", color: "#0f172a"}}>Partisipasi</div>
               <div style={{ fontSize: "22px", fontWeight: 800, marginTop: "4px" }}>
                 {laporanAktif.partisipasi}
               </div>
             </div>
             <div style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "14px" }}>
-              <div style={{ fontSize: "11px", color: "#64748b" }}>Akurasi soal HOTS</div>
+              <div style={{ fontSize: "11px", color: "#0f172a"}}>Akurasi soal HOTS</div>
               <div style={{ fontSize: "22px", fontWeight: 800, marginTop: "4px" }}>
                 {laporanAktif.hotsAkurasi}
               </div>
@@ -974,7 +974,7 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
                     borderRadius: "6px 6px 0 0",
                   }}
                 />
-                <span style={{ fontSize: "12px", fontWeight: 600, color: "#475569" }}>
+                <span style={{ fontSize: "12px", fontWeight: 600, color: "#0f172a"}}>
                   {b.level}
                 </span>
               </div>

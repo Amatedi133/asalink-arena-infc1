@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
@@ -55,12 +55,12 @@ body {
 }
 
 #root {
-  width: 1126px;
+  width: 100%;
   max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -108,4 +108,58 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+/* === ASALINK FINAL CLEAN CONTRAST === */
+main {
+  color: #f8fafc;
+}
+
+main h1,
+main h2,
+main h3,
+main h4,
+main p,
+main span,
+main strong,
+main label,
+main div {
+  opacity: 1;
+}
+
+/* Kartu / kotak putih: teks gelap jelas */
+main .app-container,
+main .app-container h1,
+main .app-container h2,
+main .app-container h3,
+main .app-container p,
+main .app-container span,
+main .app-container strong,
+main .app-container div,
+main .card-box,
+main .card-box h1,
+main .card-box h2,
+main .card-box h3,
+main .card-box p,
+main .card-box span,
+main .card-box strong,
+main .card-box div {
+  color: #0f172a !important;
+}
+
+/* Tombol aksi utama di dalam kartu putih tetap kontras */
+main .app-container button[style*="#2563eb"],
+main .app-container button[style*="#1d4ed8"],
+main .app-container button[style*="#16a34a"],
+main .card-box button[style*="#2563eb"],
+main .card-box button[style*="#1d4ed8"],
+main .card-box button[style*="#16a34a"] {
+  color: #ffffff !important;
+}
+
+/* Input & select selalu putih dengan teks gelap */
+main input,
+main select,
+main textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
 }

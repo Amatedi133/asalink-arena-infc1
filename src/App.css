@@ -1,4 +1,4 @@
-.app-wrapper {
+﻿.app-wrapper {
   min-height: 100vh;
   background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
   color: #0f172a;
@@ -183,4 +183,164 @@
   margin-bottom: 0;
   font-weight: 600;
   color: #15803d;
+}
+/* === ASALINK FULLWIDTH OVERRIDE === */
+html,
+body,
+#root {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+main,
+main > *,
+main > section,
+main > div,
+main > div > div,
+main > div > div > div,
+main > div > div > div > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Pastikan teks di atas latar gelap terlihat jelas */
+main {
+  color: #f1f5f9 !important;
+}
+
+/* Kembalikan teks di dalam kartu putih / terang agar tetap gelap dan terbaca */
+main [style*="background: #fff"],
+main [style*="background-color: #fff"],
+main [style*="background: #ffffff"],
+main [style*="background-color: #ffffff"],
+main [style*="background: white"],
+main [style*="background-color: white"],
+main .app-container,
+main .card-box {
+  color: #0f172a !important;
+}
+
+main [style*="background: #fff"] h1,
+main [style*="background: #fff"] h2,
+main [style*="background: #fff"] h3,
+main [style*="background: #fff"] label,
+main [style*="background-color: #fff"] h1,
+main [style*="background-color: #fff"] h2,
+main [style*="background-color: #fff"] h3,
+main [style*="background-color: #fff"] label,
+main [style*="background: #ffffff"] h1,
+main [style*="background: #ffffff"] h2,
+main [style*="background: #ffffff"] h3,
+main [style*="background: #ffffff"] label,
+main [style*="background-color: #ffffff"] h1,
+main [style*="background-color: #ffffff"] h2,
+main [style*="background-color: #ffffff"] h3,
+main [style*="background-color: #ffffff"] label,
+main .app-container h1,
+main .app-container h2,
+main .app-container h3,
+main .app-container label,
+main .card-box h1,
+main .card-box h2,
+main .card-box h3,
+main .card-box label {
+  color: #0f172a !important;
+}
+
+main input,
+main select,
+main textarea {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+
+/* Kontras khusus panel dashboard pada latar terang */
+.dashboard-panel,
+.dashboard-panel h1,
+.dashboard-panel h2,
+.dashboard-panel h3,
+.dashboard-panel h4,
+.dashboard-panel p,
+.dashboard-panel strong,
+.dashboard-panel label,
+.dashboard-panel div {
+  color: #0f172a;
+}
+
+.kelas-siswa-panel,
+.kelas-siswa-panel h1,
+.kelas-siswa-panel h2,
+.kelas-siswa-panel h3,
+.kelas-siswa-panel h4,
+.kelas-siswa-panel p,
+.kelas-siswa-panel strong,
+.kelas-siswa-panel label,
+.kelas-siswa-panel td,
+.kelas-siswa-panel th,
+.kelas-siswa-panel span {
+  color: #0f172a;
+}
+
+.kelas-siswa-panel button {
+  color: #0f172a;
+}
+
+.kelas-siswa-panel button[style*="#dc2626"],
+.kelas-siswa-panel button[style*="#2563eb"] {
+  color: #ffffff;
+}
+
+.rebut-sawah-panel,
+.rebut-sawah-topbar,
+.rebut-sawah-smartboard,
+.rebut-sawah-mobile-petak,
+.rebut-sawah-mobile-soal,
+.rebut-sawah-modal {
+  color: #0f172a;
+}
+
+.rebut-sawah-smartboard,
+.rebut-sawah-mobile-petak,
+.rebut-sawah-mobile-soal,
+.rebut-sawah-modal {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.tambah-soal-panel,
+.laporan-pengaturan-panel {
+  color: #0f172a;
+}
+
+.tambah-soal-panel h1,
+.tambah-soal-panel h2,
+.tambah-soal-panel h3,
+.tambah-soal-panel p,
+.tambah-soal-panel strong,
+.tambah-soal-panel label,
+.tambah-soal-panel span,
+.laporan-pengaturan-panel h1,
+.laporan-pengaturan-panel h2,
+.laporan-pengaturan-panel h3,
+.laporan-pengaturan-panel p,
+.laporan-pengaturan-panel strong,
+.laporan-pengaturan-panel label,
+.laporan-pengaturan-panel span {
+  color: #0f172a;
+}
+
+.tambah-soal-panel input,
+.tambah-soal-panel select,
+.tambah-soal-panel textarea,
+.laporan-pengaturan-panel input,
+.laporan-pengaturan-panel select,
+.laporan-pengaturan-panel textarea {
+  color: #0f172a;
+  background-color: #ffffff;
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 
 const STORAGE_SESI_KEY = "asalink_arena_sesi_list";
 
@@ -160,6 +160,7 @@ export default function Dashboard({
 
   return (
     <div
+      className="dashboard-panel"
       style={{
         display: "grid",
         gridTemplateColumns: "minmax(0, 1.75fr) minmax(270px, 1fr)",
@@ -201,8 +202,8 @@ export default function Dashboard({
                 type="button"
                 onClick={() => navigate("preview-kuis")}
                 style={{
-                  backgroundColor: "#2563eb",
-                  color: "#ffffff",
+                  backgroundColor: "#e2e8f0",
+                  color: "#0f172a",
                   border: "none",
                   borderRadius: "10px",
                   padding: "10px 18px",
@@ -216,7 +217,7 @@ export default function Dashboard({
                 type="button"
                 onClick={() => navigate("tambah-soal")}
                 style={{
-                  backgroundColor: "#f8fafc",
+                  backgroundColor: "#e2e8f0",
                   color: "#0f172a",
                   border: "1px solid #cbd5e1",
                   borderRadius: "10px",
@@ -242,20 +243,20 @@ export default function Dashboard({
               border: "1px solid #e2e8f0",
             }}
           >
-            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#e2e8f0", display: "grid", placeItems: "center", fontWeight: 700, color: "#0f172a" }}>A</div>
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#e2e8f0", display: "grid", placeItems: "center", fontWeight: 700, color: "#0f172a"}}>A</div>
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
-            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#fde68a", display: "grid", placeItems: "center", fontWeight: 700, color: "#92400e" }}>B</div>
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#fde68a", display: "grid", placeItems: "center", fontWeight: 700, color: "#0f172a"}}>B</div>
 
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#e2e8f0" }} />
-            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#3b82f6", color: "#ffffff", display: "grid", placeItems: "center", fontWeight: 700 }}>★</div>
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#3b82f6", color: "#0f172a", display: "grid", placeItems: "center", fontWeight: 700 }}>★</div>
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
 
-            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#99f6e4", display: "grid", placeItems: "center", fontWeight: 700, color: "#0f766e" }}>C</div>
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#99f6e4", display: "grid", placeItems: "center", fontWeight: 700, color: "#0f172a"}}>C</div>
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
             <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#f1f5f9" }} />
-            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#fbcfe8", display: "grid", placeItems: "center", fontWeight: 700, color: "#9d174d" }}>D</div>
+            <div style={{ height: "46px", borderRadius: "10px", backgroundColor: "#fbcfe8", display: "grid", placeItems: "center", fontWeight: 700, color: "#0f172a"}}>D</div>
           </div>
         </div>
 
@@ -278,13 +279,13 @@ export default function Dashboard({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontWeight: 700, fontSize: "15px" }}>Total soal</span>
+              <span style={{ fontWeight: 700, fontSize: "15px", color: "#0f172a" }}>Total soal</span>
               <span style={{ backgroundColor: "#ffedd5", color: "#c2410c", padding: "4px 8px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}>≡</span>
             </div>
             <div style={{ fontSize: "24px", fontWeight: 800, marginTop: "10px" }}>
               {totalSoal} soal
             </div>
-            <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>
+            <div style={{ fontSize: "12px", color: "#0f172a", marginTop: "4px" }}>
               Bank soal aktif Asalink Arena
             </div>
           </div>
@@ -300,13 +301,13 @@ export default function Dashboard({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontWeight: 700, fontSize: "15px" }}>Sesi siap</span>
+              <span style={{ fontWeight: 700, fontSize: "15px", color: "#0f172a" }}>Sesi siap</span>
               <span style={{ backgroundColor: "#dcfce7", color: "#15803d", padding: "4px 8px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}>✓</span>
             </div>
             <div style={{ fontSize: "24px", fontWeight: 800, marginTop: "10px" }}>
               {siapCount} dari {sessions.length}
             </div>
-            <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>
+            <div style={{ fontSize: "12px", color: "#0f172a", marginTop: "4px" }}>
               Siap dimainkan di kelas
             </div>
           </div>
@@ -322,13 +323,13 @@ export default function Dashboard({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontWeight: 700, fontSize: "15px" }}>Evaluasi kelas</span>
+              <span style={{ fontWeight: 700, fontSize: "15px", color: "#0f172a" }}>Evaluasi kelas</span>
               <span style={{ backgroundColor: "#e0e7ff", color: "#3730a3", padding: "4px 8px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}>★</span>
             </div>
             <div style={{ fontSize: "24px", fontWeight: 800, marginTop: "10px" }}>
               84%
             </div>
-            <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>
+            <div style={{ fontSize: "12px", color: "#0f172a", marginTop: "4px" }}>
               Rata-rata ketuntasan kuis
             </div>
           </div>
@@ -357,7 +358,7 @@ export default function Dashboard({
                     height: "44px",
                     borderRadius: "12px",
                     backgroundColor: mode.bg,
-                    color: mode.color,
+                    color: "#0f172a",
                     fontWeight: 800,
                     display: "grid",
                     placeItems: "center",
@@ -367,7 +368,7 @@ export default function Dashboard({
                 </div>
                 <div>
                   <div style={{ fontWeight: 700, fontSize: "15px" }}>{mode.nama}</div>
-                  <div style={{ fontSize: "13px", color: "#64748b" }}>{mode.deskripsi}</div>
+                  <div style={{ fontSize: "13px", color: "#0f172a"}}>{mode.deskripsi}</div>
                 </div>
               </div>
               <button
@@ -479,8 +480,8 @@ export default function Dashboard({
                 }}
               >
                 <div>
-                  <strong>{s.judul}</strong> · <span style={{ color: "#475569" }}>{s.kelas}</span> ·{" "}
-                  <span style={{ color: "#64748b" }}>{s.jumlahSoal} soal · {s.durasi}</span>
+                  <strong>{s.judul}</strong> · <span style={{ color: "#0f172a"}}>{s.kelas}</span> ·{" "}
+                  <span style={{ color: "#0f172a"}}>{s.jumlahSoal} soal · {s.durasi}</span>
                 </div>
                 <button
                   type="button"
@@ -529,7 +530,7 @@ export default function Dashboard({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <strong style={{ fontSize: "15px" }}>Notifikasi</strong>
+            <strong style={{ fontSize: "15px", color: "#0f172a" }}>Notifikasi</strong>
             <span style={{ color: "#2563eb", fontSize: "12px", fontWeight: 600 }}>•</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -553,7 +554,7 @@ export default function Dashboard({
                 </div>
                 <div>
                   <div style={{ fontSize: "13px", fontWeight: 700 }}>{n.judul}</div>
-                  <div style={{ fontSize: "12px", color: "#64748b" }}>{n.sub}</div>
+                  <div style={{ fontSize: "12px", color: "#0f172a"}}>{n.sub}</div>
                 </div>
               </div>
             ))}
@@ -582,7 +583,7 @@ export default function Dashboard({
             <div style={{ fontWeight: 700, fontSize: "13px", marginBottom: "4px" }}>
               Campur tingkat soal
             </div>
-            <p style={{ margin: 0, fontSize: "12px", color: "#475569", lineHeight: 1.5 }}>
+            <p style={{ margin: 0, fontSize: "12px", color: "#0f172a", lineHeight: 1.5 }}>
               Sisipkan soal analisis di sela soal konsep agar siswa tidak hanya adu cepat menebak.
             </p>
           </div>
@@ -623,7 +624,7 @@ export default function Dashboard({
                       height: "30px",
                       borderRadius: "8px",
                       backgroundColor: "#e0e7ff",
-                      color: "#3730a3",
+                      color: "#0f172a",
                       fontWeight: 700,
                       fontSize: "11px",
                       display: "grid",
@@ -634,7 +635,7 @@ export default function Dashboard({
                   </span>
                   <div>
                     <div style={{ fontSize: "12px", fontWeight: 700 }}>{item.nama}</div>
-                    <div style={{ fontSize: "11px", color: "#64748b" }}>{item.detail}</div>
+                    <div style={{ fontSize: "11px", color: "#0f172a"}}>{item.detail}</div>
                   </div>
                 </div>
                 <button
