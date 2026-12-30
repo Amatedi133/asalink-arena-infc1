@@ -34,7 +34,7 @@ switch ($method) {
         break;
 
     case 'POST':
-        if (empty($input['sesi_id']) \vert{}\vert{} empty($input['siswa_id'])) {
+        if (empty($input['sesi_id']) || empty($input['siswa_id'])) {
             sendResponse(false, "Field sesi_id dan siswa_id wajib diisi", null, 400);
         }
 

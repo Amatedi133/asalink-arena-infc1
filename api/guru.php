@@ -1,12 +1,15 @@
-<?php
+﻿<?php
 // ==========================================
-// CRUD API TABEL GURU
+// CRUD + LOGIN API TABEL GURU
 // ==========================================
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/helpers/response.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $input  = json_decode(file_get_contents("php://input"), true);
+if (!is_array($input)) {
+    $input = $_POST ?? [];
+}
 
 switch ($method) {
     // READ (GET)
@@ -25,8 +28,41 @@ switch ($method) {
         }
         break;
 
-    // CREATE (POST)
+    // LOGIN atau CREATE (POST)
     case 'POST':
+        $action = strtolower(trim((string)($input['action'] ?? $input['mode'] ?? '')));
+        $isLogin = ($action === 'login') || (empty($input['nama']) && !empty($input['email']) && !empty($input['password']));
+
+        if ($isLogin) {
+            $email = trim((string)($input['email'] ?? ''));
+            $password = (string)($input['password'] ?? '');
+
+            if ($email === '' || $password === '') {
+                sendResponse(false, "Email dan password wajib diisi", null, 400);
+            }
+
+            try {
+                $stmt = $conn->prepare("
+                    SELECT id, nama, email, password_hash, mapel, sekolah
+                    FROM guru
+                    WHERE LOWER(email) = LOWER(?)
+                    LIMIT 1
+                ");
+                $stmt->execute([$email]);
+                $guru = $stmt->fetch();
+
+                if (!$guru || !password_verify($password, (string)$guru['password_hash'])) {
+                    sendResponse(false, "Email atau kata sandi tidak sesuai", null, 401);
+                }
+
+                unset($guru['password_hash']);
+                sendResponse(true, "Login berhasil", $guru);
+            } catch (PDOException $e) {
+                sendResponse(false, "Gagal memproses login: " . $e->getMessage(), null, 500);
+            }
+            break;
+        }
+
         if (empty($input['nama']) || empty($input['email']) || empty($input['password'])) {
             sendResponse(false, "Field nama, email, dan password wajib diisi", null, 400);
         }

@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 const STORAGE_PENGATURAN_KEY = "asalink_arena_pengaturan_v1";
 
@@ -119,6 +119,54 @@ function ToggleSwitch({ checked, onChange, label }) {
 }
 
 export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
+  const [jawabanDb, setJawabanDb] = useState([]);
+  const [pesertaDbMap, setPesertaDbMap] = useState({});
+  const [loadingJawabanDb, setLoadingJawabanDb] = useState(false);
+  const [errorJawabanDb, setErrorJawabanDb] = useState("");
+  const [filterSesiDb, setFilterSesiDb] = useState("all");
+  const [lastSyncDb, setLastSyncDb] = useState("");
+
+  const muatJawabanDb = async () => {
+    setLoadingJawabanDb(true);
+    setErrorJawabanDb("");
+    try {
+      const base = import.meta.env?.VITE_API_URL || "http://localhost/asalink-arena-infc1/api";
+      const [resJ, resP] = await Promise.all([
+        fetch(base + "/jawaban_peserta.php"),
+        fetch(base + "/peserta_sesi.php").catch(() => null),
+      ]);
+      const jsonJ = await resJ.json();
+      setJawabanDb(Array.isArray(jsonJ?.data) ? jsonJ.data : []);
+      if (resP && resP.ok) {
+        const jsonP = await resP.json();
+        const map = {};
+        (Array.isArray(jsonP?.data) ? jsonP.data : []).forEach((row) => {
+          map[Number(row.id)] = "Siswa #" + row.siswa_id + (row.tim ? " (Tim " + row.tim + ")" : "");
+        });
+        setPesertaDbMap(map);
+      }
+      setLastSyncDb(new Date().toLocaleTimeString("id-ID"));
+    } catch (e) {
+      setErrorJawabanDb("Gagal memuat jawaban_peserta.php");
+    } finally {
+      setLoadingJawabanDb(false);
+    }
+  };
+
+  useEffect(() => {
+    muatJawabanDb();
+    const timer = setInterval(muatJawabanDb, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const sesiTersediaDb = useMemo(() => {
+    return Array.from(new Set(jawabanDb.map((r) => String(r.sesi_id)))).sort((a, b) => Number(a) - Number(b));
+  }, [jawabanDb]);
+
+  const jawabanTerfilterDb = useMemo(() => {
+    if (filterSesiDb === "all") return jawabanDb;
+    return jawabanDb.filter((r) => String(r.sesi_id) === String(filterSesiDb));
+  }, [jawabanDb, filterSesiDb]);
   const [activeTab, setActiveTab] = useState(initialTab);
   const [settings, setSettings] = useState(() => {
     try {
@@ -984,6 +1032,60 @@ export default function LaporanPengaturan({ initialTab = "pengaturan" }) {
       )}
 
       {/* Modal Ganti Kata Sandi */}
+      
+      <div style={{ marginTop: "20px", backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "14px", padding: "18px 20px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap", marginBottom: "12px" }}>
+          <div>
+            <div style={{ fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>Rekap Jawaban Siswa (DB)</div>
+            <div style={{ fontSize: "12px", color: "#64748b" }}>
+              Total: {jawabanTerfilterDb.length} baris{lastSyncDb ? " - Sync " + lastSyncDb : ""}
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: "8px" }}>
+            <select value={filterSesiDb} onChange={(e) => setFilterSesiDb(e.target.value)} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "12px" }}>
+              <option value="all">Semua Sesi</option>
+              {sesiTersediaDb.map((sId) => <option key={sId} value={sId}>Sesi #{sId}</option>)}
+            </select>
+            <button type="button" onClick={muatJawabanDb} style={{ backgroundColor: "#2563eb", color: "#fff", border: "none", borderRadius: "8px", padding: "6px 12px", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
+              {loadingJawabanDb ? "Memuat..." : "Refresh"}
+            </button>
+          </div>
+        </div>
+        {errorJawabanDb ? (
+          <div style={{ color: "#dc2626", fontSize: "13px" }}>{errorJawabanDb}</div>
+        ) : (
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
+              <thead>
+                <tr style={{ borderBottom: "1px solid #e2e8f0", color: "#475569", textAlign: "left" }}>
+                  <th style={{ padding: "8px" }}>ID</th>
+                  <th style={{ padding: "8px" }}>Sesi</th>
+                  <th style={{ padding: "8px" }}>Peserta</th>
+                  <th style={{ padding: "8px" }}>Soal</th>
+                  <th style={{ padding: "8px" }}>Jawaban</th>
+                  <th style={{ padding: "8px" }}>Benar</th>
+                  <th style={{ padding: "8px" }}>Poin</th>
+                  <th style={{ padding: "8px" }}>Waktu</th>
+                </tr>
+              </thead>
+              <tbody>
+                {jawabanTerfilterDb.map((row) => (
+                  <tr key={row.id} style={{ borderBottom: "1px solid #f1f5f9" }}>
+                    <td style={{ padding: "8px" }}>#{row.id}</td>
+                    <td style={{ padding: "8px" }}>Sesi #{row.sesi_id}</td>
+                    <td style={{ padding: "8px" }}>{pesertaDbMap[Number(row.peserta_id)] || ("Peserta #" + row.peserta_id)}</td>
+                    <td style={{ padding: "8px" }}>Soal #{row.soal_id}</td>
+                    <td style={{ padding: "8px", fontWeight: 600 }}>{row.jawaban_teks || "-"}</td>
+                    <td style={{ padding: "8px" }}>{Number(row.is_benar) === 1 ? "Ya" : "Tidak"}</td>
+                    <td style={{ padding: "8px", fontWeight: 600, color: "#2563eb" }}>{Number(row.poin_diperoleh) || 0}</td>
+                    <td style={{ padding: "8px", color: "#64748b" }}>{row.created_at || "-"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
       {showPasswordModal && (
         <div
           style={{

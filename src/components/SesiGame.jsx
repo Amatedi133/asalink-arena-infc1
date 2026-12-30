@@ -230,15 +230,26 @@ const counts = useMemo(() => {
     setViewMode("daftar");
   };
 
-  const handleDuplikat = (sesi) => {
+  const handleDuplikat = (sesi, idx = -1) => {
+    if (!sesi) return;
     const salinan = {
       ...sesi,
-      id: `sesi-${Date.now()}`,
+      id: `sesi-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       judul: `${sesi.judul} (Salinan)`,
       jadwal: "Belum dijadwalkan",
       status: "Draf",
     };
-    setSesiList((prev) => [salinan, ...prev]);
+    setSesiList((prev) => {
+      const pos = prev.findIndex((item, i) =>
+        sesi.id !== undefined && item?.id !== undefined
+          ? String(item.id) === String(sesi.id)
+          : i === idx
+      );
+      if (pos === -1) return [...prev, salinan];
+      const next = [...prev];
+      next.splice(pos + 1, 0, salinan);
+      return next;
+    });
   };
 
   const handleHapus = (id) => {
@@ -1047,7 +1058,7 @@ const counts = useMemo(() => {
                           onClick={() => bukaFormEdit(sesi)}
                           style={{
                             backgroundColor: "#ffffff",
-                            color: "#f8fafc",
+                            color: "#0f172a",
                             border: "1px solid #e2e8f0",
                             borderRadius: "6px",
                             padding: "5px 8px",
@@ -1063,7 +1074,7 @@ const counts = useMemo(() => {
                           onClick={() => handleDuplikat(sesi)}
                           style={{
                             backgroundColor: "#ffffff",
-                            color: "#f8fafc",
+                            color: "#0f172a",
                             border: "1px solid #e2e8f0",
                             borderRadius: "6px",
                             padding: "5px 8px",
@@ -1102,5 +1113,7 @@ const counts = useMemo(() => {
     </div>
   );
 }
+
+
 
 
