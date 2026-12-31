@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { guruService, kelasService, siswaService } from "../services/edugameService";
 
 const STORAGE_KELAS_KEY = "asalink_arena_kelas_siswa_v1";
@@ -95,7 +95,14 @@ function normalizeSiswa(row) {
 
 function normalizeKelas(row, allSiswa = []) {
   const kelasId = row.id ?? row.kelas_id;
-  const anggota = allSiswa.filter((s) => String(s.kelasId) === String(kelasId));
+  const anggotaRaw = allSiswa.filter((s) => String(s.kelasId) === String(kelasId));
+  const seenNis = new Set();
+  const anggota = anggotaRaw.filter((s) => {
+    const key = String(s.nis ?? s.id ?? "").trim();
+    if (!key || seenNis.has(key)) return false;
+    seenNis.add(key);
+    return true;
+  });
   const kuotaRaw = Number(row.totalSiswa ?? row.total_siswa ?? row.kuota ?? anggota.length);
   return {
     id: kelasId,
@@ -178,10 +185,11 @@ export default function KelasSiswa() {
       const rawSiswa = Array.isArray(resSiswa?.data) ? resSiswa.data : [];
       const siswaMapped = rawSiswa.map(normalizeSiswa);
 
-      setApiConnected(true);
+      setApiConnected(true); setInfoBanner(`DB sync: ${rawKelas.length} kelas, ${rawSiswa.length} siswa`);
 
       if (rawKelas.length > 0) {
         const kelasMapped = rawKelas.map((k) => normalizeKelas(k, siswaMapped));
+        localStorage.removeItem(STORAGE_KELAS_KEY);
         setKelasList(kelasMapped);
         setSelectedKelasId((prev) => {
           const target = preferredKelasId ?? prev;
@@ -189,7 +197,7 @@ export default function KelasSiswa() {
           return exists ? target : kelasMapped[0].id;
         });
       }
-    } catch {
+    } catch (err) { setInfoBanner(`DB sync gagal: ${err?.message || "cek API/CORS"}`);
       setApiConnected(false);
     }
   };
@@ -356,7 +364,11 @@ export default function KelasSiswa() {
     const nisTrim = nisSiswaInput.trim();
     if (!namaTrim || !nisTrim) return;
 
-    if (apiConnected && !String(activeKelas.id).startsWith("kls-")) {
+    if (apiConnected && String(activeKelas.id).startsWith("kls-")) {
+      setInfoBanner("Kelas ini masih data lokal (kls-). Buat/pilih kelas dari database agar siswa bisa login di #/siswa.");
+      return;
+    }
+    if (apiConnected) {
       try {
         if (editingSiswaId && !String(editingSiswaId).startsWith("s-")) {
           await siswaService.update(editingSiswaId, {
@@ -470,7 +482,11 @@ export default function KelasSiswa() {
     const orderMap = new Map(activeKelas.siswa.map((s, i) => [s.id, i]));
     assigned.sort((a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0));
 
-    if (apiConnected && !String(activeKelas.id).startsWith("kls-")) {
+    if (apiConnected && String(activeKelas.id).startsWith("kls-")) {
+      setInfoBanner("Kelas ini masih data lokal (kls-). Buat/pilih kelas dari database agar siswa bisa login di #/siswa.");
+      return;
+    }
+    if (apiConnected) {
       try {
         await Promise.all(
           assigned
@@ -527,7 +543,11 @@ export default function KelasSiswa() {
 
     if (parsedItems.length === 0) return;
 
-    if (apiConnected && !String(activeKelas.id).startsWith("kls-")) {
+    if (apiConnected && String(activeKelas.id).startsWith("kls-")) {
+      setInfoBanner("Kelas ini masih data lokal (kls-). Buat/pilih kelas dari database agar siswa bisa login di #/siswa.");
+      return;
+    }
+    if (apiConnected) {
       try {
         await Promise.all(
           parsedItems.map((item) =>

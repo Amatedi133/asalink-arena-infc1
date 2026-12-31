@@ -344,3 +344,343 @@ main textarea {
   color: #0f172a;
   background-color: #ffffff;
 }
+
+/* Kontras teks Smartboard setelah login */
+.smartboard-theme,
+.smartboard-theme h1,
+.smartboard-theme h2,
+.smartboard-theme h3,
+.smartboard-theme h4,
+.smartboard-theme p,
+.smartboard-theme span,
+.smartboard-theme li,
+.smartboard-theme td,
+.smartboard-theme th {
+  color: #f1f5f9;
+}
+
+.smartboard-theme .text-slate-400,
+.smartboard-theme .text-slate-500,
+.smartboard-theme .text-muted {
+  color: #cbd5e1 !important;
+}
+
+/* Fallback layout header & navigasi App.jsx */
+.min-h-screen { min-height: 100vh; }
+.bg-slate-950 { background-color: #020617; }
+.bg-slate-900 { background-color: #0f172a; }
+.text-slate-100 { color: #f1f5f9; }
+.text-slate-300 { color: #cbd5e1; }
+.text-white { color: #ffffff; }
+.border-slate-800 { border-color: #1e293b; }
+
+header.flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background-color: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+header nav.flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+header nav button {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+header nav button.bg-indigo-600 {
+  background-color: #4f46e5;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+header nav button.bg-rose-600\/90 {
+  background-color: #e11d48;
+  border-color: #fb7185;
+  color: #ffffff;
+}
+
+/* Override kontras teks gelap di dalam HostViewSmartboard */
+.smartboard-theme,
+.smartboard-theme * {
+  box-sizing: border-box;
+}
+
+.smartboard-theme [class*="text-slate-9"],
+.smartboard-theme [class*="text-slate-8"],
+.smartboard-theme [class*="text-slate-7"],
+.smartboard-theme [class*="text-slate-6"],
+.smartboard-theme [class*="text-gray-9"],
+.smartboard-theme [class*="text-gray-8"],
+.smartboard-theme [class*="text-gray-7"],
+.smartboard-theme [style*="color: #0f172a"],
+.smartboard-theme [style*="color: #1e293b"],
+.smartboard-theme [style*="color:#0f172a"],
+.smartboard-theme [style*="color:#1e293b"] {
+  color: #f8fafc !important;
+}
+
+.smartboard-theme h1,
+.smartboard-theme h2,
+.smartboard-theme h3,
+.smartboard-theme h4 {
+  color: #f8fafc;
+}
+
+/* Dashboard Guru - fokus & kontras jelas */
+.guru-dash-wrap {
+  min-height: 100vh;
+  background: #0b1120;
+  color: #f8fafc;
+  padding: 28px 24px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.guru-dash-header {
+  max-width: 980px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #111827;
+  border: 1px solid #1f2937;
+}
+
+.guru-dash-eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+
+.guru-dash-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.guru-dash-logout {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid #fb7185;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guru-dash-logout:hover {
+  background: #be123c;
+}
+
+.guru-dash-grid {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+.guru-dash-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.guru-dash-card h2 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.guru-dash-meta {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.guru-dash-meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1f2937;
+}
+
+.guru-dash-meta dt {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.guru-dash-meta dd {
+  margin: 0;
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: 13px;
+  text-align: right;
+}
+
+.guru-dash-muted {
+  margin: 0 0 16px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.guru-dash-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guru-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.2);
+  color: #c7d2fe;
+  border: 1px solid rgba(129, 140, 248, 0.4);
+}
+
+.guru-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.guru-subtab-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid #334155;
+  background: #111827;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guru-subtab-btn.is-active {
+  background: #4f46e5;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+/* Fix layout shell & tipografi Dashboard Guru */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.guru-shell {
+  display: grid !important;
+  grid-template-columns: 240px minmax(0, 1fr) !important;
+  min-height: 100vh;
+  width: 100%;
+  background: #f1f5f9;
+}
+
+.guru-sidebar {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  padding: 20px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px;
+  border-right: 1px solid #1e293b;
+}
+
+.guru-brand-title {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+}
+
+.guru-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px;
+}
+
+.guru-nav-btn {
+  display: block !important;
+  width: 100% !important;
+  text-align: left !important;
+  padding: 10px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  cursor: pointer;
+}
+
+.guru-nav-btn.is-active {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.guru-logout-btn {
+  margin-top: auto !important;
+  width: 100% !important;
+  padding: 10px 12px !important;
+  font-size: 13px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  background: #e11d48 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.guru-content {
+  min-width: 0;
+  padding: 24px !important;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.guru-content h1 { font-size: 26px !important; line-height: 1.25 !important; }
+.guru-content h2 { font-size: 20px !important; line-height: 1.3 !important; }
+.guru-content h3 { font-size: 16px !important; line-height: 1.35 !important; }
+
+@media (max-width: 820px) {
+  .guru-shell {
+    grid-template-columns: 1fr !important;
+  }
+}

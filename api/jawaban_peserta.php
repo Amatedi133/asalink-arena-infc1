@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // ==========================================
 // CRUD API TABEL JAWABAN PESERTA + SINKRON POIN
 // ==========================================
@@ -91,7 +91,64 @@ switch ($method) {
                 }
             }
 
-            // Cek jika peserta sudah menjawab soal yang sama pada sesi ini -> update agar tidak dobel
+            // Auto-grading jika is_benar tidak dikirim eksplisit
+            if (!isset($input['is_benar'])) {
+                $matched = false;
+
+                if (!empty($opsi_id)) {
+                    $stmtOpsi = $conn->prepare("SELECT is_benar FROM opsi WHERE id = ?");
+                    $stmtOpsi->execute([$opsi_id]);
+                    $opsiRow = $stmtOpsi->fetch();
+                    if ($opsiRow && (int)$opsiRow['is_benar'] === 1) {
+                        $matched = true;
+                    }
+                }
+
+                if (!$matched && $jawaban_teks !== null && trim((string)$jawaban_teks) !== '') {
+                    $normJawab = strtoupper(trim((string)$jawaban_teks));
+                    $hurufJawab = preg_match('/^([A-D])\b/i', $normJawab, $m) ? strtoupper($m[1]) : '';
+
+                    foreach (['soal_bank', 'bank_soal', 'soal'] as $tblSoal) {
+                        try {
+                            $stmtS = $conn->prepare("SELECT * FROM {$tblSoal} WHERE id = ? LIMIT 1");
+                            $stmtS->execute([$soal_id]);
+                            $sRow = $stmtS->fetch();
+                            if (!$sRow) continue;
+
+                            $kunciRaw = $sRow['jawabanBenar'] ?? $sRow['jawaban_benar'] ?? $sRow['kunci'] ?? '';
+                            $kunci = strtoupper(trim((string)$kunciRaw));
+                            $hurufKunci = preg_match('/^([A-D])\b/i', $kunci, $mk) ? strtoupper($mk[1]) : $kunci;
+
+                            $teksKunci = '';
+                            if (in_array($hurufKunci, ['A', 'B', 'C', 'D'], true)) {
+                                $teksKunci = strtoupper(trim((string)($sRow['opsi' . $hurufKunci] ?? $sRow['opsi_' . strtolower($hurufKunci)] ?? '')));
+                            }
+
+                            if (
+                                ($kunci !== '' && $normJawab === $kunci) ||
+                                ($hurufKunci !== '' && $hurufJawab !== '' && $hurufJawab === $hurufKunci) ||
+                                ($teksKunci !== '' && ($normJawab === $teksKunci || str_ends_with($normJawab, '. ' . $teksKunci)))
+                            ) {
+                                $matched = true;
+                                $poinSoal = isset($sRow['poin']) && (int)$sRow['poin'] > 0 ? (int)$sRow['poin'] : 100;
+                                if (!isset($input['poin_diperoleh'])) {
+                                    $poin_diperoleh = $poinSoal;
+                                }
+                                break;
+                            }
+                        } catch (Throwable $ignoreTbl) {
+                            // Coba kandidat tabel berikutnya
+                        }
+                    }
+                }
+
+                $is_benar = $matched ? 1 : 0;
+                if (!$matched && !isset($input['poin_diperoleh'])) {
+                    $poin_diperoleh = 0;
+                }
+            }
+
+                        // Cek jika peserta sudah menjawab soal yang sama pada sesi ini -> update agar tidak dobel
             $stmtCek = $conn->prepare("
                 SELECT id FROM jawaban_peserta
                 WHERE sesi_id = ? AND peserta_id = ? AND soal_id = ?

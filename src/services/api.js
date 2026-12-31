@@ -1,4 +1,4 @@
-﻿const API_BASE_URL = "http://localhost:8000/api";
+const API_BASE_URL = "http://localhost/asalink-arena-infc1/api";
 
 export async function apiRequest(endpoint, { method = "GET", body = null } = {}) {
   const options = {

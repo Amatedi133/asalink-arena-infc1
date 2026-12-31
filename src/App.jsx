@@ -1,519 +1,419 @@
 ﻿import "./App.css";
+import "./guru-shell.css";
 import React, { useEffect, useState } from "react";
-import MobileSiswaTemplate from "./components/MobileSiswaTemplate";
-import MobileLatihanPeringkatTemplate from "./components/MobileLatihanPeringkatTemplate";
-import RebutSawahTerritoryTemplate from "./components/RebutSawahTerritoryTemplate";
-import RingkasanSmartboard from "./components/RingkasanSmartboard";
-import HostViewSmartboard from "./components/HostViewSmartboard";
-import LoginSmartboardView from "./components/Login";
-import LobbySmartboard from "./components/LobbySmartboard";
-import SmartboardLaporanSesi from "./components/SmartboardLaporanSesi";
-import Login from "./components/Login";
+import LoginGuru from "./components/LoginGuru";
 import Dashboard from "./components/Dashboard";
+import KelasSiswa from "./components/KelasSiswa";
+import SesiGame from "./components/SesiGame";
+import LaporanPengaturan from "./components/LaporanPengaturan";
 import BankSoal from "./components/BankSoal";
 import TambahSoal from "./components/TambahSoal";
-import SesiGame from "./components/SesiGame";
 import PreviewKuis from "./components/PreviewKuis";
-import KelasSiswa from "./components/KelasSiswa";
-import LaporanPengaturan from "./components/LaporanPengaturan";
+import SiswaPortal from "./siswa/SiswaPortal";
 
-const STORAGE_KEY_SOAL = "asalink_arena_soal_list";
-const STORAGE_KEY_USER = "asalink_arena_user";
-const STORAGE_KEY_ACTIVE_PAGE = "asalink_active_page";
-const STORAGE_KEY_STAGE = "asalink_smartboard_stage";
+class SubTabErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  componentDidCatch(error) {
+    console.error("SubTabErrorBoundary:", error);
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div style={{ padding: 16, borderRadius: 10, background: "#fef2f2", border: "1px solid #fecaca", color: "#991b1b" }}>
+          <strong>Komponen gagal dimuat:</strong>
+          <pre style={{ whiteSpace: "pre-wrap", marginTop: 8 }}>
+            {String(this.state.error?.message || this.state.error)}
+          </pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
-const DEFAULT_SOAL = [
-  {
-    id: 1,
-    pertanyaan: "Apa kepanjangan dari HTML dalam pengembangan web?",
-    opsi: {
-      A: "HyperText Markup Language",
-      B: "HighText Machine Language",
-      C: "Hyperlink and Text Management Language",
-      D: "Home Tool Markup Language",
-    },
-    jawabanBenar: "A",
-  },
-  {
-    id: 2,
-    pertanyaan: "Perintah Git mana yang digunakan untuk mengunggah commit ke remote?",
-    opsi: {
-      A: "git pull",
-      B: "git push",
-      C: "git clone",
-      D: "git status",
-    },
-    jawabanBenar: "B",
-  },
+const MENU_ITEMS = [
+  { id: "dashboard", label: "Dashboard" },
+  { id: "kelas", label: "Kelas" },
+  { id: "sesi-game", label: "Sesi Game" },
+  { id: "bank-soal", label: "Bank Soal" },
+  { id: "laporan", label: "Laporan & Pengaturan" },
 ];
 
-function readStorage(key, fallback) {
-  try {
-    return localStorage.getItem(key) || sessionStorage.getItem(key) || fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeStorage(key, value) {
-  try {
-    if (value) {
-      localStorage.setItem(key, value);
-      sessionStorage.setItem(key, value);
-    } else {
-      localStorage.removeItem(key);
-      sessionStorage.removeItem(key);
-    }
-  } catch {
-    // Abaikan jika storage dibatasi
-  }
-}
+const VALID_MENUS = new Set(MENU_ITEMS.map((m) => m.id));
+const VALID_SUBTABS = new Set(["bank", "tambah", "preview"]);
 
 export default function App() {
-  // ==========================================
-  // STATE USER, SOAL & NAVIGASI
-  // ==========================================
-  const [user, setUser] = useState(() => {
+  const [routeHash, setRouteHash] = useState(() => window.location.hash || "#/guru");
+
+  useEffect(() => {
+    const onHashChange = () => setRouteHash(window.location.hash || "#/guru");
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  if (routeHash.startsWith("#/siswa")) {
+    return (
+      <SiswaPortal
+        onPindahGuru={() => {
+          window.location.hash = "#/guru";
+        }}
+      />
+    );
+  }
+  const [menuAktif, setMenuAktif] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY_USER);
-      return saved ? JSON.parse(saved) : { nama: "Admin", role: "admin" };
+      const saved = localStorage.getItem("asalink_menu_aktif");
+      return saved && VALID_MENUS.has(saved) ? saved : "dashboard";
     } catch {
-      return { nama: "Admin", role: "admin" };
+      return "dashboard";
     }
   });
+
+  const [soalSubTab, setSoalSubTab] = useState(() => {
+    try {
+      const saved = localStorage.getItem("asalink_soal_subtab");
+      return saved && VALID_SUBTABS.has(saved) ? saved : "bank";
+    } catch {
+      return "bank";
+    }
+  });
+
+  const [sesiSmartboard, setSesiSmartboard] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("asalink_sesi_smartboard") || "null");
+    } catch {
+      return null;
+    }
+  });
+
+  const [guru, setGuru] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("asalink_guru") || "null");
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("asalink_menu_aktif", menuAktif);
+    } catch {}
+  }, [menuAktif]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("asalink_soal_subtab", soalSubTab);
+    } catch {}
+  }, [soalSubTab]);
+
+  useEffect(() => {
+    try {
+      if (sesiSmartboard) {
+        localStorage.setItem("asalink_sesi_smartboard", JSON.stringify(sesiSmartboard));
+      } else {
+        localStorage.removeItem("asalink_sesi_smartboard");
+      }
+    } catch {}
+  }, [sesiSmartboard]);
+
+  const handleLogout = () => {
+    try {
+      [
+        "asalink_guru",
+        "asalink_menu_aktif",
+        "asalink_soal_subtab",
+        "asalink_sesi_smartboard",
+      ].forEach((k) => localStorage.removeItem(k));
+    } catch {}
+    setSesiSmartboard(null);
+    setMenuAktif("dashboard");
+    setGuru(null);
+  };
+
+  const handleNavigate = (target) => {
+    setSesiSmartboard(null);
+    if (target === "tambah-soal") {
+      setMenuAktif("bank-soal");
+      setSoalSubTab("tambah");
+      return;
+    }
+    if (target === "bank-soal" || target === "soal") {
+      setMenuAktif("bank-soal");
+      setSoalSubTab("bank");
+      return;
+    }
+    if (target === "sesi-game" || target === "game") {
+      setMenuAktif("sesi-game");
+      return;
+    }
+    if (target === "kelas") {
+      setMenuAktif("kelas");
+      return;
+    }
+    if (target === "laporan") {
+      setMenuAktif("laporan");
+      return;
+    }
+    setMenuAktif("dashboard");
+  };
 
   const [soalList, setSoalList] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY_SOAL);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
+      const saved = JSON.parse(localStorage.getItem("asalink_soal_list") || "null");
+      return Array.isArray(saved) ? saved : [];
     } catch {
-      // Gunakan default
+      return [];
     }
-    return DEFAULT_SOAL;
   });
 
-  const [activePage, setActivePage] = useState(() =>
-    readStorage(STORAGE_KEY_ACTIVE_PAGE, "beranda")
-  );
-
-  const [smartboardStage, setSmartboardStage] = useState(() => {
-    const savedStage = readStorage(STORAGE_KEY_STAGE, "app");
-    return savedStage === "lobby" ? "app" : savedStage;
-  });
-
-  const [smartboardGuru, setSmartboardGuru] = useState(null);
-  const [smartboardSesi, setSmartboardSesi] = useState(null);
-
   useEffect(() => {
-    if (user) {
-      localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(user));
-    } else {
-      localStorage.removeItem(STORAGE_KEY_USER);
-    }
-  }, [user]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY_SOAL, JSON.stringify(soalList));
+    try {
+      localStorage.setItem("asalink_soal_list", JSON.stringify(soalList));
+    } catch {}
   }, [soalList]);
 
-  useEffect(() => {
-    writeStorage(STORAGE_KEY_ACTIVE_PAGE, activePage);
-  }, [activePage]);
+  const [deletedSoalIds, setDeletedSoalIds] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("asalink_deleted_soal_ids") || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
 
   useEffect(() => {
-    writeStorage(STORAGE_KEY_STAGE, smartboardStage);
-  }, [smartboardStage]);
+    try {
+      localStorage.setItem("asalink_deleted_soal_ids", JSON.stringify(deletedSoalIds));
+    } catch {}
+  }, [deletedSoalIds]);
 
-  const handleTambahSoal = (soalBaru) => {
-    const item = {
-      ...soalBaru,
-      id: Date.now(),
-    };
-    setSoalList((prev) => [item, ...prev]);
-    setActivePage("bank-soal");
-    setSmartboardStage("app");
-  };
-
-  const handleHapusSoal = (id) => {
-    setSoalList((prev) => prev.filter((item) => item.id !== id));
-  };
-
-  const handleLogout = () => {
-    setUser(null);
-    setSmartboardStage("app");
-    writeStorage(STORAGE_KEY_STAGE, "app");
-  };
-
-  const bukaHalaman = (halaman = "beranda") => {
-    setActivePage(halaman);
-    setSmartboardStage("app");
-  };
-
-  if (!user) {
-    return <Login onLogin={(dataUser) => setUser(dataUser)} />;
-  }
-
-  // ==========================================
-  // MODE LAYAR PENUH SMARTBOARD / MOBILE
-  // ==========================================
-  if (smartboardStage === "login") {
+  if (!guru) {
     return (
-      <LoginSmartboardView
-        onLoginSuccess={(guruData) => {
-          setSmartboardGuru(guruData);
-          setSmartboardStage("lobby");
+      <LoginGuru
+        apiUrl="/api/guru.php"
+        onSuccess={(dataGuru) => {
+          localStorage.setItem("asalink_guru", JSON.stringify(dataGuru));
+          setGuru(dataGuru);
+          setMenuAktif("dashboard");
         }}
       />
     );
   }
 
-  if (smartboardStage === "lobby") {
-    return (
-      <LobbySmartboard
-        user={smartboardGuru}
-        sesi={smartboardSesi}
-        onMulaiGame={(sesiDipilih) => {
-          if (sesiDipilih) setSmartboardSesi(sesiDipilih);
-          setSmartboardStage("host");
-        }}
-        onKeluar={() => bukaHalaman("beranda")}
-        onBukaMobile={() => setSmartboardStage("mobile")}
-        onBukaLatihanMobile={() => setSmartboardStage("latihan_mobile")}
-        onBukaRebutSawah={() => bukaHalaman("rebut-sawah")}
-        onBukaDashboard={() => bukaHalaman("beranda")}
-      />
-    );
-  }
+    
 
-  if (smartboardStage === "rebut_sawah") {
-    return (
-      <RebutSawahTerritoryTemplate
-        onKembali={() => bukaHalaman("beranda")}
-      />
-    );
-  }
+  const handleHapusSoal = (rawId) => {
+    const key = String(rawId);
+    setDeletedSoalIds((prev) => (prev.includes(key) ? prev : [...prev, key]));
+    setSoalList((prev) => prev.filter((item, idx) => String(item?.id ?? idx) !== key));
+  };
 
-  if (smartboardStage === "host") {
-    return (
-      <HostViewSmartboard
-        user={smartboardGuru}
-        sesi={smartboardSesi}
-        onKembaliLobby={() => setSmartboardStage("lobby")}
-        onSelesaiSesi={() => setSmartboardStage("ringkasan")}
-      />
-    );
-  }
+  const sharedProps = {
+    soalList,
+    onHapusSoal: handleHapusSoal,
+    onTambahSoal: async (soalBaru) => {
+      const id = soalBaru?.id ?? `soal-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const item = {
+        ...soalBaru,
+        id,
+        mapel: soalBaru?.mapel || guru?.mapel || "Sejarah",
+      };
+      setDeletedSoalIds((prev) => prev.filter((k) => k !== String(id)));
+      setSoalList((prev) => [item, ...prev]);
+      setSoalSubTab("bank");
 
-  if (smartboardStage === "ringkasan") {
-    return (
-      <RingkasanSmartboard
-        user={smartboardGuru}
-        sesi={smartboardSesi}
-        onMainLagi={() => setSmartboardStage("host")}
-        onKembaliLobby={() => setSmartboardStage("lobby")}
-        onMasukDashboard={() => bukaHalaman("beranda")}
-        onKeluar={handleLogout}
-      />
-    );
-  }
+      try {
+        const res = await fetch("http://localhost/asalink-arena-infc1/api/soal_create.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(item),
+        });
+        const data = await res.json();
+        if (!res.ok || !data?.ok) {
+          console.error("Gagal simpan soal ke DB:", data);
+          alert(data?.message || "Soal tampil di layar, tapi gagal disimpan ke database.");
+        }
+      } catch (err) {
+        console.error("Error jaringan saat simpan soal:", err);
+        alert("Tidak bisa terhubung ke server API soal_create.php.");
+      }
+    },
+    onBatal: () => setSoalSubTab("bank"),
+    onTambahSoalClick: () => {
+      setSesiSmartboard(null);
+      setMenuAktif("bank-soal");
+      setSoalSubTab("tambah");
+    },
+    guru,
+    user: guru,
+    onLogout: handleLogout,
+    onNavigate: handleNavigate,
+    onOpenSesiGame: () => {
+      setSesiSmartboard(null);
+      setMenuAktif("sesi-game");
+    },
+    onOpenTambahSoal: () => {
+      setSesiSmartboard(null);
+      setMenuAktif("bank-soal");
+      setSoalSubTab("tambah");
+    },
+    onBukaSmartboard: (sesiData) => {
+      setSesiSmartboard(sesiData || { judul: "Sesi Smartboard", kodeRoom: "#ASL-842" });
+    },
+    onLihatLaporan: () => {
+      setSesiSmartboard(null);
+      setMenuAktif("laporan");
+    },
+  };
 
-  if (smartboardStage === "mobile") {
-    return (
-      <MobileSiswaTemplate
-        kodeRoomAwal={smartboardSesi?.kode_room || "482 913"}
-        onKembali={() => bukaHalaman("beranda")}
-      />
-    );
-  }
-
-  if (smartboardStage === "latihan_mobile") {
-    return (
-      <MobileLatihanPeringkatTemplate
-        namaSiswa={smartboardGuru?.nama || "Rara"}
-        onKembali={() => bukaHalaman("beranda")}
-      />
-    );
-  }
-
-  const menuItems = [
-    { id: "beranda", label: "Dashboard" },
-    { id: "bank-soal", label: "Bank soal", badge: soalList.length },
-    { id: "sesi-game", label: "Sesi game" },
-    { id: "kelas-siswa", label: "Kelas & siswa" },
-    { id: "rebut-sawah", label: "Rebut sawah" },
-    { id: "latihan-soal", label: "Latihan soal" },
-    { id: "mobile-siswa", label: "Mobile siswa" },
-    { id: "laporan", label: "Laporan" },
-    { id: "tambah-soal", label: "Tambah soal" },
-  ];
-
-  // ==========================================
-  // LAYOUT UTAMA: SIDEBAR KIRI + KONTEN KANAN
-  // ==========================================
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        backgroundColor: "#061512",
-        color: "#ecfdf5",
-        display: "flex",
-        flexDirection: "row",
-      }}
-    >
-      {/* Sidebar Navigasi di Samping Kiri */}
-      <aside
-        style={{
-          width: "240px",
-          minWidth: "240px",
-          backgroundColor: "#0b241f",
-          borderRight: "1px solid #1b433b",
-          padding: "20px 14px",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          gap: "16px",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <div style={{ padding: "0 6px" }}>
-            <div style={{ fontSize: "16px", fontWeight: 800, color: "#ffffff" }}>
-              ASALink Arena
-            </div>
-            <div style={{ fontSize: "11.5px", color: "#94a3b8", marginTop: "2px" }}>
-              {user?.nama || "Admin"} · Menu Utama
-            </div>
-          </div>
-
-          <nav style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            {menuItems.map((item) => {
-              const aktif = activePage === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => bukaHalaman(item.id)}
-                  style={{
-                    width: "100%",
-                    textAlign: "left",
-                    padding: "10px 12px",
-                    borderRadius: "10px",
-                    border: aktif ? "1px solid #fb923c" : "1px solid transparent",
-                    cursor: "pointer",
-                    fontSize: "13px",
-                    fontWeight: 700,
-                    backgroundColor: aktif ? "#ea580c" : (item.id === "sesi-game" ? "#164e3f" : "#112f29"),
-                    color: item.id === "sesi-game" ? "#fde047" : "#ffffff",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <span>{item.label}</span>
-                  {typeof item.badge === "number" && (
-                    <span
-                      style={{
-                        backgroundColor: "rgba(0,0,0,0.28)",
-                        padding: "2px 7px",
-                        borderRadius: "999px",
-                        fontSize: "11px",
-                      }}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+    <div className="guru-shell">
+      <aside className="guru-sidebar">
+        <div>
+          <p className="guru-brand-sub">ASALink Arena</p>
+          <h1 className="guru-brand-title">Dashboard Guru</h1>
+          <p className="guru-brand-meta">
+            {guru.nama || guru.email}
+            {guru.mapel ? ` · ${guru.mapel}` : ""}
+          </p>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <button
-            type="button"
-            onClick={() => setSmartboardStage("lobby")}
-            style={{
-              width: "100%",
-              padding: "9px 12px",
-              borderRadius: "10px",
-              border: "1px solid #2c5c52",
-              backgroundColor: "#0f2e28",
-              color: "#d1fae5",
-              fontSize: "12px",
-              fontWeight: 700,
-              cursor: "pointer",
-            }}
-          >
-            Layar Lobby
-          </button>
-          <button
-            type="button"
-            onClick={handleLogout}
-            style={{
-              width: "100%",
-              padding: "9px 12px",
-              borderRadius: "10px",
-              border: "1px solid #7f1d1d",
-              backgroundColor: "#450a0a",
-              color: "#fecaca",
-              fontSize: "12px",
-              fontWeight: 700,
-              cursor: "pointer",
-            }}
-          >
-            Keluar
-          </button>
-        </div>
+        <nav className="guru-nav" aria-label="Menu Dashboard Guru">
+          {MENU_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setSesiSmartboard(null);
+                setMenuAktif(item.id);
+              }}
+              className={`guru-nav-btn ${menuAktif === item.id && !sesiSmartboard ? "is-active" : ""}`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        <button type="button" className="guru-logout-btn" onClick={handleLogout}>
+          Keluar
+        </button>
       </aside>
 
-      {/* Kolom Kanan: Konten + Footer */}
-      <div
-        style={{
-          flex: 1,
-          minWidth: 0,
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        <main
-          style={{
-            flex: 1,
-            padding: "24px",
-            overflowX: "auto",
-            display: "flex",
-            flexDirection: "column",
-            gap: "28px",
-          }}
-        >
-{activePage === "beranda" && (
-            <>
-              <section style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                <div style={{ fontSize: "15px", fontWeight: 800, color: "#ffffff" }}>
-                  Dashboard
+      <main className="guru-content">
+        {sesiSmartboard ? (
+          <section
+            style={{
+              background: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)",
+              color: "#f8fafc",
+              borderRadius: 18,
+              padding: 28,
+              boxShadow: "0 18px 36px rgba(15, 23, 42, 0.2)",
+            }}
+          >
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, alignItems: "center" }}>
+              <div>
+                <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "#93c5fd" }}>
+                  SMARTBOARD AKTIF · KODE ROOM: #ASL-842
                 </div>
-                <Dashboard
-                  soalList={soalList}
-                  onNavigate={(target) => bukaHalaman(target)}
-                />
-              </section>
+                <h2 style={{ margin: "8px 0 4px", fontSize: 24, color: "#ffffff" }}>
+                  {sesiSmartboard.judul || "Sesi Game"}
+                </h2>
+                <p style={{ margin: 0, fontSize: 14, color: "#cbd5e1" }}>
+                  {[sesiSmartboard.template, sesiSmartboard.kelas, sesiSmartboard.mode].filter(Boolean).join(" · ") || "Mode presentasi kelas"}
+                </p>
+              </div>
 
-              <section style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                <div style={{ fontSize: "15px", fontWeight: 800, color: "#ffffff" }}>
-                  Rebut Sawah (Territory Grid)
-                </div>
-                <RebutSawahTerritoryTemplate onKembali={() => bukaHalaman("beranda")} />
-              </section>
-
-              <section style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                <div style={{ fontSize: "15px", fontWeight: 800, color: "#ffffff" }}>
-                  Latihan Soal & Peringkat
-                </div>
-                <MobileLatihanPeringkatTemplate
-                  namaSiswa={smartboardGuru?.nama || "Rara"}
-                  onKembali={() => bukaHalaman("beranda")}
-                />
-              </section>
-
-              <section style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                <div style={{ fontSize: "15px", fontWeight: 800, color: "#ffffff" }}>
-                  Mode Mobile Siswa
-                </div>
-                <MobileSiswaTemplate
-                  kodeRoomAwal={smartboardSesi?.kode_room || "482 913"}
-                  onKembali={() => bukaHalaman("beranda")}
-                />
-              </section>
-
-              <section style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div style={{ fontSize: "15px", fontWeight: 800, color: "#ffffff" }}>
-                  Laporan Sesi & Aktivitas
-                </div>
-                <SmartboardLaporanSesi />
-                <LaporanPengaturan />
-              </section>
-            </>
-          )}
-
-          {activePage === "bank-soal" && (
-            <BankSoal
-              soalList={soalList}
-              onHapusSoal={handleHapusSoal}
-              onTambahSoalClick={() => bukaHalaman("tambah-soal")}
-              onPreviewClick={() => bukaHalaman("preview-kuis")}
-            />
-          )}
-
-          {activePage === "tambah-soal" && (
-            <TambahSoal
-              onTambahSoal={handleTambahSoal}
-              onBatal={() => bukaHalaman("bank-soal")}
-            />
-          )}
-
-          {activePage === "sesi-game" && (
-            <SesiGame
-              onBukaSmartboard={() => bukaHalaman("preview-kuis")}
-              onLihatLaporan={() => bukaHalaman("laporan")}
-            />
-          )}
-
-          {activePage === "preview-kuis" && (
-            <PreviewKuis
-              soalList={soalList}
-              onKembali={() => bukaHalaman("sesi-game")}
-            />
-          )}
-
-          {activePage === "kelas-siswa" && <KelasSiswa />}
-
-          {activePage === "rebut-sawah" && (
-            <RebutSawahTerritoryTemplate onKembali={() => bukaHalaman("beranda")} />
-          )}
-
-          {activePage === "latihan-soal" && (
-            <MobileLatihanPeringkatTemplate
-              namaSiswa={smartboardGuru?.nama || "Rara"}
-              onKembali={() => bukaHalaman("beranda")}
-            />
-          )}
-
-          {activePage === "mobile-siswa" && (
-            <MobileSiswaTemplate
-              kodeRoomAwal={smartboardSesi?.kode_room || "482 913"}
-              onKembali={() => bukaHalaman("beranda")}
-            />
-          )}
-
-          {activePage === "laporan" && (
-            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-              <SmartboardLaporanSesi />
-              <LaporanPengaturan />
+              <button
+                type="button"
+                onClick={() => {
+                  setSesiSmartboard(null);
+                  setMenuAktif("sesi-game");
+                }}
+                style={{
+                  padding: "10px 16px",
+                  borderRadius: 10,
+                  border: "1px solid #475569",
+                  background: "#1e293b",
+                  color: "#f8fafc",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Kembali ke Sesi Game
+              </button>
             </div>
-          )}
-        </main>
 
-        <footer
-          style={{
-            padding: "12px 24px",
-            backgroundColor: "#0b241f",
-            borderTop: "1px solid #1b433b",
-            fontSize: "11.5px",
-            color: "#94a3b8",
-            display: "flex",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "8px",
-          }}
-        >
-          <span>ASALink Arena · Sidebar Kiri + Dashboard, Rebut Sawah, Latihan Soal & Laporan</span>
-          <span>Halaman aktif: {activePage}</span>
-        </footer>
-      </div>
+            <div
+              style={{
+                marginTop: 22,
+                padding: 20,
+                borderRadius: 14,
+                background: "rgba(15, 23, 42, 0.65)",
+                border: "1px solid rgba(148, 163, 184, 0.25)",
+              }}
+            >
+              <p style={{ margin: 0, fontSize: 14, color: "#e2e8f0" }}>
+                Siap diproyeksikan ke layar kelas. Jumlah soal: <strong>{sesiSmartboard.jumlahSoal ?? "-"}</strong>.
+              </p>
+            </div>
+          </section>
+        ) : (
+          <>
+            {menuAktif === "dashboard" && <Dashboard {...sharedProps} />}
+            {menuAktif === "kelas" && <KelasSiswa {...sharedProps} />}
+            {menuAktif === "sesi-game" && <SesiGame {...sharedProps} />}
+            {menuAktif === "laporan" && <LaporanPengaturan {...sharedProps} />}
+
+            {menuAktif === "bank-soal" && (
+              <div data-subtab={soalSubTab}>
+                <div className="guru-subtabs">
+                  <button
+                    type="button"
+                    className={`guru-subtab-btn ${soalSubTab === "bank" ? "is-active" : ""}`}
+                    onClick={() => setSoalSubTab("bank")}
+                  >
+                    Bank Soal
+                  </button>
+                  <button
+                    type="button"
+                    className={`guru-subtab-btn ${soalSubTab === "tambah" ? "is-active" : ""}`}
+                    onClick={() => setSoalSubTab("tambah")}
+                  >
+                    Tambah Soal
+                  </button>
+                  <button
+                    type="button"
+                    className={`guru-subtab-btn ${soalSubTab === "preview" ? "is-active" : ""}`}
+                    onClick={() => setSoalSubTab("preview")}
+                  >
+                    Preview Kuis
+                  </button>
+                </div>
+
+                <SubTabErrorBoundary key={soalSubTab}>
+                  {soalSubTab === "bank" && <BankSoal {...sharedProps} />}
+                  {soalSubTab === "tambah" && <TambahSoal {...sharedProps} />}
+                  {soalSubTab === "preview" && <PreviewKuis {...sharedProps} />}
+                </SubTabErrorBoundary>
+              </div>
+            )}
+          </>
+        )}
+      </main>
     </div>
   );
 }
+
+
+
+
+
 
 
 

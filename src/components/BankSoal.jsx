@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from "react";
+﻿import { useEffect,  useMemo, useState  } from "react";
 
 const KATEGORI_FILTER = [
   "Semua",
@@ -127,9 +127,36 @@ export default function BankSoal({
   onTambahSoalClick = () => {},
   onPreviewClick = () => {},
 }) {
-  const [kuisList, setKuisList] = useState(KUIS_AWAL);
+  const [kuisList, setKuisList] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("asalink_kuis_list") || "null");
+      return Array.isArray(saved) && saved.length > 0 ? saved : KUIS_AWAL;
+    } catch {
+      return KUIS_AWAL;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("asalink_kuis_list", JSON.stringify(kuisList));
+    } catch {}
+  }, [kuisList]);
   const [search, setSearch] = useState("");
   const [selectedMapel, setSelectedMapel] = useState("Semua");
+  const [deletedButirIds, setDeletedButirIds] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("asalink_deleted_butir_ids") || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("asalink_deleted_butir_ids", JSON.stringify(deletedButirIds));
+    } catch {}
+  }, [deletedButirIds]);
   const [selectedKuisId, setSelectedKuisId] = useState("kuis-b3");
   const [editingId, setEditingId] = useState(null);
   const [draftTeks, setDraftTeks] = useState("");
@@ -164,7 +191,7 @@ export default function BankSoal({
   const daftarButirSoal = useMemo(() => {
     if (!kuisAktif) return [];
     if (kuisAktif.id === "kuis-b3") {
-      return [...soalDariApp, ...kuisAktif.soalTambahan];
+      return ([...soalDariApp, ...kuisAktif.soalTambahan]).filter((b) => !deletedButirIds.includes(String(b.id)));
     }
     return kuisAktif.soalTambahan;
   }, [kuisAktif, soalDariApp]);
@@ -218,6 +245,7 @@ export default function BankSoal({
   };
 
   const hapusButir = (item) => {
+    setDeletedButirIds((prev) => (prev.includes(String(item.id)) ? prev : [...prev, String(item.id)]));
     if (item.fromApp && item.rawId !== undefined) {
       onHapusSoal(item.rawId);
       return;
@@ -742,3 +770,5 @@ export default function BankSoal({
     </div>
   );
 }
+
+
